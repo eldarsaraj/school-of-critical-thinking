@@ -133,10 +133,53 @@ def terms(request):
 
 def upgrade(request):
     from django.conf import settings as django_settings
+    import re as _re
     total_questions = Question.objects.filter(test__exam_type="shsat").count()
+
+    # Try to find the logged-in user's top trap from their baseline
+    top_trap_label = None
+    if request.user.is_authenticated:
+        try:
+            parent = Parent.objects.get(user=request.user)
+            baseline_attempt = (
+                TestAttempt.objects.filter(
+                    parent=parent,
+                    is_completed=True,
+                    test__exam_type="shsat",
+                    test__is_free=True,
+                    test__is_drill=False,
+                )
+                .order_by("-finished_at")
+                .first()
+            )
+            if baseline_attempt:
+                from .forms import DISTRACTOR_CHOICES as _DC
+                _dist_labels = {}
+                for entry in _DC:
+                    if isinstance(entry[1], (list, tuple)) and entry[0] not in ("",):
+                        for key, label in entry[1]:
+                            _dist_labels[key] = label
+                    elif entry[0]:
+                        _dist_labels[entry[0]] = entry[1]
+
+                trap_counts = {}
+                for ans in baseline_attempt.answers.select_related("question"):
+                    if ans.selected_answer and not ans.is_correct:
+                        dt = ans.question.distractor_types or {}
+                        trap = dt.get(ans.selected_answer, "")
+                        if trap:
+                            raw_label = _dist_labels.get(trap, trap.replace("_", " ").title())
+                            clean_label = _re.sub(r"^\([EM]\)\s*", "", raw_label)
+                            trap_counts[clean_label] = trap_counts.get(clean_label, 0) + 1
+                if trap_counts:
+                    top_trap_label = max(trap_counts, key=trap_counts.get)
+        except Parent.DoesNotExist:
+            pass
+
     return render(request, "shsat/upgrade.html", {
         "stripe_publishable_key": django_settings.STRIPE_PUBLISHABLE_KEY,
         "total_questions": total_questions,
+        "top_trap_label": top_trap_label,
     })
 
 

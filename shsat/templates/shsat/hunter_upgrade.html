@@ -5,18 +5,30 @@
 {% block shsat_content %}
 <div class="up-wrap">
 
-  <h1 class="up-title">See exactly where they're losing points.</h1>
+  <h1 class="up-title">Hunter doesn't publish practice tests.</h1>
   <p class="up-sub">
-    Hunter doesn't publish practice tests, so most families have no way to
-    measure progress. Benchmark Tests fix that: real Hunter-format exams
-    with full error analysis after each one.
+    So most families walk into the exam with no idea whether their child is ready.
+    Benchmark Tests give you real Hunter-format exams and show you exactly where
+    your child is losing points.
   </p>
+
+  <a href="{% url 'hunter_checkout' %}" class="up-cta--early">
+    See my child's full analysis — $149
+  </a>
+
+  {% if top_trap_label %}
+  <!-- Personalized top trap callout -->
+  <div class="up-top-trap">
+    <div class="up-top-trap__label">Your child's top trap from the Baseline: {{ top_trap_label }}</div>
+    <div class="up-top-trap__note">That's one pattern. The full report shows them all.</div>
+  </div>
+  {% endif %}
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">
-    <p class="up-section-label">What the error analysis looks like</p>
+    <p class="up-section-label">What you'll see after every test</p>
     <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is one trap card from a real analysis:
+      Here's one trap card from a real report:
     </p>
     <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -24,75 +36,85 @@
         <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#aba784;font-weight:600;">3 Qs</span>
       </div>
       <p style="font-size:13px;color:rgba(36,15,5,0.5);margin:0 0 12px;line-height:1.55;font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;">
-        The student picks an answer that sounds reasonable but is not directly supported by the passage. It feels right, but the text never actually says it.
+        Your child picks the answer that sounds right, but the passage never actually says it.
       </p>
       <div style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;border-top:1px solid rgba(36,15,5,0.06);padding-top:10px;">
         <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;">
           <span style="font-weight:600;color:#aba784;min-width:32px;">Q8</span>
           <span style="color:rgba(36,15,5,0.45);">Inference</span>
-          <span style="color:rgba(36,15,5,0.35);">Hard</span>
           <span style="margin-left:auto;">Chose <strong>A</strong>, correct was <strong>C</strong></span>
         </div>
         <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;border-top:1px solid rgba(36,15,5,0.04);">
           <span style="font-weight:600;color:#aba784;min-width:32px;">Q19</span>
           <span style="color:rgba(36,15,5,0.45);">Main Idea</span>
-          <span style="color:rgba(36,15,5,0.35);">Medium</span>
           <span style="margin-left:auto;">Chose <strong>D</strong>, correct was <strong>B</strong></span>
         </div>
         <div style="display:flex;gap:12px;padding:6px 0;color:rgba(36,15,5,0.25);border-top:1px solid rgba(36,15,5,0.04);filter:blur(2px);user-select:none;">
           <span style="font-weight:600;min-width:32px;">Q27</span>
           <span>Evidence</span>
-          <span>Hard</span>
           <span style="margin-left:auto;">Chose <strong>B</strong>, correct was <strong>D</strong></span>
         </div>
       </div>
     </div>
-    <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:rgba(36,15,5,0.4);line-height:1.5;margin:0;">
-      Every test generates a full report covering Reading Comprehension and Math traps. The free Baseline Test shows your child's top trap. Benchmark Tests unlock the full analysis.
+  </div>
+
+  <!-- What you get -->
+  <div style="margin-bottom:48px;max-width:560px;">
+    <p class="up-section-label">What you get</p>
+    <div class="up-feature">
+      <div class="up-feature__title">2 full-length Hunter-format tests</div>
+      <div class="up-feature__body">Reading, Writing, Quantitative Reasoning, and Math Achievement — the same structure as the real exam.</div>
+    </div>
+    <div class="up-feature">
+      <div class="up-feature__title">The full trap analysis for Reading and Math</div>
+      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next. (Writing is included for practice but isn't scored.)</div>
+    </div>
+    <div class="up-feature">
+      <div class="up-feature__title">Progress over time</div>
+      <div class="up-feature__body">See whether your child is closing the gap or staying flat.</div>
+    </div>
+    <div class="up-feature">
+      <div class="up-feature__title">Yours to keep</div>
+      <div class="up-feature__body">One payment, no subscription, no expiry.</div>
+    </div>
+  </div>
+
+  <!-- Why only two -->
+  <div class="up-credibility" style="margin-bottom:32px;">
+    <p class="up-section-label">Why only two tests?</p>
+    <p>
+      There's no official Hunter practice material to draw from. Every question
+      here was written and checked by hand to match the real exam, so two careful
+      tests are worth more than ten guesses.
     </p>
   </div>
 
-  <!-- What's included -->
-  <div style="margin-bottom:48px;max-width:560px;">
-    <p class="up-section-label">What's included</p>
-    <div class="up-feature">
-      <div class="up-feature__title">Two full-length Benchmark Tests</div>
-      <div class="up-feature__body">Each test mirrors the Hunter format: Reading Comprehension, Writing, Quantitative Reasoning, and Math Achievement. After each one, your child's error profile updates so you can see what changed.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Full distractor trap analysis</div>
-      <div class="up-feature__body">The Baseline shows the top trap. Benchmarks show all of them: which patterns keep catching your child, which ones they have stopped falling for, and what to practice next.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Score tracking across attempts</div>
-      <div class="up-feature__body">Reading Comprehension and Math scores charted over time. You will see whether your child is closing the gap or staying flat.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">No subscription, no expiry</div>
-      <div class="up-feature__body">You pay once. The tests and all analysis stay in your account permanently. Work through them on whatever schedule makes sense for your family.</div>
-    </div>
+  <!-- Credibility -->
+  <div class="up-credibility">
+    <p class="up-section-label">Built by a professor who studies this test</p>
+    <p>
+      I'm Eldar, a professor of critical thinking. I analyzed Hunter-style questions
+      to find the traps the exam uses over and over. This platform finds which ones
+      catch your child.
+    </p>
   </div>
 
   <!-- Pricing + CTA -->
   <div class="up-pricing">
     <span class="up-pricing__early">Early access price</span>
     <div class="up-pricing__price">$149 <span class="up-pricing__was">$249</span></div>
-    <div class="up-pricing__desc">One payment for both Benchmark Tests and the full error analysis.</div>
     <a href="{% url 'hunter_checkout' %}" class="up-cta">
-      Unlock all Benchmark Tests — $149
+      Unlock both Benchmark Tests — $149
     </a>
   </div>
   <p class="up-cta-note">
-    Secure checkout via Stripe. One payment, no subscription.<br>
-    By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.
-    All sales are final — no refunds once access is granted.
+    Secure checkout via Stripe. Not sure yet? Take the <a href="{% url 'hunter_test_list' %}">free Baseline</a> first so you know exactly what you're buying.<br>
+    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
   </p>
 
   <!-- Baseline note -->
   <div class="up-baseline-note">
-    Haven't taken the Baseline yet? <a href="{% url 'hunter_test_list' %}">Start there</a> —
-    it's free, full-length, and includes a basic error analysis.
-    See what the platform does before spending anything.
+    Haven't taken the Baseline? <a href="{% url 'hunter_test_list' %}">Start free here.</a>
   </div>
 
 </div>

@@ -5,17 +5,29 @@
 {% block shsat_content %}
 <div class="up-wrap">
 
-  <h1 class="up-title">See exactly where they're getting tricked.</h1>
+  <h1 class="up-title">Your child isn't losing points at random.</h1>
   <p class="up-sub">
-    The Baseline showed you your child's score. Benchmark Tests show you
-    why they're losing points — and whether that's changing over time.
+    They keep falling for the same few traps. Benchmark Tests show you
+    which ones, and whether they're getting better.
   </p>
+
+  <a href="{% url 'shsat_checkout' %}" class="up-cta--early">
+    See my child's full analysis — $149
+  </a>
+
+  {% if top_trap_label %}
+  <!-- Personalized top trap callout -->
+  <div class="up-top-trap">
+    <div class="up-top-trap__label">Your child's top trap from the Baseline: {{ top_trap_label }}</div>
+    <div class="up-top-trap__note">That's one pattern. Most students have 4–6.</div>
+  </div>
+  {% endif %}
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">
-    <p class="up-section-label">What the error analysis looks like</p>
+    <p class="up-section-label">What you'll see after every test</p>
     <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is one trap card from a real analysis:
+      Here's one trap card from a real report:
     </p>
     <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -23,81 +35,66 @@
         <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#aba784;font-weight:600;">4 Qs</span>
       </div>
       <p style="font-size:13px;color:rgba(36,15,5,0.5);margin:0 0 12px;line-height:1.55;font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;">
-        The student picks a word that means almost the same thing as the correct answer but changes the meaning of the sentence in a way the question is testing.
+        Your child picks a word that means almost the same thing, but changes the meaning the question is testing.
       </p>
       <div style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;border-top:1px solid rgba(36,15,5,0.06);padding-top:10px;">
         <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;">
           <span style="font-weight:600;color:#aba784;min-width:32px;">Q12</span>
           <span style="color:rgba(36,15,5,0.45);">Vocabulary</span>
-          <span style="color:rgba(36,15,5,0.35);">Medium</span>
           <span style="margin-left:auto;">Chose <strong>B</strong>, correct was <strong>D</strong></span>
         </div>
         <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;border-top:1px solid rgba(36,15,5,0.04);">
           <span style="font-weight:600;color:#aba784;min-width:32px;">Q31</span>
           <span style="color:rgba(36,15,5,0.45);">Vocabulary</span>
-          <span style="color:rgba(36,15,5,0.35);">Hard</span>
           <span style="margin-left:auto;">Chose <strong>A</strong>, correct was <strong>C</strong></span>
         </div>
         <div style="display:flex;gap:12px;padding:6px 0;color:rgba(36,15,5,0.25);border-top:1px solid rgba(36,15,5,0.04);filter:blur(2px);user-select:none;">
           <span style="font-weight:600;min-width:32px;">Q44</span>
           <span>Inference</span>
-          <span>Medium</span>
           <span style="margin-left:auto;">Chose <strong>C</strong>, correct was <strong>A</strong></span>
         </div>
       </div>
     </div>
-    <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:rgba(36,15,5,0.4);line-height:1.5;margin:0;">
-      Every test generates a full report with all trap types found across ELA and Math. The free Baseline Test shows your child's top trap. Benchmark Tests unlock the full analysis.
+    <p style="font-size:13px;color:rgba(36,15,5,0.4);line-height:1.5;margin:0;">
+      The full report covers every trap your child falls for in ELA and Math. The free Baseline showed you one.
     </p>
   </div>
 
-  <!-- Methodology stats -->
-  <p class="up-section-label">Methodology</p>
-  <div class="up-stats">
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">{{ total_questions|default:"1,000+" }}</div>
-      <div class="shsat-stat-card__label">questions<br>analyzed</div>
+  <!-- What you get -->
+  <div style="margin-bottom:48px;max-width:560px;">
+    <p class="up-section-label">What you get</p>
+    <div class="up-feature">
+      <div class="up-feature__title">4 full-length Benchmark Tests</div>
+      <div class="up-feature__body">Same format as the real SHSAT (50 ELA + 50 Math).</div>
     </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">37</div>
-      <div class="shsat-stat-card__label">distractor trap<br>types catalogued</div>
+    <div class="up-feature">
+      <div class="up-feature__title">The full trap analysis</div>
+      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next.</div>
     </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">17</div>
-      <div class="shsat-stat-card__label">skills tracked<br>per student</div>
+    <div class="up-feature">
+      <div class="up-feature__title">Progress over time</div>
+      <div class="up-feature__body">Scores charted test by test, so you can see whether the gap to your target school is closing.</div>
     </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">19 + 18</div>
-      <div class="shsat-stat-card__label">ELA + Math trap<br>taxonomies</div>
+    <div class="up-feature">
+      <div class="up-feature__title">Yours to keep</div>
+      <div class="up-feature__body">One payment, no subscription, no expiry.</div>
     </div>
   </div>
 
-  <!-- What's included -->
-  <div style="margin-bottom:48px;max-width:560px;">
-    <p class="up-section-label">What's included</p>
-    <div class="up-feature">
-      <div class="up-feature__title">Four full-length Benchmark Tests</div>
-      <div class="up-feature__body">Same structure as the real SHSAT: 50 ELA + 50 Math questions per test. After each one, your child's error profile updates so you can see what changed.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Full distractor trap analysis</div>
-      <div class="up-feature__body">The Baseline shows the top trap. Benchmarks show all of them: which patterns keep catching your child, which ones they have stopped falling for, and what to practice next.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Score tracking across attempts</div>
-      <div class="up-feature__body">Composite, ELA, and Math scores charted over time. You will see whether the gap to your target school is closing or not.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">No subscription, no expiry</div>
-      <div class="up-feature__body">You pay once. The tests and all analysis stay in your account permanently. Work through them on whatever schedule makes sense for your family.</div>
-    </div>
+  <!-- Credibility -->
+  <div class="up-credibility">
+    <p class="up-section-label">Built by a professor, not a test-prep factory</p>
+    <p>
+      I'm Eldar, a professor of critical thinking. I analyzed {{ total_questions|default:"1,000+" }} real SHSAT questions and found
+      37 traps the test uses over and over. This platform finds which of them your child keeps falling for.
+    </p>
   </div>
 
   <!-- Pricing + CTA -->
   <div class="up-pricing">
     <span class="up-pricing__early">Early access price</span>
     <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
-    <div class="up-pricing__desc">One payment for all four Benchmark Tests and the full error analysis.</div>
+    <div class="up-pricing__desc">Less than two hours with a private tutor, for four full tests and a complete map of your child's mistakes.</div>
     <a href="{% url 'shsat_checkout' %}" class="up-cta">
       Unlock all Benchmark Tests — $149
     </a>
@@ -105,14 +102,12 @@
   <p class="up-cta-note">
     Secure checkout via Stripe. One payment, no subscription.<br>
     By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.<br>
-    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> before purchasing.
+    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
   </p>
 
   <!-- Baseline note -->
   <div class="up-baseline-note">
-    Haven't taken the Baseline yet? <a href="{% url 'shsat_test_list' %}">Start there</a> —
-    it's free, full-length, and includes a basic error analysis.
-    See what the platform does before spending anything.
+    Haven't taken the Baseline? <a href="{% url 'shsat_test_list' %}">Start free here.</a>
   </div>
 
 </div>
