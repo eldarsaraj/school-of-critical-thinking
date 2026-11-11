@@ -7,8 +7,11 @@
 
   <h1 class="up-title">Your child isn't losing points at random.</h1>
   <p class="up-sub">
-    They keep falling for the same few traps. Benchmark Tests show you
-    which ones, and whether they're getting better.
+    There are patterns in your child's test answers: more often than not, they will 
+    fall for the same few traps. The only way to prepare for the test efficiently is to
+    identify these patterns and target them as early as possible.
+
+    Benchmark Tests show you these patterns with clear, scientific, and data-based precision.
   </p>
 
   <a href="{% url 'shsat_checkout' %}" class="up-cta--early">
@@ -18,8 +21,9 @@
   {% if top_trap_label %}
   <!-- Personalized top trap callout -->
   <div class="up-top-trap">
-    <div class="up-top-trap__label">Your child's top trap from the Baseline: {{ top_trap_label }}</div>
-    <div class="up-top-trap__note">That's one pattern. Most students have 4–6.</div>
+    <div class="up-top-trap__label">The Baseline Test identified this as your child's
+      top trap: {{ top_trap_label }}</div>
+    <div class="up-top-trap__note">That's just one pattern. But, you want to know them all.</div>
   </div>
   {% endif %}
 

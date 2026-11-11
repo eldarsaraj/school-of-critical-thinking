@@ -5,22 +5,27 @@
 {% block shsat_content %}
 <div class="up-wrap">
 
-  <h1 class="up-title">Hunter doesn't publish practice tests.</h1>
+  <h1 class="up-title">The secret to all test prep: knowing where the root of the problem is.</h1>
   <p class="up-sub">
-    So most families walk into the exam with no idea whether their child is ready.
+    Hunter High School doesn't publish practice tests, so most families walk into the exam with no 
+    idea whether their child is ready. Blanket test prep is a shot in the dark; it costs you money
+    but it doesn't tell you what exactly are your child's weak points.
+
     Benchmark Tests give you real Hunter-format exams and show you exactly where
-    your child is losing points.
+    your child is losing points, so you can target the exact areas that need work.
   </p>
 
   <a href="{% url 'hunter_checkout' %}" class="up-cta--early">
-    See my child's full analysis — $149
+    See my child's full error analysis — $149
   </a>
 
   {% if top_trap_label %}
   <!-- Personalized top trap callout -->
   <div class="up-top-trap">
-    <div class="up-top-trap__label">Your child's top trap from the Baseline: {{ top_trap_label }}</div>
-    <div class="up-top-trap__note">That's one pattern. The full report shows them all.</div>
+    <div class="up-top-trap__label">The Baseline test identified this as the top trap
+      your child fell for: {{ top_trap_label }}</div>
+    <div class="up-top-trap__note">That's just one pattern, but you want to know more. 
+      The full report shows them all.</div>
   </div>
   {% endif %}
 
@@ -63,11 +68,15 @@
     <p class="up-section-label">What you get</p>
     <div class="up-feature">
       <div class="up-feature__title">2 full-length Hunter-format tests</div>
-      <div class="up-feature__body">Reading, Writing, Quantitative Reasoning, and Math Achievement — the same structure as the real exam.</div>
+      <div class="up-feature__body">Reading, Writing, Quantitative Reasoning, and Math Achievement: the same structure as the real exam.</div>
     </div>
     <div class="up-feature">
-      <div class="up-feature__title">The full trap analysis for Reading and Math</div>
-      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next. (Writing is included for practice but isn't scored.)</div>
+      <div class="up-feature__title">The full trap analysis for reading and math</div>
+      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next.</div>
+    </div>
+     <div class="up-feature">
+      <div class="up-feature__title">Essay analysis</div>
+      <div class="up-feature__body">Comprehensive analysis of your child's writing sample, along with linguistic criteria that contribute to good writing.</div>
     </div>
     <div class="up-feature">
       <div class="up-feature__title">Progress over time</div>
@@ -77,16 +86,6 @@
       <div class="up-feature__title">Yours to keep</div>
       <div class="up-feature__body">One payment, no subscription, no expiry.</div>
     </div>
-  </div>
-
-  <!-- Why only two -->
-  <div class="up-credibility" style="margin-bottom:32px;">
-    <p class="up-section-label">Why only two tests?</p>
-    <p>
-      There's no official Hunter practice material to draw from. Every question
-      here was written and checked by hand to match the real exam, so two careful
-      tests are worth more than ten guesses.
-    </p>
   </div>
 
   <!-- Credibility -->
