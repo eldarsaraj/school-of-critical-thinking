@@ -2060,7 +2060,7 @@
   max-width: 560px;
 }
 .up-section-label {
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .1em;
@@ -2080,23 +2080,33 @@
   .up-stats { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── Feature list ── */
-.up-feature {
-  border-left: 2px solid #eee2d3;
-  padding: 0 0 0 20px;
-  margin-bottom: 24px;
+/* ── Feature cards ── */
+.up-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 48px;
+  max-width: 560px;
 }
-.up-feature:last-child { margin-bottom: 0; }
+@media (max-width: 520px) {
+  .up-features { grid-template-columns: 1fr; }
+}
+.up-feature {
+  background: #f9f8f4;
+  border: 1px solid #eee2d3;
+  border-radius: 6px;
+  padding: 18px 20px;
+}
 .up-feature__title {
   font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: #240f05;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 .up-feature__body {
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.6;
   color: rgba(36,15,5,0.55);
 }
 
@@ -2109,7 +2119,7 @@
 }
 .up-pricing__early {
   display: inline-block;
-  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, sans-serif;
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .12em;
@@ -2182,19 +2192,21 @@
 
 /* ── Top trap callout ── */
 .up-top-trap {
-  border-left: 3px solid #7a8775;
-  padding: 14px 20px;
+  background: #eee2d3;
+  border-radius: 6px;
+  padding: 20px 24px;
   margin-bottom: 48px;
   max-width: 560px;
 }
 .up-top-trap__label {
   font-weight: 600;
+  font-size: 15px;
   color: #240f05;
 }
 .up-top-trap__note {
   font-size: 14px;
-  color: rgba(36,15,5,0.5);
-  margin-top: 4px;
+  color: rgba(36,15,5,0.55);
+  margin-top: 6px;
 }
 
 /* ── Credibility section ── */
