@@ -1,4 +1,5 @@
 {% extends "shsat/base_hunter.html" %}
+{% load static %}
 
 {% block title %}Unlock Benchmark Tests — Hunter Prep{% endblock %}
 
@@ -28,6 +29,8 @@
       The full report shows them all.</div>
   </div>
   {% endif %}
+
+  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="max-width:560px;width:100%;margin-bottom:48px;border-radius:6px;">
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">

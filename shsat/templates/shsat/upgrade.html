@@ -1,4 +1,5 @@
 {% extends "shsat/base_shsat.html" %}
+{% load static %}
 
 {% block title %}Unlock Benchmark Tests — SHSAT Prep{% endblock %}
 
@@ -26,6 +27,8 @@
     <div class="up-top-trap__note">That's just one pattern. But, you want to know them all.</div>
   </div>
   {% endif %}
+
+  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="max-width:560px;width:100%;margin-bottom:48px;border-radius:6px;">
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">
