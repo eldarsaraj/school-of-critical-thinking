@@ -107,6 +107,15 @@ def hunter_signup(request):
                 signup_source=signup_source,
             )
             _send_hunter_verification_email(request, user, parent)
+            # Welcome email
+            try:
+                from django.conf import settings as _s
+                from django.core.mail import send_mail as _wm
+                from django.template.loader import render_to_string as _wr
+                _wbody = _wr("shsat/email_welcome_hunter.html", {"first_name": user.first_name or "there"})
+                _wm("Welcome to Hunter Analytics", "", _s.DEFAULT_FROM_EMAIL, [user.email], html_message=_wbody)
+            except Exception:
+                pass
             user = authenticate(request, email=user.email, password=form.cleaned_data["password1"])
             if user:
                 login(request, user, backend="shsat.backends.EmailBackend")
