@@ -5,40 +5,17 @@
 {% block shsat_content %}
 <div class="up-wrap">
 
-  <h1 class="up-title">Your child took the Baseline.<br>Now track whether they're improving.</h1>
+  <h1 class="up-title">See exactly where they're getting tricked.</h1>
   <p class="up-sub">
-    The Baseline Test told you where your child stands. But one score is not enough.
-    The Benchmark Tests measure progress over time, and after each one, the error
-    analysis shows you exactly which wrong-answer traps are still catching them
-    and which ones they have outgrown.
+    The Baseline showed you your child's score. Benchmark Tests show you
+    why they're losing points — and whether that's changing over time.
   </p>
-
-  <!-- Methodology stats -->
-  <p class="up-section-label">Methodology</p>
-  <div class="up-stats">
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">{{ total_questions|default:"1,000+" }}</div>
-      <div class="shsat-stat-card__label">questions<br>analyzed</div>
-    </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">37</div>
-      <div class="shsat-stat-card__label">distractor trap<br>types catalogued</div>
-    </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">17</div>
-      <div class="shsat-stat-card__label">skills tracked<br>per student</div>
-    </div>
-    <div class="shsat-stat-card">
-      <div class="shsat-stat-card__value">19 + 18</div>
-      <div class="shsat-stat-card__label">ELA + Math trap<br>taxonomies</div>
-    </div>
-  </div>
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">
     <p class="up-section-label">What the error analysis looks like</p>
-    <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is an example of one trap card from a real analysis:
+    <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
+      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is one trap card from a real analysis:
     </p>
     <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -74,6 +51,27 @@
     </p>
   </div>
 
+  <!-- Methodology stats -->
+  <p class="up-section-label">Methodology</p>
+  <div class="up-stats">
+    <div class="shsat-stat-card">
+      <div class="shsat-stat-card__value">{{ total_questions|default:"1,000+" }}</div>
+      <div class="shsat-stat-card__label">questions<br>analyzed</div>
+    </div>
+    <div class="shsat-stat-card">
+      <div class="shsat-stat-card__value">37</div>
+      <div class="shsat-stat-card__label">distractor trap<br>types catalogued</div>
+    </div>
+    <div class="shsat-stat-card">
+      <div class="shsat-stat-card__value">17</div>
+      <div class="shsat-stat-card__label">skills tracked<br>per student</div>
+    </div>
+    <div class="shsat-stat-card">
+      <div class="shsat-stat-card__value">19 + 18</div>
+      <div class="shsat-stat-card__label">ELA + Math trap<br>taxonomies</div>
+    </div>
+  </div>
+
   <!-- What's included -->
   <div style="margin-bottom:48px;max-width:560px;">
     <p class="up-section-label">What's included</p>
@@ -97,11 +95,11 @@
 
   <!-- Pricing + CTA -->
   <div class="up-pricing">
-    <span class="up-pricing__early">Introductory price</span>
-    <div class="up-pricing__price">$149</div>
+    <span class="up-pricing__early">Early access price</span>
+    <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
     <div class="up-pricing__desc">One payment for all four Benchmark Tests and the full error analysis.</div>
     <a href="{% url 'shsat_checkout' %}" class="up-cta">
-      Unlock Benchmark Tests
+      Unlock all Benchmark Tests — $149
     </a>
   </div>
   <p class="up-cta-note">
@@ -112,9 +110,9 @@
 
   <!-- Baseline note -->
   <div class="up-baseline-note">
-    If you have not taken the Baseline Test yet, <a href="{% url 'shsat_test_list' %}">start there</a>.
-    It is free, full-length, and includes a basic error analysis. That way you can see
-    exactly what the platform does before you spend anything.
+    Haven't taken the Baseline yet? <a href="{% url 'shsat_test_list' %}">Start there</a> —
+    it's free, full-length, and includes a basic error analysis.
+    See what the platform does before spending anything.
   </div>
 
 </div>

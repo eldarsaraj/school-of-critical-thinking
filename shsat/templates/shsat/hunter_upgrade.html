@@ -5,18 +5,18 @@
 {% block shsat_content %}
 <div class="up-wrap">
 
-  <h1 class="up-title">The Baseline showed you where your child is.<br>Benchmarks show whether they're getting closer.</h1>
+  <h1 class="up-title">See exactly where they're losing points.</h1>
   <p class="up-sub">
-    Hunter does not publish practice tests. That makes it hard to know if your child
-    is actually improving or just doing the same work on repeat. The Benchmark Tests
-    give you that signal: real Hunter-format tests with full error analysis after each one.
+    Hunter doesn't publish practice tests, so most families have no way to
+    measure progress. Benchmark Tests fix that: real Hunter-format exams
+    with full error analysis after each one.
   </p>
 
   <!-- Error analysis preview -->
   <div style="margin-bottom:48px;max-width:560px;">
     <p class="up-section-label">What the error analysis looks like</p>
-    <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is an example of one trap card from a real analysis:
+    <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
+      After every test, the platform identifies which wrong-answer traps caught your child and shows the exact questions affected. Here is one trap card from a real analysis:
     </p>
     <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
@@ -75,11 +75,11 @@
 
   <!-- Pricing + CTA -->
   <div class="up-pricing">
-    <span class="up-pricing__early">Introductory price</span>
-    <div class="up-pricing__price">$149</div>
+    <span class="up-pricing__early">Early access price</span>
+    <div class="up-pricing__price">$149 <span class="up-pricing__was">$249</span></div>
     <div class="up-pricing__desc">One payment for both Benchmark Tests and the full error analysis.</div>
     <a href="{% url 'hunter_checkout' %}" class="up-cta">
-      Unlock Benchmark Tests
+      Unlock all Benchmark Tests — $149
     </a>
   </div>
   <p class="up-cta-note">
@@ -90,9 +90,9 @@
 
   <!-- Baseline note -->
   <div class="up-baseline-note">
-    If you have not taken the Baseline Test yet, <a href="{% url 'hunter_test_list' %}">start there</a>.
-    It is free, full-length, and includes a basic error analysis. That way you can see
-    exactly what the platform does before you spend anything.
+    Haven't taken the Baseline yet? <a href="{% url 'hunter_test_list' %}">Start there</a> —
+    it's free, full-length, and includes a basic error analysis.
+    See what the platform does before spending anything.
   </div>
 
 </div>
