@@ -149,7 +149,7 @@ def upgrade(request):
                     test__is_free=True,
                     test__is_drill=False,
                 )
-                .order_by("-finished_at")
+                .order_by("-submitted_at")
                 .first()
             )
             if baseline_attempt:
