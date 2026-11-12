@@ -8,7 +8,7 @@
 
   <h1 class="up-title">The secret to all test prep: knowing where the root of the problem is.</h1>
   <p class="up-sub">
-    Hunter High School doesn't publish practice tests, so most families walk into the exam with no 
+    Hunter High School doesn't publish practice tests, so most families walk into the exam with no
     idea whether their child is ready. Blanket test prep is a shot in the dark; it costs you money
     but it doesn't tell you what exactly are your child's weak points.
 
@@ -16,53 +16,20 @@
     your child is losing points, so you can target the exact areas that need work.
   </p>
 
-  <div class="up-cta-group">
-    <a href="{% url 'hunter_checkout' %}" class="up-cta--early">
-      See my child's full error analysis — $149
+  <!-- Pricing + CTA -->
+  <div class="up-pricing">
+    <span class="up-pricing__early">Early access price</span>
+    <div class="up-pricing__price">$149 <span class="up-pricing__was">$249</span></div>
+    <a href="{% url 'hunter_checkout' %}" class="up-cta">
+      Unlock both Benchmark Tests — $149
     </a>
-    {% if top_trap_label %}
-    <div class="up-top-trap">
-      <div class="up-top-trap__label">Your child's top trap from the Baseline: <strong>{{ top_trap_label }}</strong></div>
-      <div class="up-top-trap__note">That's one pattern. The full report shows them all.</div>
-    </div>
-    {% endif %}
   </div>
+  <p class="up-cta-note">
+    Secure checkout via Stripe. Not sure yet? Take the <a href="{% url 'hunter_test_list' %}">free Baseline</a> first so you know exactly what you're buying.<br>
+    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
+  </p>
 
   <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin-bottom:48px;border-radius:6px;">
-
-  <!-- Error analysis preview -->
-  <div style="margin-bottom:48px;">
-    <p class="up-section-label">What you'll see after every test</p>
-    <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      Here's one trap card from a real report:
-    </p>
-    <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-        <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-weight:700;font-size:15px;color:#240f05;">Inference Leap</span>
-        <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#aba784;font-weight:600;">3 Qs</span>
-      </div>
-      <p style="font-size:13px;color:rgba(36,15,5,0.5);margin:0 0 12px;line-height:1.55;font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;">
-        Your child draws a conclusion the passage doesn't support — the reasoning feels logical, but the text never actually gets there.
-      </p>
-      <div style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;border-top:1px solid rgba(36,15,5,0.06);padding-top:10px;">
-        <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;">
-          <span style="font-weight:600;color:#aba784;min-width:32px;">Q8</span>
-          <span style="color:rgba(36,15,5,0.45);">Inference</span>
-          <span style="margin-left:auto;">Chose <strong>A</strong>, correct was <strong>C</strong></span>
-        </div>
-        <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;border-top:1px solid rgba(36,15,5,0.04);">
-          <span style="font-weight:600;color:#aba784;min-width:32px;">Q19</span>
-          <span style="color:rgba(36,15,5,0.45);">Main Idea</span>
-          <span style="margin-left:auto;">Chose <strong>D</strong>, correct was <strong>B</strong></span>
-        </div>
-        <div style="display:flex;gap:12px;padding:6px 0;color:rgba(36,15,5,0.25);border-top:1px solid rgba(36,15,5,0.04);filter:blur(2px);user-select:none;">
-          <span style="font-weight:600;min-width:32px;">Q27</span>
-          <span>Evidence</span>
-          <span style="margin-left:auto;">Chose <strong>B</strong>, correct was <strong>D</strong></span>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- What you get -->
   <p class="up-section-label">What you get</p>
@@ -83,38 +50,6 @@
       <div class="up-feature__title">Progress over time</div>
       <div class="up-feature__body">See whether your child is closing the gap or staying flat.</div>
     </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Yours to keep</div>
-      <div class="up-feature__body">One payment, no subscription, no expiry.</div>
-    </div>
-  </div>
-
-  <!-- Credibility -->
-  <div class="up-credibility">
-    <p class="up-section-label">Built by a professor who studies this test</p>
-    <p>
-      I'm Eldar, a professor of critical thinking. I analyzed Hunter-style questions
-      to find the traps the exam uses over and over. This platform finds which ones
-      catch your child.
-    </p>
-  </div>
-
-  <!-- Pricing + CTA -->
-  <div class="up-pricing">
-    <span class="up-pricing__early">Early access price</span>
-    <div class="up-pricing__price">$149 <span class="up-pricing__was">$249</span></div>
-    <a href="{% url 'hunter_checkout' %}" class="up-cta">
-      Unlock both Benchmark Tests — $149
-    </a>
-  </div>
-  <p class="up-cta-note">
-    Secure checkout via Stripe. Not sure yet? Take the <a href="{% url 'hunter_test_list' %}">free Baseline</a> first so you know exactly what you're buying.<br>
-    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
-  </p>
-
-  <!-- Baseline note -->
-  <div class="up-baseline-note">
-    Haven't taken the Baseline? <a href="{% url 'hunter_test_list' %}">Start free here.</a>
   </div>
 
 </div>

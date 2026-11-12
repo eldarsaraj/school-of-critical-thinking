@@ -8,63 +8,29 @@
 
   <h1 class="up-title">Your child isn't losing points at random.</h1>
   <p class="up-sub">
-    There are patterns in your child's test answers: more often than not, they will 
+    There are patterns in your child's test answers: more often than not, they will
     fall for the same few traps. The only way to prepare for the test efficiently is to
     identify these patterns and target them as early as possible.
 
     Benchmark Tests show you these patterns with clear, scientific, and data-based precision.
   </p>
 
-  <div class="up-cta-group">
-    <a href="{% url 'shsat_checkout' %}" class="up-cta--early">
-      See my child's full analysis — $149
+  <!-- Pricing + CTA -->
+  <div class="up-pricing">
+    <span class="up-pricing__early">Early access price</span>
+    <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
+    <div class="up-pricing__desc">Less than two hours with a private tutor, for four full tests and a complete map of your child's mistakes.</div>
+    <a href="{% url 'shsat_checkout' %}" class="up-cta">
+      Unlock all Benchmark Tests — $149
     </a>
-    {% if top_trap_label %}
-    <div class="up-top-trap">
-      <div class="up-top-trap__label">Your child's top trap from the Baseline: <strong>{{ top_trap_label }}</strong></div>
-      <div class="up-top-trap__note">That's one pattern. You want to know them all.</div>
-    </div>
-    {% endif %}
   </div>
+  <p class="up-cta-note">
+    Secure checkout via Stripe. One payment, no subscription.<br>
+    By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.<br>
+    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
+  </p>
 
   <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin-bottom:48px;border-radius:6px;">
-
-  <!-- Error analysis preview -->
-  <div style="margin-bottom:48px;">
-    <p class="up-section-label">What you'll see after every test</p>
-    <p style="font-size:14px;line-height:1.7;color:rgba(36,15,5,0.55);margin-bottom:20px;">
-      Here's one trap card from a real report:
-    </p>
-    <div style="border-left:3px solid #7a8775;background:#f9f8f4;border-radius:0 6px 6px 0;padding:16px 20px;margin-bottom:16px;">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-        <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-weight:700;font-size:15px;color:#240f05;">Surface Match</span>
-        <span style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#aba784;font-weight:600;">4 Qs</span>
-      </div>
-      <p style="font-size:13px;color:rgba(36,15,5,0.5);margin:0 0 12px;line-height:1.55;font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;">
-        The correct answer is about the passage's deeper point, but your child picks the choice that repeats familiar words from the text.
-      </p>
-      <div style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;border-top:1px solid rgba(36,15,5,0.06);padding-top:10px;">
-        <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;">
-          <span style="font-weight:600;color:#aba784;min-width:32px;">Q12</span>
-          <span style="color:rgba(36,15,5,0.45);">Vocabulary</span>
-          <span style="margin-left:auto;">Chose <strong>B</strong>, correct was <strong>D</strong></span>
-        </div>
-        <div style="display:flex;gap:12px;padding:6px 0;color:#240f05;border-top:1px solid rgba(36,15,5,0.04);">
-          <span style="font-weight:600;color:#aba784;min-width:32px;">Q31</span>
-          <span style="color:rgba(36,15,5,0.45);">Vocabulary</span>
-          <span style="margin-left:auto;">Chose <strong>A</strong>, correct was <strong>C</strong></span>
-        </div>
-        <div style="display:flex;gap:12px;padding:6px 0;color:rgba(36,15,5,0.25);border-top:1px solid rgba(36,15,5,0.04);filter:blur(2px);user-select:none;">
-          <span style="font-weight:600;min-width:32px;">Q44</span>
-          <span>Inference</span>
-          <span style="margin-left:auto;">Chose <strong>C</strong>, correct was <strong>A</strong></span>
-        </div>
-      </div>
-    </div>
-    <p style="font-size:13px;color:rgba(36,15,5,0.4);line-height:1.5;margin:0;">
-      The full report covers every trap your child falls for in ELA and Math. The free Baseline showed you one.
-    </p>
-  </div>
 
   <!-- What you get -->
   <p class="up-section-label">What you get</p>
@@ -85,35 +51,6 @@
       <div class="up-feature__title">Yours to keep</div>
       <div class="up-feature__body">One payment, no subscription, no expiry.</div>
     </div>
-  </div>
-
-  <!-- Credibility -->
-  <div class="up-credibility">
-    <p class="up-section-label">Built by a professor, not a test-prep factory</p>
-    <p>
-      I'm Eldar, a professor of critical thinking. I analyzed {{ total_questions|default:"1,000+" }} real SHSAT questions and found
-      37 traps the test uses over and over. This platform finds which of them your child keeps falling for.
-    </p>
-  </div>
-
-  <!-- Pricing + CTA -->
-  <div class="up-pricing">
-    <span class="up-pricing__early">Early access price</span>
-    <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
-    <div class="up-pricing__desc">Less than two hours with a private tutor, for four full tests and a complete map of your child's mistakes.</div>
-    <a href="{% url 'shsat_checkout' %}" class="up-cta">
-      Unlock all Benchmark Tests — $149
-    </a>
-  </div>
-  <p class="up-cta-note">
-    Secure checkout via Stripe. One payment, no subscription.<br>
-    By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.<br>
-    Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
-  </p>
-
-  <!-- Baseline note -->
-  <div class="up-baseline-note">
-    Haven't taken the Baseline? <a href="{% url 'shsat_test_list' %}">Start free here.</a>
   </div>
 
 </div>
