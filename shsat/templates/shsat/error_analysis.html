@@ -317,7 +317,7 @@
 <!-- Unpaid: show top trap fully, blur the rest, upgrade CTA -->
 {% if trap_cards %}
 <p class="shsat-section-title" style="margin-top:12px;">Detailed trap analysis</p>
-<p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:rgba(0,0,0,0.45);margin:-8px 0 24px;">Which wrong-answer patterns caught your child on this test.</p>
+<p style="font-size:13px;color:rgba(0,0,0,0.45);margin:-8px 0 24px;">Which wrong-answer patterns caught your child on this test.</p>
 
 {# Show the #1 trap (highest count) fully visible as a free preview #}
 {% with top_trap=trap_cards.0 %}
@@ -342,9 +342,22 @@
     {% endfor %}
   </div>
 </div>
-<p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#aba784;margin:16px 0 24px;">
+<p style="font-size:13px;color:#aba784;margin:16px 0 24px;">
   This is your child's #1 trap on this test. {% if trap_cards|length > 1 %}There {{ trap_cards|length|add:"-1" }} more trap{{ trap_cards|length|add:"-1"|pluralize }} below — unlock the full analysis to see them all.{% endif %}
 </p>
+
+<!-- Upgrade CTA -->
+<div style="border:1px solid #111;padding:28px 24px;margin-bottom:32px;">
+  <p style="font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em;">Unlock the full Error Analysis</p>
+  <p style="font-size:14px;line-height:1.65;color:rgba(0,0,0,.55);margin-bottom:20px;">
+    {% if trap_cards|length > 1 %}Your child caught {{ trap_cards|length }} different traps on this test. You've seen the worst one — unlock the rest with question-by-question detail, explanations, and full question review.{% else %}See every distractor trap with question-by-question detail, parent insights, and full question review with explanations.{% endif %}
+    Then track progress across {% if is_hunter %}2 Benchmark Tests{% else %}4 Benchmark Tests{% endif %}.
+  </p>
+  <a href="{% if is_hunter %}{% url 'hunter_upgrade' %}{% else %}{% url 'shsat_upgrade' %}{% endif %}" class="shsat-btn" style="background:#111;color:#fff;border-color:#111;">
+    Unlock Full Analysis + Benchmark Tests
+  </a>
+</div>
+
 {% endif %}
 {% endwith %}
 
@@ -378,19 +391,8 @@
 
 {% endif %}
 
-<!-- Upgrade CTA for full analysis -->
-<div style="border:1px solid #111;padding:28px 24px;margin-top:32px;max-width:560px;">
-  <p style="font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em;">Unlock the full Error Analysis</p>
-  <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;line-height:1.65;color:rgba(0,0,0,.55);margin-bottom:20px;">
-    {% if trap_cards|length > 1 %}Your child caught {{ trap_cards|length }} different traps on this test. You've seen the worst one — unlock the rest with question-by-question detail, explanations, and full question review.{% else %}See every distractor trap with question-by-question detail, parent insights, and full question review with explanations.{% endif %}
-    Then track progress across {% if is_hunter %}2 Benchmark Tests{% else %}4 Benchmark Tests{% endif %}.
-  </p>
-  <a href="{% if is_hunter %}{% url 'hunter_upgrade' %}{% else %}{% url 'shsat_upgrade' %}{% endif %}" class="shsat-btn" style="background:#111;color:#fff;border-color:#111;">
-    Unlock Full Analysis + Benchmark Tests — $149
-  </a>
-</div>
-
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center;">
+  <a href="{% if is_hunter %}{% url 'hunter_upgrade' %}{% else %}{% url 'shsat_upgrade' %}{% endif %}" class="shsat-btn" style="background:#111;color:#fff;border-color:#111;">Unlock Full Analysis</a>
   <a href="{% if is_hunter %}{% url 'hunter_dashboard' %}{% else %}{% url 'shsat_dashboard' %}{% endif %}" class="shsat-btn shsat-btn--outline">Back to dashboard</a>
 </div>
 {% endif %}
