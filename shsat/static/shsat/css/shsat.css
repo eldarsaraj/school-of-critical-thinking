@@ -2203,6 +2203,15 @@
   font-size: 15px;
   color: #240f05;
 }
+.up-top-trap__name {
+  display: inline-block;
+  background: #ab553f;
+  color: #fffef8;
+  font-weight: 700;
+  padding: 2px 12px;
+  border-radius: 3px;
+  margin-left: 2px;
+}
 .up-top-trap__note {
   font-size: 14px;
   color: rgba(36,15,5,0.55);
