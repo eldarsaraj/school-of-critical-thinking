@@ -2194,28 +2194,34 @@
 .up-top-trap {
   background: #eee2d3;
   border-radius: 6px;
-  padding: 20px 24px;
+  padding: 24px 28px;
   margin-bottom: 48px;
   max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 .up-top-trap__label {
-  font-weight: 600;
-  font-size: 15px;
-  color: #240f05;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(36,15,5,0.7);
+  line-height: 1;
 }
 .up-top-trap__name {
   display: inline-block;
   background: #ab553f;
   color: #fffef8;
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
   font-weight: 700;
-  padding: 2px 12px;
-  border-radius: 3px;
-  margin-left: 2px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  line-height: 1;
 }
 .up-top-trap__note {
   font-size: 14px;
   color: rgba(36,15,5,0.55);
-  margin-top: 6px;
+  line-height: 1;
 }
 
 /* ── Credibility section ── */
