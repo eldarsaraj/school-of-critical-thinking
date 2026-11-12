@@ -2190,18 +2190,17 @@
 
 /* ── Top trap callout ── */
 .up-top-trap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
   background: #eee2d3;
   border-radius: 6px;
-  padding: 24px 28px;
+  padding: 16px 24px;
   margin-bottom: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
 }
 .up-top-trap__label {
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(36,15,5,0.7);
+  font-size: 13px;
+  color: rgba(36,15,5,0.6);
   line-height: 1;
 }
 .up-top-trap__name {
@@ -2209,15 +2208,15 @@
   background: #ab553f;
   color: #fffef8;
   font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 4px;
   line-height: 1;
 }
 .up-top-trap__note {
-  font-size: 14px;
-  color: rgba(36,15,5,0.55);
+  font-size: 13px;
+  color: rgba(36,15,5,0.45);
   line-height: 1;
 }
 
