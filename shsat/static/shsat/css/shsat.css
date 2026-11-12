@@ -2188,36 +2188,32 @@
   font-weight: 600;
 }
 
-/* ── Top trap callout ── */
-.up-top-trap {
+/* ── CTA + trap callout group ── */
+.up-cta-group {
   display: inline-flex;
   flex-direction: column;
-  gap: 8px;
-  background: #eee2d3;
-  border-radius: 6px;
-  padding: 16px 24px;
   margin-bottom: 48px;
+}
+.up-cta-group .up-cta--early {
+  margin-bottom: 0;
+}
+
+/* ── Top trap callout ── */
+.up-top-trap {
+  background: #eee2d3;
+  border-radius: 0 0 6px 6px;
+  padding: 12px 20px;
 }
 .up-top-trap__label {
   font-size: 13px;
   color: rgba(36,15,5,0.6);
-  line-height: 1;
-}
-.up-top-trap__name {
-  align-self: flex-start;
-  background: #ab553f;
-  color: #fffef8;
-  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 4px;
-  line-height: 1;
+  line-height: 1.5;
 }
 .up-top-trap__note {
   font-size: 13px;
   color: rgba(36,15,5,0.45);
-  line-height: 1;
+  line-height: 1.5;
+  margin-top: 2px;
 }
 
 /* ── Credibility section ── */

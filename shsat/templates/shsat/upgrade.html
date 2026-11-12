@@ -15,18 +15,17 @@
     Benchmark Tests show you these patterns with clear, scientific, and data-based precision.
   </p>
 
-  <a href="{% url 'shsat_checkout' %}" class="up-cta--early">
-    See my child's full analysis — $149
-  </a>
-
-  {% if top_trap_label %}
-  <!-- Personalized top trap callout -->
-  <div class="up-top-trap">
-    <div class="up-top-trap__label">Your child's top trap from the Baseline</div>
-    <span class="up-top-trap__name">{{ top_trap_label }}</span>
-    <div class="up-top-trap__note">That's one pattern. You want to know them all.</div>
+  <div class="up-cta-group">
+    <a href="{% url 'shsat_checkout' %}" class="up-cta--early">
+      See my child's full analysis — $149
+    </a>
+    {% if top_trap_label %}
+    <div class="up-top-trap">
+      <div class="up-top-trap__label">Your child's top trap from the Baseline: <strong>{{ top_trap_label }}</strong></div>
+      <div class="up-top-trap__note">That's one pattern. You want to know them all.</div>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 
   <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin-bottom:48px;border-radius:6px;">
 
