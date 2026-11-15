@@ -29,6 +29,7 @@ class EventRegistration(models.Model):
     token = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     reminder_24h_sent = models.BooleanField(default=False)
     reminder_1h_sent = models.BooleanField(default=False)
+    followup_sent = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

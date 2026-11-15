@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slides + a pilot offer</title>
+</head>
+<body style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 40px 24px; color: #1a1a1a; line-height: 1.7;">
+
+  <p style="margin: 0 0 24px 0;">Hi {{ registration.name|truncatewords:1 }},</p>
+
+  <p style="margin: 0 0 16px 0;">
+    Thanks for joining "{{ session.title }}." {% if has_attachment %}The slides are attached.{% endif %}
+  </p>
+
+  <p style="margin: 0 0 16px 0;">
+    If you'd like to see where your child stands, the free diagnostic is here:
+  </p>
+
+  <p style="margin: 0 0 24px 0;">
+    <a href="{{ base_url }}/hunter/signup/" style="color: #1a1a1a; font-weight: bold;">Start the free Baseline Test &rarr;</a>
+  </p>
+
+  <p style="margin: 0 0 16px 0;">
+    I'm also running a small pilot with 20 families before the January test. Pilot families get the full analytics report (normally $149) for $49, and in return I ask for short feedback on what was useful.
+  </p>
+
+  <p style="margin: 0 0 24px 0;">
+    <a href="{{ base_url }}/hunter/upgrade/" style="color: #1a1a1a; font-weight: bold;">See pilot details &rarr;</a>
+  </p>
+
+  <p style="margin: 0 0 24px 0;">
+    Use the code <strong>PILOT49</strong> at checkout.
+  </p>
+
+  <p style="margin: 0 0 4px 0;">Best,</p>
+  <p style="margin: 0;">Eldar</p>
+
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 32px 0;">
+
+  <p style="margin: 0; font-size: 14px; color: #555;">
+    School of Critical Thinking
+  </p>
+
+</body>
+</html>

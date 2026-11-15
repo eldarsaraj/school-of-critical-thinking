@@ -25,6 +25,28 @@ def send_confirmation_email(registration):
     email.send(fail_silently=True)
 
 
+def send_followup_email(registration, attachment_path=None, base_url="https://schoolofcriticalthinking.org"):
+    """Send post-briefing follow-up email with pilot offer."""
+    session = registration.session
+    subject = f"Slides + a pilot offer — {session.title}"
+    has_attachment = attachment_path is not None
+    html = render_to_string("events/email_followup.html", {
+        "registration": registration,
+        "session": session,
+        "base_url": base_url.rstrip("/"),
+        "has_attachment": has_attachment,
+    })
+    email = EmailMessage(
+        subject=subject,
+        body=html,
+        to=[registration.email],
+    )
+    email.content_subtype = "html"
+    if attachment_path:
+        email.attach_file(attachment_path)
+    email.send(fail_silently=False)
+
+
 def send_reminder_email(registration, hours_label):
     """Send a reminder email with the Zoom link."""
     session = registration.session

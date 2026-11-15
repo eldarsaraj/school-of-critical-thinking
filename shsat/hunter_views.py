@@ -760,6 +760,7 @@ def hunter_create_checkout_session(request):
         client_reference_id=str(request.user.id),
         customer_email=request.user.email,
         metadata={"parent_id": str(parent.id), "product_type": "hunter"},
+        allow_promotion_codes=True,
     )
     return redirect(session.url, permanent=False)
 
