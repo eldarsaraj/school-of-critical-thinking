@@ -21,6 +21,7 @@ class Parent(models.Model):
     email_verified = models.BooleanField(default=True)  # True so existing accounts are unaffected
     email_verification_token = models.UUIDField(default=uuid.uuid4, unique=True)
     signup_source = models.CharField(max_length=50, blank=True, default="")
+    pilot_email_sent = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

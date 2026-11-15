@@ -1247,6 +1247,12 @@ def test_submit(request, test_id):
             ma_pct = round(ma_correct / ma_total * 100) if ma_total else None
             composite_pct = round(attempt.composite_score / comp_total * 100) if comp_total and attempt.composite_score is not None else None
             composite_band, _ = _hunter_band(composite_pct)
+            show_pilot_offer = (
+                attempt.test.is_free
+                and not parent.hunter_has_paid
+                and not parent.pilot_email_sent
+                and Parent.objects.filter(pilot_email_sent=True).count() < django_settings.HUNTER_PILOT_EMAIL_CAP
+            )
             body = render_to_string("shsat/email_results_hunter.html", {
                 "test_title": attempt.test.title,
                 "rc_correct": rc_correct,
@@ -1266,6 +1272,7 @@ def test_submit(request, test_id):
                 "is_baseline": attempt.test.is_free,
                 "upgrade_url": request.build_absolute_uri("/hunter/upgrade/"),
                 "hunter_has_paid": parent.hunter_has_paid,
+                "show_pilot_offer": show_pilot_offer,
             })
             send_mail(
                 subject=f"Results ready: {attempt.test.title}",
@@ -1275,6 +1282,9 @@ def test_submit(request, test_id):
                 html_message=body,
                 fail_silently=True,
             )
+            if show_pilot_offer:
+                parent.pilot_email_sent = True
+                parent.save(update_fields=["pilot_email_sent"])
         except Exception:
             pass
         return redirect("hunter_test_results", attempt_id=attempt.id)

@@ -9,7 +9,7 @@
   <p style="margin: 0 0 24px 0;">Hello,</p>
 
   <p style="margin: 0 0 16px 0;">
-    Your child has finished the <strong>{{ test_title }}</strong>. Here's how they did:
+    Congrats on your child completing the {{ test_title }}. I hope they found it useful and didn't mind the length too much! Here's how they did:
   </p>
 
   <table style="width: 100%; border-collapse: collapse; margin: 0 0 28px 0; font-size: 15px;">
@@ -47,7 +47,30 @@
     </a>
   </p>
 
-  {% if is_baseline and not hunter_has_paid %}
+  {% if show_pilot_offer %}
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 32px 0;">
+
+  <p style="margin: 0 0 8px 0; font-size: 16px; font-weight: bold;">Pilot offer: full analytics report for $49</p>
+  <p style="margin: 0 0 16px 0; font-size: 14px; color: #555; line-height: 1.7;">
+    I'm running a small pilot with 20 families before the January test. Pilot families get the full analytics report (normally $149) for $49, and in return I ask for short feedback on what was useful.
+  </p>
+  <ul style="margin: 0 0 20px 0; padding-left: 18px; font-size: 14px; color: #555; line-height: 1.8;">
+    <li>2 full-length Benchmark Tests</li>
+    <li>Question-by-question error analysis after each one</li>
+    <li>Essay evaluation with writing feedback</li>
+    <li>Score tracking across all sections</li>
+    <li>Permanent access — no subscription, no expiry</li>
+  </ul>
+  <p style="margin: 0 0 8px 0; font-size: 14px; color: #555;">
+    Use the code <strong>PILOT49</strong> at checkout.
+  </p>
+  <p style="margin: 0 0 32px 0;">
+    <a href="{{ upgrade_url }}" style="display: inline-block; padding: 12px 24px; background: #1a1a1a; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;">
+      Unlock Benchmark Tests + Full Analysis — $49 &rarr;
+    </a>
+  </p>
+
+  {% elif is_baseline and not hunter_has_paid %}
   <hr style="border: none; border-top: 1px solid #ddd; margin: 32px 0;">
 
   <p style="margin: 0 0 8px 0; font-size: 16px; font-weight: bold;">This is one data point. You need at least two.</p>
