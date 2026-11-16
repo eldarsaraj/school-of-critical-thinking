@@ -64,7 +64,7 @@ class ArticleAdmin(admin.ModelAdmin):
         if not obj or not obj.content_markdown:
             return "—"
         html = markdown.markdown(obj.content_markdown, extensions=["extra"])
-        return mark_safe(f"<div style='max-width: 760px'>{html}</div>")
+        return mark_safe(f"<div style='max-width: 760px'><style>.article-preview img {{ max-width: 300px; height: auto; }}</style><div class='article-preview'>{html}</div></div>")
 
     preview_html.short_description = "Preview"
 
