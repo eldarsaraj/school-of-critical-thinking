@@ -139,3 +139,128 @@ def compute_placement(composite: int | None, cutoffs) -> list[dict]:
             "heat_bg": heat_bg,
         })
     return result
+
+
+# ---------------------------------------------------------------------------
+# IRT (Bayesian Rasch) scoring — used for adaptive tests
+# ---------------------------------------------------------------------------
+
+import math
+from scipy.optimize import minimize_scalar
+
+IRT_CONFIG = {
+    "difficulty_map": {"easy": -0.5, "medium": 0.0, "hard": 0.6},
+    "prior_mean": 0.0,
+    "prior_sd": 1.0,
+    "routing_threshold": 0.0,
+    # Sigmoid mapping params
+    "k": 1.0,
+    "c": 1.0,
+    "theta_L": -3.0,
+    "theta_U": 4.0,
+    "score_min": 200,
+    "score_max": 650,
+}
+
+
+def irt_estimate_theta(responses):
+    """
+    MAP estimate of ability (theta) via Bayesian Rasch model.
+    responses: list of (is_correct: bool, b: float) tuples
+    Returns float theta in [-4, 4].
+    """
+    cfg = IRT_CONFIG
+    if not responses:
+        return cfg["prior_mean"]
+
+    def neg_log_posterior(theta):
+        # Prior: N(prior_mean, prior_sd)
+        prior = 0.5 * ((theta - cfg["prior_mean"]) / cfg["prior_sd"]) ** 2
+        # Likelihood: product of Rasch P(correct | theta, b)
+        ll = 0.0
+        for correct, b in responses:
+            logit = theta - b
+            # Numerically stable log-likelihood
+            if logit > 20:
+                log_p = 0.0 if correct else -logit
+            elif logit < -20:
+                log_p = logit if correct else 0.0
+            else:
+                log_p = math.log(1 / (1 + math.exp(-logit))) if correct else math.log(1 / (1 + math.exp(logit)))
+            ll -= log_p
+        return prior + ll
+
+    result = minimize_scalar(neg_log_posterior, bounds=(-4, 4), method="bounded")
+    return result.x
+
+
+def irt_route_module(responses):
+    """
+    Route to easy or hard module based on IRT theta from routing answers.
+    responses: list of (is_correct: bool, b: float) tuples
+    Returns (module: str, theta: float).
+    """
+    theta = irt_estimate_theta(responses)
+    module = "hard" if theta >= IRT_CONFIG["routing_threshold"] else "easy"
+    return module, theta
+
+
+def irt_theta_to_scaled(theta):
+    """
+    Map theta to scaled score in [score_min, score_max] via normalized sigmoid.
+    """
+    cfg = IRT_CONFIG
+    k, c = cfg["k"], cfg["c"]
+    theta_L, theta_U = cfg["theta_L"], cfg["theta_U"]
+    s_min, s_max = cfg["score_min"], cfg["score_max"]
+
+    def _sigmoid(x):
+        return 1 / (1 + math.exp(-(k * (x - c))))
+
+    sig = _sigmoid(theta)
+    sig_L = _sigmoid(theta_L)
+    sig_U = _sigmoid(theta_U)
+
+    normalized = (sig - sig_L) / (sig_U - sig_L)
+    normalized = max(0.0, min(1.0, normalized))
+    return round(s_min + normalized * (s_max - s_min))
+
+
+def irt_score_attempt(attempt):
+    """
+    Score a completed adaptive TestAttempt using IRT.
+    Returns dict with ela_scaled, math_scaled, composite.
+    """
+    from .models import Answer
+
+    cfg = IRT_CONFIG
+    diff_map = cfg["difficulty_map"]
+
+    answers = (
+        Answer.objects
+        .filter(attempt=attempt, is_correct__isnull=False)
+        .select_related("question")
+    )
+
+    ela_responses = []
+    math_responses = []
+    for a in answers:
+        b = diff_map.get(a.question.difficulty, 0.0)
+        pair = (a.is_correct, b)
+        if a.question.section == "ELA":
+            ela_responses.append(pair)
+        elif a.question.section == "Math":
+            math_responses.append(pair)
+
+    theta_ela = irt_estimate_theta(ela_responses)
+    theta_math = irt_estimate_theta(math_responses)
+
+    ela_scaled = irt_theta_to_scaled(theta_ela)
+    math_scaled = irt_theta_to_scaled(theta_math)
+    composite = irt_theta_to_scaled((theta_ela + theta_math) / 2)
+
+    return {
+        "ela_scaled": ela_scaled,
+        "math_scaled": math_scaled,
+        "composite": composite,
+    }

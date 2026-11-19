@@ -1004,17 +1004,20 @@ def test_take(request, test_id):
             ela_correct = sum(1 for a in scored if a.is_correct and a.question.section == "ELA")
             math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "Math")
             if attempt.test.is_adaptive and (attempt.ela_module or attempt.math_module):
-                from .scoring import scale_score_adaptive
-                ela_scaled = scale_score_adaptive(ela_correct, attempt.ela_module or 'easy')
-                math_scaled = scale_score_adaptive(math_correct, attempt.math_module or 'easy')
+                from .scoring import irt_score_attempt
+                scores = irt_score_attempt(attempt)
+                ela_scaled = scores["ela_scaled"]
+                math_scaled = scores["math_scaled"]
+                composite = scores["composite"]
             else:
                 ela_scaled = scale_score(min(ela_correct, 47))
                 math_scaled = scale_score(min(math_correct, 47))
+                composite = ela_scaled + math_scaled
             attempt.ela_correct = ela_correct
             attempt.math_correct = math_correct
             attempt.ela_scaled = ela_scaled
             attempt.math_scaled = math_scaled
-            attempt.composite_score = ela_scaled + math_scaled
+            attempt.composite_score = composite
         attempt.is_completed = True
         attempt.submitted_at = timezone.now()
         attempt.total_seconds = elapsed
@@ -1139,13 +1142,15 @@ def test_submit(request, test_id):
         ela_correct = sum(1 for a in scored if a.is_correct and a.question.section == "ELA")
         math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "Math")
         if attempt.test.is_adaptive and (attempt.ela_module or attempt.math_module):
-            from .scoring import scale_score_adaptive
-            ela_scaled = scale_score_adaptive(ela_correct, attempt.ela_module or 'easy')
-            math_scaled = scale_score_adaptive(math_correct, attempt.math_module or 'easy')
+            from .scoring import irt_score_attempt
+            scores = irt_score_attempt(attempt)
+            ela_scaled = scores["ela_scaled"]
+            math_scaled = scores["math_scaled"]
+            composite = scores["composite"]
         else:
             ela_scaled = scale_score(min(ela_correct, 47))
             math_scaled = scale_score(min(math_correct, 47))
-        composite = ela_scaled + math_scaled
+            composite = ela_scaled + math_scaled
 
     elapsed = int((timezone.now() - attempt.started_at).total_seconds())
 
@@ -2018,14 +2023,24 @@ def assign_modules(request):
             .select_related('question')
         )
         r_correct = r_total = 0
+        responses = []
         for a in routing_answers:
             r_total += 1
-            if a.selected_answer and a.selected_answer.upper() == a.question.correct_answer.upper():
+            correct = bool(a.selected_answer and a.selected_answer.upper() == a.question.correct_answer.upper())
+            if correct:
                 r_correct += 1
+            if attempt.test.is_adaptive:
+                from .scoring import IRT_CONFIG
+                b = IRT_CONFIG["difficulty_map"].get(a.question.difficulty, 0.0)
+                responses.append((correct, b))
 
-        threshold = attempt.test.routing_threshold
-        r_pct = r_correct / r_total if r_total else 0
-        module = 'hard' if r_pct >= threshold else 'easy'
+        if attempt.test.is_adaptive and responses:
+            from .scoring import irt_route_module
+            module, _theta = irt_route_module(responses)
+        else:
+            threshold = attempt.test.routing_threshold
+            r_pct = r_correct / r_total if r_total else 0
+            module = 'hard' if r_pct >= threshold else 'easy'
         stage = f'{module}_module'
 
         if section == "ELA":
