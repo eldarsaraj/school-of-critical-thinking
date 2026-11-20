@@ -997,9 +997,11 @@ def test_take(request, test_id):
             ma_correct = sum(1 for a in scored if a.is_correct and a.question.section == "math_achievement")
             attempt.ela_correct = rc_correct
             attempt.math_correct = qr_correct + ma_correct
-            attempt.ela_scaled = rc_correct
-            attempt.math_scaled = qr_correct + ma_correct
-            attempt.composite_score = rc_correct + qr_correct + ma_correct
+            from .scoring import irt_score_hunter_attempt
+            h_scores = irt_score_hunter_attempt(attempt)
+            attempt.ela_scaled = h_scores["ela_scaled"]
+            attempt.math_scaled = h_scores["math_scaled"]
+            attempt.composite_score = h_scores["composite"]
         else:
             ela_correct = sum(1 for a in scored if a.is_correct and a.question.section == "ELA")
             math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "Math")
@@ -1135,9 +1137,11 @@ def test_submit(request, test_id):
         ma_correct = sum(1 for a in scored if a.is_correct and a.question.section == "math_achievement")
         ela_correct = rc_correct
         math_correct = qr_correct + ma_correct
-        ela_scaled = rc_correct
-        math_scaled = qr_correct + ma_correct
-        composite = rc_correct + qr_correct + ma_correct
+        from .scoring import irt_score_hunter_attempt
+        h_scores = irt_score_hunter_attempt(attempt)
+        ela_scaled = h_scores["ela_scaled"]
+        math_scaled = h_scores["math_scaled"]
+        composite = h_scores["composite"]
     else:
         ela_correct = sum(1 for a in scored if a.is_correct and a.question.section == "ELA")
         math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "Math")

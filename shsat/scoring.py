@@ -205,14 +205,11 @@ def irt_route_module(responses):
     return module, theta
 
 
-def irt_theta_to_scaled(theta):
-    """
-    Map theta to scaled score in [score_min, score_max] via normalized sigmoid.
-    """
+def _irt_normalized(theta):
+    """Normalized sigmoid of theta → value in [0.0, 1.0]."""
     cfg = IRT_CONFIG
     k, c = cfg["k"], cfg["c"]
     theta_L, theta_U = cfg["theta_L"], cfg["theta_U"]
-    s_min, s_max = cfg["score_min"], cfg["score_max"]
 
     def _sigmoid(x):
         return 1 / (1 + math.exp(-(k * (x - c))))
@@ -221,9 +218,20 @@ def irt_theta_to_scaled(theta):
     sig_L = _sigmoid(theta_L)
     sig_U = _sigmoid(theta_U)
 
-    normalized = (sig - sig_L) / (sig_U - sig_L)
-    normalized = max(0.0, min(1.0, normalized))
-    return round(s_min + normalized * (s_max - s_min))
+    return max(0.0, min(1.0, (sig - sig_L) / (sig_U - sig_L)))
+
+
+def irt_theta_to_scaled(theta):
+    """
+    Map theta to scaled score in [score_min, score_max] via normalized sigmoid.
+    """
+    s_min, s_max = IRT_CONFIG["score_min"], IRT_CONFIG["score_max"]
+    return round(s_min + _irt_normalized(theta) * (s_max - s_min))
+
+
+def irt_theta_to_percent(theta):
+    """Map theta to 0–100 percentage score."""
+    return round(_irt_normalized(theta) * 100)
 
 
 def irt_score_attempt(attempt):
@@ -258,6 +266,45 @@ def irt_score_attempt(attempt):
     ela_scaled = irt_theta_to_scaled(theta_ela)
     math_scaled = irt_theta_to_scaled(theta_math)
     composite = irt_theta_to_scaled((theta_ela + theta_math) / 2)
+
+    return {
+        "ela_scaled": ela_scaled,
+        "math_scaled": math_scaled,
+        "composite": composite,
+    }
+
+
+def irt_score_hunter_attempt(attempt):
+    """
+    Score a completed Hunter TestAttempt using IRT.
+    Returns dict with ela_scaled (0–100), math_scaled (0–100), composite (0–100).
+    """
+    from .models import Answer
+
+    diff_map = IRT_CONFIG["difficulty_map"]
+
+    answers = (
+        Answer.objects
+        .filter(attempt=attempt, is_correct__isnull=False)
+        .select_related("question")
+    )
+
+    rc_responses = []
+    math_responses = []  # QR + MA pooled
+    for a in answers:
+        b = diff_map.get(a.question.difficulty, 0.0)
+        pair = (a.is_correct, b)
+        if a.question.section == "reading_comprehension":
+            rc_responses.append(pair)
+        elif a.question.section in ("quantitative_reasoning", "math_achievement"):
+            math_responses.append(pair)
+
+    theta_rc = irt_estimate_theta(rc_responses)
+    theta_math = irt_estimate_theta(math_responses)
+
+    ela_scaled = irt_theta_to_percent(theta_rc)
+    math_scaled = irt_theta_to_percent(theta_math)
+    composite = irt_theta_to_percent((theta_rc + theta_math) / 2)
 
     return {
         "ela_scaled": ela_scaled,

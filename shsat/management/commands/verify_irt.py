@@ -9,6 +9,7 @@ from shsat.scoring import (
     irt_estimate_theta,
     irt_route_module,
     irt_theta_to_scaled,
+    irt_theta_to_percent,
 )
 
 
@@ -173,6 +174,44 @@ class Command(BaseCommand):
         check("Empty responses → prior mean",
               theta_empty == IRT_CONFIG["prior_mean"],
               f"got {theta_empty}")
+
+        # -----------------------------------------------------------------
+        self.stdout.write("\n9. Hunter percent scoring (0–100)")
+        # -----------------------------------------------------------------
+
+        # All correct → near 100%
+        all_correct_pct = irt_theta_to_percent(irt_estimate_theta(all_correct))
+        check("All correct → high percent", all_correct_pct >= 90,
+              f"got {all_correct_pct}%")
+
+        # All wrong → near 0%
+        all_wrong_pct = irt_theta_to_percent(irt_estimate_theta(all_wrong))
+        check("All wrong → low percent", all_wrong_pct <= 10,
+              f"got {all_wrong_pct}%")
+
+        # Bounds
+        check("Percent at theta -4 >= 0",
+              irt_theta_to_percent(-4.0) >= 0,
+              f"got {irt_theta_to_percent(-4.0)}%")
+        check("Percent at theta +4 <= 100",
+              irt_theta_to_percent(4.0) <= 100,
+              f"got {irt_theta_to_percent(4.0)}%")
+
+        # Difficulty rewarded: same 60% correct, hard vs easy items
+        hunter_hard = [(True, diff["hard"])] * 30 + [(False, diff["hard"])] * 20
+        hunter_easy = [(True, diff["easy"])] * 30 + [(False, diff["easy"])] * 20
+        pct_hard = irt_theta_to_percent(irt_estimate_theta(hunter_hard))
+        pct_easy = irt_theta_to_percent(irt_estimate_theta(hunter_easy))
+        check("Hard items correct → higher percent than easy",
+              pct_hard > pct_easy,
+              f"hard={pct_hard}%, easy={pct_easy}%")
+
+        # Percent and scaled use same theta → consistent ordering
+        for t in [-2.0, 0.0, 1.0, 2.0]:
+            pct = irt_theta_to_percent(t)
+            check(f"Percent at theta={t} in [0, 100]",
+                  0 <= pct <= 100,
+                  f"got {pct}%")
 
         # -----------------------------------------------------------------
         # Summary
