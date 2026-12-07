@@ -9,7 +9,11 @@
 
   <p style="margin: 0 0 24px 0;">{{ registration.name }},</p>
 
-  {% if hours_label == "24h" %}
+  {% if hours_label == "early" %}
+  <p style="margin: 0 0 16px 0;">
+    Just a quick reminder: your Hunter Test Briefing is <strong>this Wednesday</strong>.
+  </p>
+  {% elif hours_label == "24h" %}
   <p style="margin: 0 0 16px 0;">
     Your Hunter Test Briefing is <strong>tomorrow</strong>.
   </p>
@@ -23,7 +27,7 @@
   <p style="margin: 0 0 8px 0;"><strong>Time:</strong> {{ session.date_time|date:"g:i A e" }}</p>
   <p style="margin: 0 0 24px 0;">
     <strong>Zoom link:</strong>
-    <a href="{{ session.zoom_link }}" style="color: #1a1a1a;">{{ session.zoom_link }}</a>
+    <a href="{{ session.zoom_link }}" style="color: #1a1a1a;">Join Zoom Meeting</a>
   </p>
 
   <p style="margin: 0 0 16px 0;">See you there.</p>
