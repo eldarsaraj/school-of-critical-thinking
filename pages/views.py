@@ -193,9 +193,9 @@ def thank_you(request):
 def sample_pdf(request):
     import os
     # staticfiles/ is where WhiteNoise serves from in production; fall back to static/ in dev
-    pdf_path = os.path.join(settings.BASE_DIR, "staticfiles", "Lessons", "Lesson_1.pdf")
+    pdf_path = os.path.join(settings.BASE_DIR, "staticfiles", "Lessons", "Seeing Patterns-SAMPLE.pdf")
     if not os.path.exists(pdf_path):
-        pdf_path = os.path.join(settings.BASE_DIR, "static", "Lessons", "Lesson_1.pdf")
+        pdf_path = os.path.join(settings.BASE_DIR, "static", "Lessons", "Seeing Patterns-SAMPLE.pdf")
     response = FileResponse(open(pdf_path, "rb"), content_type="application/pdf")
     response["Content-Disposition"] = 'attachment; filename="Seeing_Patterns_Sample_Lesson.pdf"'
     return response
