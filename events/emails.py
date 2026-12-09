@@ -49,11 +49,16 @@ def send_followup_email(registration, attachment_path=None, base_url="https://sc
 
 def send_reminder_email(registration, hours_label):
     """Send a reminder email with the Zoom link."""
+    import zoneinfo
     session = registration.session
-    if hours_label == "early":
-        subject = f"This Wednesday: Hunter Test Briefing — {session.date_time.strftime('%b %d')}"
+    et = session.date_time.astimezone(zoneinfo.ZoneInfo("America/New_York"))
+    date_str = et.strftime("%b %d")
+    if hours_label == "today":
+        subject = f"Tonight: Hunter Test Briefing — {date_str}"
+    elif hours_label == "early":
+        subject = f"This Wednesday: Hunter Test Briefing — {date_str}"
     elif hours_label == "24h":
-        subject = f"Tomorrow: Hunter Test Briefing — {session.date_time.strftime('%b %d')}"
+        subject = f"Tomorrow: Hunter Test Briefing — {date_str}"
     else:
         subject = "Starting soon: Hunter Test Briefing in 1 hour"
 
