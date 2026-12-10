@@ -53,7 +53,9 @@ def send_reminder_email(registration, hours_label):
     session = registration.session
     et = session.date_time.astimezone(zoneinfo.ZoneInfo("America/New_York"))
     date_str = et.strftime("%b %d")
-    if hours_label == "today":
+    if hours_label == "30min":
+        subject = "Starting soon: Hunter Test Briefing in 30 minutes"
+    elif hours_label == "today":
         subject = f"Tonight: Hunter Test Briefing — {date_str}"
     elif hours_label == "early":
         subject = f"This Wednesday: Hunter Test Briefing — {date_str}"

@@ -9,7 +9,11 @@
 
   <p style="margin: 0 0 24px 0;">{{ registration.name }},</p>
 
-  {% if hours_label == "today" %}
+  {% if hours_label == "30min" %}
+  <p style="margin: 0 0 16px 0;">
+    Your Hunter Test Briefing starts in <strong>less than 30 minutes</strong>.
+  </p>
+  {% elif hours_label == "today" %}
   <p style="margin: 0 0 16px 0;">
     Your Hunter Test Briefing is <strong>tonight</strong>.
   </p>

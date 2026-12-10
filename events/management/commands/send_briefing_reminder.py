@@ -9,7 +9,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--session-id", type=int, required=True, help="EventSession ID to target")
-        parser.add_argument("--label", type=str, default="early", choices=["today", "early", "24h", "1h"],
+        parser.add_argument("--label", type=str, default="early", choices=["30min", "today", "early", "24h", "1h"],
                             help="Reminder type: early (days before), 24h, or 1h")
         parser.add_argument("--dry-run", action="store_true", help="Preview recipients without sending")
 
