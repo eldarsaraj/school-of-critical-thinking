@@ -20,6 +20,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'shsat/css/shsat.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -27,20 +28,93 @@
 <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
 <section class="home-hero home-hero--full">
   <div class="home-hero__text">
-    <p class="home-hero__eyebrow">Education Analytics</p>
-      <h1 class="home-hero__title">How do you know if test prep is really working?</h1>
-      <p class="home-hero__sub">
-        You usually don't.
-        Every year, NYC parents spend thousands of dollars on prep,
-        only to get bad news when the results come out.
-        The explanation is always the same: the test was harder than the practice tests.
-        But by then it's already too late.
-      </p>
-      <p class="home-hero__sub">
-        I give you something I built for my own child first:
-        a science-backed precision system that shows exactly what your child needs to prep for,
-        and tells you when they're actually ready.
-      </p>
+    <p class="home-hero__eyebrow">The uncomfortable truth</p>
+    <h1 class="home-hero__title">Test prep is bullshit.</h1>
+    <p class="home-hero__sub">
+      I know a kid (let's call him Jason), who did everything right.
+      He was smart. Good grades in school, well behaved.
+      His parents paid a hefty price to get him into a summer-long prep
+      for SHSAT (a ridiculously hard standardized test in NYC).
+    </p>
+    <p class="home-hero__sub">
+      He went, diligently. Day after day, he practiced, working through
+      hundreds (perhaps even a thousand) of questions. He got better at
+      each practice test. But, six months (and five thousand dollars) later,
+      he flunked the exam. Didn't get into any of the two schools of his
+      choice.
+    </p>
+    <p class="home-hero__sub" style="color: #ab553f; font-weight: 700;">
+      Do you want to know why?
+    </p>
+  </div>
+</section>
+
+<div class="home-hero__image">
+  <img src="{% static 'images/hero-image_FINAL.png' %}" alt="">
+</div>
+
+<!-- ── The argument ────────────────────────────────────────────────────── -->
+<section class="home-hero home-hero--full" style="padding-top: 0;">
+  <div class="home-hero__text">
+    <p class="home-hero__sub">
+      Because the entire test-prep industry is predicated on parents
+      believing two faulty things:
+    </p>
+    <blockquote style="margin: 0 0 12px 0; padding-left: 20px; font-size: 18px; font-style: italic; line-height: 1.7; color: rgba(0,0,0,0.7); max-width: 60ch; border-left: 3px solid #eee2d3;">
+      The more practice the child has, the better they will do on the test
+    </blockquote>
+    <blockquote style="margin: 0 0 28px 0; padding-left: 20px; font-size: 18px; font-style: italic; line-height: 1.7; color: rgba(0,0,0,0.7); max-width: 60ch; border-left: 3px solid #eee2d3;">
+      Practice tests are similar to the real test
+    </blockquote>
+    <p class="home-hero__sub">
+      Neither of these are necessarily true, unfortunately. Education
+      research has long shown that test success depends more on quality
+      than quantity. Students themselves tell us that the real test is
+      much harder than any practice attempt they had.
+    </p>
+    <p class="home-hero__sub">
+      See what they said about SHSAT in 2026 below:
+    </p>
+  </div>
+</section>
+
+<!-- ── Student feedback chart ──────────────────────────────────────────── -->
+<div style="max-width: 720px; margin: 0 auto 48px;">
+  <div style="position: relative; height: 420px;">
+    <canvas id="studentFeedbackChart"></canvas>
+  </div>
+  <p style="font-size: 12px; color: rgba(0,0,0,0.35); margin-top: 8px;">
+    Source: analysis of 130+ test-taker comments on social media after the 2026 SHSAT
+  </p>
+</div>
+
+<section class="home-hero home-hero--full" style="padding-top: 0;">
+  <div class="home-hero__text">
+    <p class="home-hero__sub" style="color: #ab553f; font-weight: 700;">
+      The data is clear.
+    </p>
+    <p class="home-hero__sub">
+      So, what can a concerned parent do in this situation? Cashing out
+      thousands of dollars to a generic tutoring center hoping they will
+      prep your child is a shot in the dark. Even crazier is subscribing
+      to one of the newly-mushroomed websites with AI-generated questions
+      and explanations.
+    </p>
+    <p class="home-hero__sub">
+      Instead, what you should do is find a trustworthy source that will
+      tell you exactly how ready your child is for the test. Someone who
+      will show you precisely where your child makes mistakes, so you
+      know what to focus on (and stop spending both precious time and
+      money on robotic practice). Someone who cares, and is not only
+      after your money.
+    </p>
+    <p class="home-hero__sub">
+      If you have somebody like that around you, use their services and
+      count your blessings. If you don't, then let me help you. I am a
+      university professor and a dad. I reverse-engineer standardized
+      tests for pure intellectual enjoyment and concern for my daughter's
+      future. I can do the same for your child's. Let me show you.
+    </p>
     <div class="home-hero__actions">
       <a href="/test-prep/" class="home-hero__btn">Start a diagnostic</a>
       <a href="/tutor/" class="home-hero__btn home-hero__btn--secondary">For tutors</a>
@@ -48,10 +122,6 @@
     </div>
   </div>
 </section>
-
-<div class="home-hero__image">
-  <img src="{% static 'images/hero-image-4.png' %}" alt="">
-</div>
 
 <!-- ── Test cards ────────────────────────────────────────────────────────── -->
 <div class="tp-grid" style="margin-top: 24px;">
@@ -165,5 +235,93 @@
     <a href="/about/" class="home-founder__link">More about me &rarr;</a>
   </div>
 </section>
+
+<!-- ── Student feedback chart script ────────────────────────────────────── -->
+<script>
+(function () {
+  var el = document.getElementById("studentFeedbackChart");
+  if (!el) return;
+
+  var P = {
+    bar:   "#ab553f",
+    grid:  "#eee2d3",
+    text:  "#240f05",
+  };
+  var F = {
+    title: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+    label: "'Gill Sans', 'Gill Sans MT', Calibri, sans-serif",
+  };
+
+  var labels = [
+    "Prep didn't match the test",
+    "Ran out of time",
+    "Cried, \"failed\", \"bombed\"",
+    "Guessed on many questions",
+    "Wordy, multi-step problems",
+    "New item types (no multiple choice)",
+    "Old-language passages / poems",
+    "Ugly numbers (big fractions, decimals)",
+    "Wants the paper test back"
+  ];
+  var values = [19, 19, 14, 11, 5, 3, 3, 2, 2];
+
+  new Chart(el.getContext("2d"), {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: P.bar,
+        borderWidth: 0,
+        barThickness: 22,
+      }],
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { top: 36, right: 40 } },
+      plugins: {
+        title: {
+          display: true,
+          text: "What students said after the 2026 SHSAT",
+          align: "start",
+          color: P.text,
+          font: { family: F.title, size: 22, weight: "600" },
+          padding: { bottom: 24 },
+        },
+        legend: { display: false },
+        tooltip: {
+          titleFont: { family: F.label, size: 13 },
+          bodyFont: { family: F.label, size: 13 },
+          callbacks: {
+            label: function (item) { return " " + item.raw + "% of test-takers"; }
+          }
+        }
+      },
+      scales: {
+        x: {
+          min: 0, max: 25,
+          grid: { color: "rgba(238,226,211,0.5)", drawBorder: false, borderDash: [1, 3] },
+          border: { display: false },
+          ticks: {
+            font: { family: F.label, size: 13, weight: "300" },
+            color: P.text,
+            callback: function (v) { return v + "%"; }
+          }
+        },
+        y: {
+          grid: { display: false },
+          border: { display: false },
+          ticks: {
+            font: { family: F.label, size: 13 },
+            color: P.text
+          }
+        }
+      }
+    }
+  });
+})();
+</script>
 
 {% endblock %}

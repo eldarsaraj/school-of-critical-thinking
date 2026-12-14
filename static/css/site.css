@@ -216,6 +216,7 @@ main { padding: 48px 24px; }
 }
 .home-hero--full + .home-hero__image {
   margin-top: 64px;
+  margin-bottom: 48px;
 }
 .home-hero__image + .tp-grid {
   border-top: none;
