@@ -280,6 +280,9 @@ main { padding: 48px 24px; }
   .home-gap__cols { grid-template-columns: 1fr; gap: 16px; }
   .home-hero__btn,
   .home-hero__btn--ghost { display: block; width: 100%; text-align: center; box-sizing: border-box; }
+  .home-article-latest { border-radius: 0 !important; margin-left: -20px; margin-right: -20px; border-left: none !important; border-right: none !important; }
+  .home-article-latest__img { height: auto !important; }
+  .home-articles-row { grid-template-columns: 1fr !important; }
 }
 
 .home-gap__cols p {

@@ -164,19 +164,43 @@
 
 </div>
 
-<!-- ── Article promo ───────────────────────────────────────────────────── -->
+<!-- ── Articles ─────────────────────────────────────────────────────────── -->
 {% if latest_article %}
-<a href="{{ latest_article.get_absolute_url }}" class="home-article-promo" style="display:flex;gap:20px;align-items:flex-start;margin-top:24px;padding:24px 28px;border:1px solid rgba(0,0,0,0.08);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .15s;">
-  {% if latest_article.cover_image %}
-  <img src="{{ latest_article.cover_image.url }}" alt="" style="width:120px;height:80px;object-fit:cover;border-radius:6px;flex-shrink:0;">
-  {% endif %}
-  <div>
-    <p style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.35);margin:0 0 6px;">Latest article</p>
-    <p style="font-size:16px;font-weight:600;line-height:1.35;margin:0 0 6px;">{{ latest_article.title }}</p>
-    {% if latest_article.summary %}<p style="font-size:14px;line-height:1.55;color:rgba(0,0,0,0.55);margin:0 0 8px;">{{ latest_article.summary }}</p>{% endif %}
-    <span style="font-size:14px;color:rgba(0,0,0,0.55);border-bottom:1px solid rgba(0,0,0,0.2);">Read &rarr;</span>
+<div style="margin-top: 24px;">
+  <p style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.35);margin:0 0 16px;">Research & articles</p>
+
+  <!-- Latest article — large card -->
+  <a href="{{ latest_article.get_absolute_url }}" class="home-article-latest" style="display:block;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,0.08);border-radius:10px;overflow:hidden;transition:border-color .15s;">
+    {% if latest_article.cover_image %}
+    <img src="{{ latest_article.cover_image.url }}" alt="" class="home-article-latest__img" style="width:100%;height:220px;object-fit:cover;display:block;">
+    {% endif %}
+    <div style="padding:20px 24px 24px;">
+      <p style="font-size:18px;font-weight:600;line-height:1.35;margin:0 0 6px;">{{ latest_article.title }}</p>
+      {% if latest_article.summary %}<p style="font-size:14px;line-height:1.55;color:rgba(0,0,0,0.55);margin:0 0 10px;">{{ latest_article.summary }}</p>{% endif %}
+      <span style="font-size:14px;color:rgba(0,0,0,0.55);border-bottom:1px solid rgba(0,0,0,0.2);">Read &rarr;</span>
+    </div>
+  </a>
+
+  <!-- More articles — compact row -->
+  {% if more_articles %}
+  <div class="home-articles-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;">
+    {% for article in more_articles %}
+    <a href="{{ article.get_absolute_url }}" style="display:block;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,0.08);border-radius:8px;overflow:hidden;transition:border-color .15s;">
+      {% if article.cover_image %}
+      <img src="{{ article.cover_image.url }}" alt="" style="width:100%;height:120px;object-fit:cover;display:block;">
+      {% endif %}
+      <div style="padding:12px 14px 14px;">
+        <p style="font-size:14px;font-weight:600;line-height:1.35;margin:0;">{{ article.title }}</p>
+      </div>
+    </a>
+    {% endfor %}
   </div>
-</a>
+  {% endif %}
+
+  <div style="margin-top:16px;text-align:right;">
+    <a href="/articles/" style="font-size:14px;color:rgba(0,0,0,0.55);border-bottom:1px solid rgba(0,0,0,0.2);text-decoration:none;">All articles &rarr;</a>
+  </div>
+</div>
 {% endif %}
 
 <!-- ── After the baseline ───────────────────────────────────────────────── -->
