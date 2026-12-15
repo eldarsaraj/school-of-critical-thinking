@@ -31,16 +31,12 @@ def _notify_contact(name, email, message, source=""):
 
 def home(request):
     from articles.models import Article
-    published = (
+    latest_article = (
         Article.objects.filter(status=Article.Status.PUBLISHED)
         .order_by("-published_at")
+        .first()
     )
-    latest_article = published.first()
-    more_articles = list(published[1:4])
-    return render(request, "pages/home.html", {
-        "latest_article": latest_article,
-        "more_articles": more_articles,
-    })
+    return render(request, "pages/home.html", {"latest_article": latest_article})
 
 
 def test_prep(request):

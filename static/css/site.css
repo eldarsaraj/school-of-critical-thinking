@@ -280,9 +280,6 @@ main { padding: 48px 24px; }
   .home-gap__cols { grid-template-columns: 1fr; gap: 16px; }
   .home-hero__btn,
   .home-hero__btn--ghost { display: block; width: 100%; text-align: center; box-sizing: border-box; }
-  .home-article-latest { border-radius: 0 !important; margin-left: -20px; margin-right: -20px; border-left: none !important; border-right: none !important; }
-  .home-article-latest__img { height: auto !important; }
-  .home-articles-row { grid-template-columns: 1fr !important; }
 }
 
 .home-gap__cols p {
@@ -3652,8 +3649,23 @@ a.curriculum-book:hover .curriculum-book__title {
 }
 
 .research-sidebar__item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
   padding: 16px 0;
   border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-decoration: none;
+  color: inherit;
+}
+.research-sidebar__item:hover .research-sidebar__title {
+  opacity: 0.7;
+}
+.research-sidebar__thumb {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .research-sidebar__item:first-of-type {
@@ -3671,13 +3683,9 @@ a.curriculum-book:hover .curriculum-book__title {
   margin: 0 0 4px 0;
 }
 
-.research-sidebar__title a {
+.research-sidebar__title {
   text-decoration: none;
   color: inherit;
-}
-
-.research-sidebar__title a:hover {
-  opacity: 0.7;
 }
 
 .research-sidebar__meta {

@@ -47,21 +47,19 @@
     <aside class="research-sidebar">
       <p class="research-sidebar__label">Latest</p>
       {% for a in sidebar_articles %}
-      <div class="research-sidebar__item">
-        <h3 class="research-sidebar__title">
-          <a href="{% url 'articles_detail' a.slug %}">{{ a.title }}</a>
-        </h3>
-        <p class="research-sidebar__meta">
-          {% if a.published_at %}
-            <time datetime="{{ a.published_at|date:'Y-m-d' }}">{{ a.published_at|date:"F j, Y" }}</time>
-          {% endif %}
-        </p>
-        <div class="research-share">
-          <a class="research-share__btn" href="https://twitter.com/intent/tweet?url={{ request.scheme }}://{{ request.get_host }}{% url 'articles_detail' a.slug %}&text={{ a.title|urlencode }}" target="_blank" rel="noopener">X</a>
-          <a class="research-share__btn" href="https://www.facebook.com/sharer/sharer.php?u={{ request.scheme }}://{{ request.get_host }}{% url 'articles_detail' a.slug %}" target="_blank" rel="noopener">Facebook</a>
-          <a class="research-share__btn" href="https://www.linkedin.com/shareArticle?mini=true&url={{ request.scheme }}://{{ request.get_host }}{% url 'articles_detail' a.slug %}&title={{ a.title|urlencode }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{% url 'articles_detail' a.slug %}" class="research-sidebar__item">
+        {% if a.cover_image %}
+        <img class="research-sidebar__thumb" src="{{ a.cover_image.url }}" alt="">
+        {% endif %}
+        <div>
+          <h3 class="research-sidebar__title">{{ a.title }}</h3>
+          <p class="research-sidebar__meta">
+            {% if a.published_at %}
+              <time datetime="{{ a.published_at|date:'Y-m-d' }}">{{ a.published_at|date:"F j, Y" }}</time>
+            {% endif %}
+          </p>
         </div>
-      </div>
+      </a>
       {% endfor %}
     </aside>
     {% endif %}
