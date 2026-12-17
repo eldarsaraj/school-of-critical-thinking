@@ -176,10 +176,34 @@ def upgrade(request):
         except Parent.DoesNotExist:
             pass
 
+    # Debrief bonus: 48h window from baseline completion
+    debrief_eligible = False
+    debrief_hours_left = None
+    if request.user.is_authenticated:
+        try:
+            _p = Parent.objects.get(user=request.user)
+            if not _p.has_paid:
+                _ba = (
+                    TestAttempt.objects.filter(
+                        parent=_p, is_completed=True, test__exam_type="shsat",
+                        test__is_free=True, test__is_drill=False,
+                    ).order_by("-submitted_at").first()
+                )
+                if _ba:
+                    from django.utils import timezone as _tz
+                    _hrs = (_tz.now() - _ba.submitted_at).total_seconds() / 3600
+                    if _hrs < 48:
+                        debrief_eligible = True
+                        debrief_hours_left = max(0, int(48 - _hrs))
+        except Parent.DoesNotExist:
+            pass
+
     return render(request, "shsat/upgrade.html", {
         "stripe_publishable_key": django_settings.STRIPE_PUBLISHABLE_KEY,
         "total_questions": total_questions,
         "top_trap_label": top_trap_label,
+        "debrief_eligible": debrief_eligible,
+        "debrief_hours_left": debrief_hours_left,
     })
 
 
@@ -741,6 +765,12 @@ def dashboard(request):
         if baseline_attempt else None
     )
     days_remaining = max(0, 14 - days_since_baseline) if days_since_baseline is not None else None
+    hours_since_baseline = (
+        (_tz.now() - baseline_attempt.submitted_at).total_seconds() / 3600
+        if baseline_attempt else None
+    )
+    debrief_eligible = hours_since_baseline is not None and hours_since_baseline < 48 and not parent.has_paid
+    debrief_hours_left = max(0, int(48 - hours_since_baseline)) if hours_since_baseline is not None else None
 
     context = {
         "parent": parent,
@@ -768,6 +798,8 @@ def dashboard(request):
         "top_trap_count": top_trap_count,
         "days_since_baseline": days_since_baseline,
         "days_remaining": days_remaining,
+        "debrief_eligible": debrief_eligible,
+        "debrief_hours_left": debrief_hours_left,
     }
     return render(request, "shsat/dashboard.html", context)
 
@@ -1282,6 +1314,7 @@ def test_submit(request, test_id):
                 "upgrade_url": request.build_absolute_uri("/hunter/upgrade/"),
                 "hunter_has_paid": parent.hunter_has_paid,
                 "show_pilot_offer": show_pilot_offer,
+                "contact_url": request.build_absolute_uri("/contact/?from=hunter-debrief"),
             })
             send_mail(
                 subject=f"Results ready: {attempt.test.title}",
@@ -1322,6 +1355,7 @@ def test_submit(request, test_id):
             "top_trap_label": top_trap_label_email,
             "top_trap_count": top_trap_count_email,
             "has_paid": parent.has_paid,
+            "contact_url": request.build_absolute_uri("/contact/?from=shsat-debrief"),
         })
         send_mail(
             subject=f"Results ready: {attempt.test.title}",
@@ -1465,6 +1499,13 @@ def test_results(request, attempt_id):
             "remaining_skills": skills_ranked[1:6] if len(skills_ranked) > 1 else [],
         }
 
+    # Debrief bonus eligibility (48h window from test submission)
+    from django.utils import timezone as _tz
+    _hours_since = (_tz.now() - attempt.submitted_at).total_seconds() / 3600
+    _paid = parent.hunter_has_paid if is_hunter else parent.has_paid
+    debrief_eligible = attempt.test.is_free and _hours_since < 48 and not _paid
+    debrief_hours_left = max(0, int(48 - _hours_since))
+
     context = {
         "attempt": attempt,
         "ela_answers": ela_answers,
@@ -1476,7 +1517,7 @@ def test_results(request, attempt_id):
         "notes_form": notes_form,
         "is_baseline": attempt.test.is_free,
         "is_drill": attempt.test.is_drill,
-        "has_paid": parent.has_paid,
+        "has_paid": parent.hunter_has_paid if is_hunter else parent.has_paid,
         "is_hunter": is_hunter,
         "hunter_rc_answers": hunter_rc_answers,
         "hunter_qr_answers": hunter_qr_answers,
@@ -1495,6 +1536,8 @@ def test_results(request, attempt_id):
         "parent_template": "shsat/base_hunter.html" if is_hunter else "shsat/base_shsat.html",
         "show_teaser": show_teaser,
         "teaser": teaser,
+        "debrief_eligible": debrief_eligible,
+        "debrief_hours_left": debrief_hours_left,
     }
     template = "shsat/test_results_hunter.html" if is_hunter else "shsat/test_results_shsat.html"
     return render(request, template, context)

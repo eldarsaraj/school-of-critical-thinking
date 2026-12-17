@@ -100,6 +100,13 @@
     Your Error Analysis shows what went wrong — but the full version reveals every trap pattern, every skill gap,
     and a prioritized study plan. Plus 4 Benchmark Tests to track improvement.
   </p>
+  {% if debrief_eligible %}
+  <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:12px 16px;margin-bottom:20px;">
+    <p style="margin:0;font-size:14px;color:#ab553f;font-weight:600;line-height:1.6;">
+      Upgrade in the next {{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }} and get a free 30-min Zoom call where I personally walk you through these results.
+    </p>
+  </div>
+  {% endif %}
   <a href="{% url 'shsat_upgrade' %}" class="shsat-btn" style="background:#111;color:#fff;border-color:#111;">Unlock Full Analysis + Benchmark Tests — $149</a>
 </div>
 {% endif %}

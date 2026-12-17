@@ -68,7 +68,14 @@
 </p>
 {% endif %}
 
-{% if not has_paid and days_since_baseline is not None and days_since_baseline < 14 %}
+{% if debrief_eligible %}
+<div style="background:#240f05;border-radius:0;padding:14px 20px;margin:0 0 32px;">
+  <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;color:#fffef8;margin:0 0 6px;line-height:1.5;">
+    <strong style="color:#dda78c;">Bonus: free 30-min Zoom debrief</strong> — upgrade within {{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }} and I'll personally walk you through your child's results and give you a study plan.
+  </p>
+  <a href="{% url 'shsat_upgrade' %}" style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#fffef8;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(255,254,248,0.4);">Unlock Benchmarks + Debrief →</a>
+</div>
+{% elif not has_paid and days_since_baseline is not None and days_since_baseline < 14 %}
 <div style="background:#240f05;border-radius:0;padding:12px 20px;margin:0 0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
   <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;color:#fffef8;margin:0;line-height:1.4;">
     <strong style="color:#dda78c;">{{ days_remaining }} day{{ days_remaining|pluralize }}</strong> left at early access pricing
@@ -141,6 +148,11 @@
   <p style="font-size:14px;line-height:1.65;color:rgba(0,0,0,.55);margin-bottom:20px;">
     For less than half an hour of tutoring cost, get a precise insight into your child's strengths and weaknesses, so your test prep is effective where it needs to be.
   </p>
+  {% if debrief_eligible %}
+  <p style="font-size:14px;line-height:1.65;color:#ab553f;font-weight:600;margin-bottom:20px;">
+    Upgrade now and get a free 30-min Zoom call where I personally review your child's results and give you a focused study plan. Offer expires in {{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }}.
+  </p>
+  {% endif %}
   <a href="{% url 'shsat_upgrade' %}" class="shsat-btn" style="background:#111;color:#fff;border-color:#111;">
     Unlock Full Analysis + Benchmark Tests — $149
   </a>

@@ -19,6 +19,14 @@
     <span class="up-pricing__early">Early access price</span>
     <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
     <div class="up-pricing__desc">Less than two hours with a private tutor, for four full tests and a complete map of your child's mistakes.</div>
+    {% if debrief_eligible %}
+    <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:14px 18px;margin:16px 0 20px;max-width:480px;">
+      <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#ab553f;">Free bonus: 30-min Zoom debrief</p>
+      <p style="margin:0;font-size:14px;color:rgba(0,0,0,0.6);line-height:1.6;">
+        Upgrade in the next <strong>{{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }}</strong> and I'll get on a Zoom call with you to walk through your child's results, explain what the traps mean, and give you a focused study plan.
+      </p>
+    </div>
+    {% endif %}
     <a href="{% url 'shsat_checkout' %}" class="up-cta">
       Unlock Benchmark Tests + Full Error Analysis
     </a>

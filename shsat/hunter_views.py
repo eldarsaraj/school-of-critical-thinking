@@ -569,6 +569,12 @@ def hunter_dashboard(request):
         if _baseline_attempt else None
     )
     days_remaining = max(0, 14 - days_since_baseline) if days_since_baseline is not None else None
+    _hours_since_baseline = (
+        (_tz.now() - _baseline_attempt.submitted_at).total_seconds() / 3600
+        if _baseline_attempt else None
+    )
+    debrief_eligible = _hours_since_baseline is not None and _hours_since_baseline < 48 and not parent.hunter_has_paid
+    debrief_hours_left = max(0, int(48 - _hours_since_baseline)) if _hours_since_baseline is not None else None
 
     context = {
         "parent": parent,
@@ -598,6 +604,8 @@ def hunter_dashboard(request):
         "hunter_has_paid_raw": parent.hunter_has_paid,
         "days_since_baseline": days_since_baseline,
         "days_remaining": days_remaining,
+        "debrief_eligible": debrief_eligible,
+        "debrief_hours_left": debrief_hours_left,
     }
     return render(request, "shsat/hunter_dashboard.html", context)
 
@@ -732,9 +740,33 @@ def hunter_upgrade(request):
         except Parent.DoesNotExist:
             pass
 
+    # Debrief bonus: 48h window from baseline completion
+    debrief_eligible = False
+    debrief_hours_left = None
+    if request.user.is_authenticated:
+        try:
+            _p = Parent.objects.get(user=request.user)
+            if not _p.hunter_has_paid:
+                _ba = (
+                    TestAttempt.objects.filter(
+                        parent=_p, is_completed=True, test__exam_type="hunter",
+                        test__is_free=True, test__is_drill=False,
+                    ).order_by("-submitted_at").first()
+                )
+                if _ba:
+                    from django.utils import timezone as _tz
+                    _hrs = (_tz.now() - _ba.submitted_at).total_seconds() / 3600
+                    if _hrs < 48:
+                        debrief_eligible = True
+                        debrief_hours_left = max(0, int(48 - _hrs))
+        except Parent.DoesNotExist:
+            pass
+
     return render(request, "shsat/hunter_upgrade.html", {
         "stripe_publishable_key": django_settings.STRIPE_PUBLISHABLE_KEY,
         "top_trap_label": top_trap_label,
+        "debrief_eligible": debrief_eligible,
+        "debrief_hours_left": debrief_hours_left,
     })
 
 
