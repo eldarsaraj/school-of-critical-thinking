@@ -14,18 +14,29 @@
 
 <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
 <div class="sl-hero">
-  <h1 class="sl-hero__title">Hunter is one of the most selective public schools in the country. Generic prep won't get your child in.</h1>
+  <h1 class="sl-hero__title">Your kid isn't the problem. The prep method is.</h1>
   <p class="sl-hero__sub">
-    Do you know what are the rough chances of getting into Hunter College High School? About 7%. It's ridiculously
-    hard to get in. But, it's not impossible. I'm not here to sell you test-prep snake oil (though I hear it's
-    quite expensive elsewhere), but to give you a mirror: a scientifically precise benchmark of whether your child
-    is cut for this test or not.
+    7% of test-takers get into Hunter. The other 93% aren't dumb. They
+    just never found out where they were losing points until it was too
+    late.
+  </p>
+  <p class="sl-hero__sub">
+    One diagnostic test. Then, for $149, you get the full error analysis,
+    benchmark tests to track progress, and I get on a call with you, walk
+    through every mistake your child made, and tell you exactly what to
+    focus on. No tutoring package. No subscription. Just a diagnosis and
+    a plan from someone who took the test apart.
+  </p>
+  <p class="sl-hero__sub">
+    The test is free. Right now, the personal briefing comes with every
+    upgrade. This isn't for parents looking for shortcuts. It's for
+    parents who want a real answer.
   </p>
   <div class="sl-hero__actions">
     {% if user.is_authenticated %}
       <a href="{% url 'hunter_dashboard' %}" class="sl-btn">Your account &rarr;</a>
     {% else %}
-      <a href="{% url 'hunter_signup' %}" class="sl-btn">Start the free Baseline Test &rarr;</a>
+      <a href="{% url 'hunter_signup' %}" class="sl-btn">Take the free test &rarr;</a>
       <a href="{% url 'hunter_login' %}" class="sl-btn sl-btn--ghost">Log in</a>
     {% endif %}
   </div>
@@ -244,7 +255,7 @@
   {% if user.is_authenticated %}
     <a href="{% url 'hunter_dashboard' %}" class="sl-btn">Your account &rarr;</a>
   {% else %}
-    <a href="{% url 'hunter_signup' %}" class="sl-btn">Create a free account &rarr;</a>
+    <a href="{% url 'hunter_signup' %}" class="sl-btn">Take the free test &rarr;</a>
   {% endif %}
   <p class="sl-no-ai">Every week of prep without a diagnosis is a week of studying blind.</p>
 </section>
