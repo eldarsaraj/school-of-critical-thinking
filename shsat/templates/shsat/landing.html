@@ -35,13 +35,11 @@
       <a href="{% url 'shsat_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
       <a href="{% url 'shsat_login' %}" class="sl-btn sl-btn--ghost">Log in</a>
     {% endif %}
+    <div class="sl-link-btns">
+      <a href="{% url 'shsat_try_question' %}" class="sl-link-btn">Try a real question &rarr;</a>
+      <a href="{% url 'shsat_see_dashboard' %}" class="sl-link-btn">See the dashboard &rarr;</a>
+    </div>
   </div>
-</div>
-
-<!-- ── Link buttons ────────────────────────────────────────────────────────── -->
-<div class="sl-link-btns">
-  <a href="{% url 'shsat_try_question' %}" class="sl-link-btn">Try a real question &rarr;</a>
-  <a href="{% url 'shsat_see_dashboard' %}" class="sl-link-btn">See the dashboard &rarr;</a>
 </div>
 
 <!-- ── Value stack ────────────────────────────────────────────────────────── -->

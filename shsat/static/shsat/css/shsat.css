@@ -2792,25 +2792,25 @@
 /* ── Link buttons (landing page teasers) ────────────────────────────────── */
 .sl-link-btns {
   display: flex;
-  gap: 14px;
-  justify-content: center;
-  max-width: 720px;
-  margin: 40px auto 0;
+  gap: 12px;
+  margin: 4px 0 0;
+  flex-basis: 100%;
 }
 .sl-link-btn {
   display: inline-block;
   padding: 13px 28px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  color: #240f05;
-  border: 1.5px solid rgba(36,15,5,0.25);
-  border-radius: 4px;
-  transition: border-color 0.15s, background 0.15s;
+  color: #c58350;
+  border: 1.5px solid #c58350;
+  border-radius: 3px;
+  letter-spacing: .02em;
+  transition: background 0.15s, color 0.15s;
 }
 .sl-link-btn:hover {
-  border-color: #240f05;
-  background: rgba(36,15,5,0.04);
+  background: #c58350;
+  color: #fff;
 }
 @media (max-width: 600px) {
   .sl-link-btns {
