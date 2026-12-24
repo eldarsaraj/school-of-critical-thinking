@@ -105,15 +105,4 @@
   </div>
 </section>
 
-<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
-<section class="sl-cta">
-  <h2 class="sl-cta__title">Give your child the edge that actually matters.</h2>
-  <p class="sl-cta__sub">Baseline test + error analysis + 4 benchmarks + personal consultation. $149.</p>
-  {% if user.is_authenticated %}
-    <a href="{% url 'shsat_dashboard' %}" class="sl-btn">Your account &rarr;</a>
-  {% else %}
-    <a href="{% url 'shsat_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
-  {% endif %}
-</section>
-
 {% endblock %}
