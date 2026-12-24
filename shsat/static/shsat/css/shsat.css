@@ -2788,3 +2788,49 @@
     max-width: 100% !important;
   }
 }
+
+/* ── Link buttons (landing page teasers) ────────────────────────────────── */
+.sl-link-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  max-width: 720px;
+  margin: 40px auto 0;
+}
+.sl-link-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #240f05;
+  border: 1.5px solid rgba(36,15,5,0.25);
+  border-radius: 4px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.sl-link-btn:hover {
+  border-color: #240f05;
+  background: rgba(36,15,5,0.04);
+}
+@media (max-width: 600px) {
+  .sl-link-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sl-link-btn {
+    text-align: center;
+  }
+}
+
+/* ── Standalone page variants ───────────────────────────────────────────── */
+.sl-trap-demo--page {
+  margin-top: 40px;
+}
+.sl-trap-demo__intro {
+  font-size: 16px;
+  color: rgba(0,0,0,0.55);
+  margin-bottom: 28px;
+}
+.sl-preview--page {
+  margin-top: 40px;
+}

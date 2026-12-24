@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}See the Dashboard — Hunter Prep{% endblock %}
+
+{% block meta_description %}<meta name="description" content="See what your child's Hunter diagnostic dashboard looks like. Trap-by-trap error analysis, section breakdowns, and essay scoring metrics.">{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shsat/css/shsat.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Dashboard preview ──────────────────────────────────────────────────── -->
+<section class="sl-preview sl-preview--page">
+  <h1 class="sl-preview__title">What your child's diagnostic looks like</h1>
+  <p class="sl-preview__sub">
+    You'll see every mistake tagged, every pattern surfaced, and you'll know
+    which skills are strong, which traps keep catching them, and where to
+    focus next. This is a sample, but yours will be specific to your child.
+  </p>
+  {% include "pages/includes/demo_dashboard_hunter.html" %}
+</section>
+
+<!-- ── Essay scoring demo ──────────────────────────────────────────────── -->
+<section class="sl-essay-demo">
+  <p class="sl-essay-demo__label">Essay scoring preview</p>
+  <h2 class="sl-essay-demo__title">See how the writing section is scored.</h2>
+  <p class="sl-essay-demo__intro">
+    Hunter's entrance exam includes an essay (which is read and evaluated only after the
+    ELA and math sections are completed). Obviously, I don't know how they score these essays,
+    but because behind this platform is a real human expertise in writing and critical thinking,
+    I know what makes a good essay. To evaluate them using objective standards rather than personal
+    likings, I use a set of NLP (Natural Language Processing) metrics that can show strong essay writing,
+    and which correlates well with individual raters. Type in a paragraph or two below to see some of these
+    metrics (the real evaluation will be longer and more substantive).
+  </p>
+
+  <div class="sl-essay-demo__box" id="essayDemo">
+    <textarea class="sl-essay-demo__textarea" id="essayInput" placeholder="Type or paste a short paragraph here..." rows="6"></textarea>
+    <button class="sl-essay-demo__btn" id="essayScore">Score this</button>
+    <div class="sl-essay-demo__metrics" id="essayMetrics" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ── Features ──────────────────────────────────────────────────────────── -->
+<section class="sl-features">
+  <p class="sl-features__label">What you walk away with</p>
+  <div class="sl-features__grid">
+    <div class="sl-feature">
+      <p class="sl-feature__title">All four sections, full length</p>
+      <p class="sl-feature__body">Reading Comprehension, Writing, Quantitative Reasoning, and Math Achievement — the same structure as the actual Hunter entrance exam.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Which traps keep catching your child</p>
+      <p class="sl-feature__body">Every wrong answer is tagged by trap type. You'll see which mistakes they keep making, so you can isolate and hammer on those.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Skills your child really rocks (and sucks) in</p>
+      <p class="sl-feature__body">A detailed breakdown of your child's strengths and weaknesses across all skill areas.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Honest analytics, not bullshit</p>
+      <p class="sl-feature__body">Hunter doesn't publish a formula. I report what matters: section percentages and a qualitative band that tells you where your child actually stands.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Essay scoring, computed, not generated</p>
+      <p class="sl-feature__body">Writing responses are scored on deterministic NLP metrics: on-prompt relevance, vocabulary range, sentence variety, and spelling. An AI agent connects the pipeline, but no language model writes the feedback; every score is computed from the text, the same way every time.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Progress across every attempt</p>
+      <p class="sl-feature__body">Score history and percentage trends across each section. One dashboard that tracks everything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section class="sl-cta">
+  <h2 class="sl-cta__title">Give your child the edge that actually matters.</h2>
+  <p class="sl-cta__sub">Baseline test + error analysis + benchmarks + essay scoring + personal consultation. $149.</p>
+  {% if user.is_authenticated %}
+    <a href="{% url 'hunter_dashboard' %}" class="sl-btn">Your account &rarr;</a>
+  {% else %}
+    <a href="{% url 'hunter_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
+  {% endif %}
+</section>
+
+<!-- ── Essay scoring script ──────────────────────────────────────────────── -->
+<script>
+(function(){
+  var input = document.getElementById('essayInput');
+  var btn = document.getElementById('essayScore');
+  var metrics = document.getElementById('essayMetrics');
+  if (!input || !btn || !metrics) return;
+
+  btn.addEventListener('click', function(){
+    var text = input.value.trim();
+    if (!text) return;
+
+    var words = text.split(/\s+/).filter(function(w){ return w.length > 0; });
+    var wordCount = words.length;
+
+    var sentences = text.split(/(?<=[.!?])\s+/).filter(function(s){ return s.trim().length > 0; });
+    var sentCount = sentences.length || 1;
+
+    var avgLen = Math.round((wordCount / sentCount) * 10) / 10;
+
+    var sentLengths = sentences.map(function(s){ return s.split(/\s+/).filter(function(w){ return w.length > 0; }).length; });
+    var mean = sentLengths.reduce(function(a,b){ return a+b; }, 0) / sentLengths.length;
+    var variance = sentLengths.reduce(function(a,l){ return a + Math.pow(l - mean, 2); }, 0) / sentLengths.length;
+    var sd = Math.round(Math.sqrt(variance) * 10) / 10;
+
+    var lower = words.map(function(w){ return w.toLowerCase().replace(/[^a-z']/g, ''); }).filter(function(w){ return w.length > 0; });
+    var unique = {};
+    lower.forEach(function(w){ unique[w] = true; });
+    var vocabRange = lower.length > 0 ? Math.round((Object.keys(unique).length / lower.length) * 100) : 0;
+
+    var openers = {};
+    sentences.forEach(function(s){
+      var fw = s.trim().split(/\s+/)[0];
+      if (fw) openers[fw.toLowerCase().replace(/[^a-z']/g, '')] = true;
+    });
+    var openerPct = sentCount > 0 ? Math.round((Object.keys(openers).length / sentCount) * 100) : 0;
+
+    metrics.innerHTML =
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + wordCount + '</p><p class="sl-essay-demo__metric-label">Words</p></div>' +
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + sentCount + '</p><p class="sl-essay-demo__metric-label">Sentences</p></div>' +
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + avgLen + '</p><p class="sl-essay-demo__metric-label">Avg sentence length</p></div>' +
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + sd + '</p><p class="sl-essay-demo__metric-label">Sentence variety (SD)</p></div>' +
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + vocabRange + '%</p><p class="sl-essay-demo__metric-label">Vocabulary range</p></div>' +
+      '<div class="sl-essay-demo__metric"><p class="sl-essay-demo__metric-value">' + openerPct + '%</p><p class="sl-essay-demo__metric-label">Opener variety</p></div>';
+    metrics.style.display = 'grid';
+  });
+})();
+</script>
+
+{% endblock %}

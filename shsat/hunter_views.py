@@ -81,6 +81,14 @@ def hunter_landing(request):
     return render(request, "shsat/hunter_landing.html")
 
 
+def hunter_try_question(request):
+    return render(request, "shsat/hunter_try_question.html")
+
+
+def hunter_see_dashboard(request):
+    return render(request, "shsat/hunter_see_dashboard.html")
+
+
 def hunter_signup(request):
     if request.user.is_authenticated:
         return redirect("hunter_dashboard")

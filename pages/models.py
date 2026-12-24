@@ -56,3 +56,31 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.email})"
+
+
+class ScholarshipApplication(models.Model):
+    EXAM_CHOICES = [
+        ("shsat", "SHSAT"),
+        ("hunter", "Hunter"),
+    ]
+    STATUS_CHOICES = [
+        ("pending", "Pending"),
+        ("approved", "Approved"),
+        ("partial", "Partial"),
+        ("declined", "Declined"),
+    ]
+
+    parent_name = models.CharField(max_length=120)
+    email = models.EmailField()
+    child_grade = models.CharField(max_length=20)
+    school = models.CharField(max_length=200)
+    exam = models.CharField(max_length=10, choices=EXAM_CHOICES)
+    reason = models.TextField()
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="pending")
+    submitted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-submitted_at"]
+
+    def __str__(self):
+        return f"{self.parent_name} ({self.email}) — {self.exam}"

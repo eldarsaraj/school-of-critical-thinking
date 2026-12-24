@@ -29,5 +29,6 @@ urlpatterns = [
     path("thank-you/", views.thank_you, name="thank_you"),
     path("test-prep/", views.test_prep, name="test_prep"),
     path("analytics/", views.analytics, name="analytics"),
+    path("scholarships/", views.scholarships, name="scholarships"),
     path("robots.txt", robots_txt, name="robots_txt"),
 ]

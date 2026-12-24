@@ -1,17 +1,17 @@
 {% extends "shsat/base_hunter.html" %}
 {% load static %}
 
-{% block title %}Start your free baseline — Hunter Prep{% endblock %}
+{% block title %}Get them ready — Hunter Prep{% endblock %}
 
 {% block shsat_content %}
 <div class="shsat-auth">
-  <h1 class="shsat-auth__title">Start your free baseline</h1>
-  <p class="shsat-auth__sub">Full-length test. Complete error analysis. No credit card.</p>
+  <h1 class="shsat-auth__title">Create your account</h1>
+  <p class="shsat-auth__sub">Baseline test + error analysis + benchmarks + essay scoring + personal consultation. $149.</p>
 
   {% if existing_shsat %}
   <div style="margin-bottom:20px;padding:14px 18px;border:1px solid rgba(0,0,0,.1);background:rgba(0,0,0,.025);border-radius:4px;">
     <p style="font-size:14px;font-weight:600;margin:0 0 4px;">You already have an SHSAT account.</p>
-    <p style="font-size:13px;color:rgba(0,0,0,.55);margin:0 0 10px;">Log in to your existing account and add Hunter Prep access from the Account page — no second account needed.</p>
+    <p style="font-size:13px;color:rgba(0,0,0,.55);margin:0 0 10px;">Log in to your existing account and add Hunter Prep access from the Account page. No second account needed.</p>
     <a href="{% url 'shsat_login' %}" class="shsat-btn shsat-btn--sm shsat-btn--outline">Log in to SHSAT →</a>
   </div>
   {% endif %}

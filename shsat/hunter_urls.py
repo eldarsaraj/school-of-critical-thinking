@@ -4,6 +4,8 @@ from . import hunter_views, views
 urlpatterns = [
     # Public
     path("", hunter_views.hunter_landing, name="hunter_landing"),
+    path("try-a-question/", hunter_views.hunter_try_question, name="hunter_try_question"),
+    path("see-the-dashboard/", hunter_views.hunter_see_dashboard, name="hunter_see_dashboard"),
     path("signup/", hunter_views.hunter_signup, name="hunter_signup"),
     path("login/", hunter_views.hunter_login, name="hunter_login"),
     path("logout/", hunter_views.hunter_logout, name="hunter_logout"),

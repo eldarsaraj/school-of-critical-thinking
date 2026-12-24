@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Scholarships — School of Critical Thinking{% endblock %}
+
+{% block meta_description %}<meta name="description" content="Scholarship program for families who need help affording test prep diagnostics. Full and partial scholarships available for SHSAT and Hunter.">{% endblock %}
+
+{% block content %}
+
+<h1>Scholarships</h1>
+
+<div class="about-narrative">
+
+  <p>
+    I believe every kid deserves a fair shot at these tests, regardless of what
+    their parents can afford. The test prep industry doesn't agree with me on
+    this, but I don't care.
+  </p>
+
+  <p>
+    If $149 is a real financial burden for your family, I'd rather help a
+    deserving child than let price be the reason they miss out. That's what
+    this program is for.
+  </p>
+
+  <h2 style="font-size: 22px; margin-top: 40px;">What the scholarship covers</h2>
+
+  <p>
+    A <strong>full scholarship</strong> means your child gets the entire $149
+    diagnostic package at no cost. Same baseline test, same error analysis, same
+    personal consultation. No difference in quality, no asterisks.
+  </p>
+
+  <p>
+    A <strong>partial scholarship</strong> brings the price down to $75. Same
+    product, same everything.
+  </p>
+
+  <h2 style="font-size: 22px; margin-top: 40px;">Who it's for</h2>
+
+  <p>
+    Families where $149 is a genuine stretch. I ask for a short application
+    so I can understand your situation — nothing invasive, but enough for me
+    to make sure the scholarships go to families who genuinely need them.
+  </p>
+
+  <h2 style="font-size: 22px; margin-top: 40px;">The bigger picture</h2>
+
+  <p>
+    Some NYC middle schools send dozens of kids to Stuyvesant every year.
+    Others send zero. That's not because the kids are different — it's because
+    the access is different. My goal is to eventually bring this diagnostic to
+    entire schools, not just individual families. This scholarship program is
+    a first step in that direction.
+  </p>
+
+  {% if related_articles %}
+  <div class="scholarship-articles">
+    {% for article in related_articles %}
+    <a href="{{ article.get_absolute_url }}" class="scholarship-article-card">
+      {% if article.cover_image %}
+      <img src="{{ article.cover_image.url }}" alt="" class="scholarship-article-card__img">
+      {% endif %}
+      <span class="scholarship-article-card__title">{{ article.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+
+{% if sent %}
+  <p class="contact-success" role="status">
+    Application received. I'll be in touch within a few days.
+  </p>
+{% endif %}
+
+{% if errors %}
+  <p class="contact-error" role="alert">
+    Please fix the fields below and try again.
+  </p>
+{% endif %}
+
+<form method="post" class="contact-form" novalidate>
+  {% csrf_token %}
+  <div style="display:none;" aria-hidden="true">
+    <input type="text" name="website" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_parent_name">Your name</label>
+    <input
+      type="text"
+      name="parent_name"
+      id="id_parent_name"
+      required
+      autocomplete="name"
+      value="{{ form.parent_name|default:'' }}"
+      aria-invalid="{% if errors.parent_name %}true{% else %}false{% endif %}"
+    >
+    {% if errors.parent_name %}
+      <p class="contact-form__error">{{ errors.parent_name }}</p>
+    {% endif %}
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_email">Email</label>
+    <input
+      type="email"
+      name="email"
+      id="id_email"
+      required
+      autocomplete="email"
+      value="{{ form.email|default:'' }}"
+      aria-invalid="{% if errors.email %}true{% else %}false{% endif %}"
+    >
+    {% if errors.email %}
+      <p class="contact-form__error">{{ errors.email }}</p>
+    {% endif %}
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_child_grade">Child's grade</label>
+    <input
+      type="text"
+      name="child_grade"
+      id="id_child_grade"
+      required
+      placeholder="e.g. 6th grade"
+      value="{{ form.child_grade|default:'' }}"
+      aria-invalid="{% if errors.child_grade %}true{% else %}false{% endif %}"
+    >
+    {% if errors.child_grade %}
+      <p class="contact-form__error">{{ errors.child_grade }}</p>
+    {% endif %}
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_school">Child's current school</label>
+    <input
+      type="text"
+      name="school"
+      id="id_school"
+      required
+      value="{{ form.school|default:'' }}"
+      aria-invalid="{% if errors.school %}true{% else %}false{% endif %}"
+    >
+    {% if errors.school %}
+      <p class="contact-form__error">{{ errors.school }}</p>
+    {% endif %}
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_exam">Which exam?</label>
+    <select name="exam" id="id_exam" required aria-invalid="{% if errors.exam %}true{% else %}false{% endif %}">
+      <option value="" {% if not form.exam %}selected{% endif %}>Select one</option>
+      <option value="shsat" {% if form.exam == "shsat" %}selected{% endif %}>SHSAT</option>
+      <option value="hunter" {% if form.exam == "hunter" %}selected{% endif %}>Hunter</option>
+    </select>
+    {% if errors.exam %}
+      <p class="contact-form__error">{{ errors.exam }}</p>
+    {% endif %}
+  </div>
+
+  <div class="contact-form__field">
+    <label for="id_reason">Why are you applying?</label>
+    <textarea
+      name="reason"
+      id="id_reason"
+      rows="5"
+      required
+      placeholder="A short paragraph is enough."
+      aria-invalid="{% if errors.reason %}true{% else %}false{% endif %}"
+    >{{ form.reason|default:'' }}</textarea>
+    {% if errors.reason %}
+      <p class="contact-form__error">{{ errors.reason }}</p>
+    {% endif %}
+  </div>
+
+  <p class="contact-form__action">
+    <button type="submit">Submit application</button>
+  </p>
+</form>
+
+{% endblock %}

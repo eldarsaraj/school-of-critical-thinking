@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}See the Dashboard — SHSAT Prep{% endblock %}
+
+{% block meta_description %}<meta name="description" content="See what your child's SHSAT diagnostic dashboard looks like. Trap-by-trap error analysis, skill breakdowns, and cutoff projections for all eight specialized high schools.">{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shsat/css/shsat.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ── Dashboard preview ──────────────────────────────────────────────────── -->
+<section class="sl-preview sl-preview--page">
+  <h1 class="sl-preview__title">What your child's diagnostic looks like</h1>
+  <p class="sl-preview__sub">
+    You'll see every mistake tagged, every pattern surfaced, and you'll know
+    which skills are strong, which traps keep catching them, and where to
+    focus next. This is a sample, but yours will be specific to your child.
+  </p>
+  {% include "pages/includes/demo_dashboard.html" %}
+</section>
+
+<!-- ── Features ──────────────────────────────────────────────────────────── -->
+<section class="sl-features">
+  <p class="sl-features__label">What you walk away with</p>
+  <div class="sl-features__grid">
+    <div class="sl-feature">
+      <p class="sl-feature__title">Skills your child really rocks (or is terrible) in</p>
+      <p class="sl-feature__body">A detailed breakdown of your child's strengths and weaknesses across all skill areas.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Which traps keep catching your child</p>
+      <p class="sl-feature__body">Every wrong answer is tagged by trap type. You'll see which patterns repeat across the whole test, so you can hammer on those.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Can your child really get into Stuyvesant?</p>
+      <p class="sl-feature__body">Projected cutoff distances for all eight specialized high schools and where your child is likely to place based on their latest performance.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">A score that won't mislead you</p>
+      <p class="sl-feature__body">Conservative scaled scores calibrated to prevent overestimation. If I say your child is within range of Stuyvesant, they are.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Adaptive difficulty, like the real test</p>
+      <p class="sl-feature__body">The baseline routes into harder or easier modules based on performance, so the score reflects real readiness.</p>
+    </div>
+    <div class="sl-feature">
+      <p class="sl-feature__title">Progress across every attempt</p>
+      <p class="sl-feature__body">Score history, trajectory projection, and the ability to log scores from other prep books. You'll be able to track everything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section class="sl-cta">
+  <h2 class="sl-cta__title">Give your child the edge that actually matters.</h2>
+  <p class="sl-cta__sub">Baseline test + error analysis + 4 benchmarks + personal consultation. $149.</p>
+  {% if user.is_authenticated %}
+    <a href="{% url 'shsat_dashboard' %}" class="sl-btn">Your account &rarr;</a>
+  {% else %}
+    <a href="{% url 'shsat_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
+  {% endif %}
+</section>
+
+{% endblock %}

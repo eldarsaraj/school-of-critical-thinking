@@ -127,6 +127,14 @@ def landing(request):
     return render(request, "shsat/landing.html")
 
 
+def try_question(request):
+    return render(request, "shsat/try_question.html")
+
+
+def see_dashboard(request):
+    return render(request, "shsat/see_dashboard.html")
+
+
 def terms(request):
     return render(request, "shsat/terms.html")
 

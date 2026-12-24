@@ -3,18 +3,18 @@
 
 {% block title %}About — School of Critical Thinking{% endblock %}
 
-{% block meta_description %}<meta name="description" content="Founded by a philosopher and parent. Test analytics built by a reasoning researcher who reverse-engineered 1,368 SHSAT questions and identified 28 distractor traps.">{% endblock %}
+{% block meta_description %}<meta name="description" content="Built by a philosopher, researcher, and NYC parent who got tired of spending blindly on test prep. Diagnostic analytics for parents who want real answers.">{% endblock %}
 
 {% block social_meta %}
   <meta property="og:site_name" content="School of Critical Thinking" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="About — School of Critical Thinking" />
-  <meta property="og:description" content="Founded by a philosopher and parent who reverse-engineered 1,368 SHSAT questions to see what the test really measures." />
+  <meta property="og:description" content="Built by a philosopher, researcher, and NYC parent who got tired of spending blindly on test prep." />
   <meta property="og:url" content="{{ request.build_absolute_uri }}" />
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.png' %}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About — School of Critical Thinking" />
-  <meta name="twitter:description" content="Test analytics built by a reasoning researcher who reverse-engineered 1,368 SHSAT questions." />
+  <meta name="twitter:description" content="Built by a philosopher, researcher, and NYC parent who got tired of spending blindly on test prep." />
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.png' %}" />
 {% endblock %}
 
@@ -25,96 +25,92 @@
 <div class="about-narrative">
 
   <p>
-    I grew up in a war.
+    You're probably here because your child has a test coming up and you want
+    to do right by them. You've looked at the options, you've seen the prices,
+    and something doesn't add up. Thousands of dollars, months of prep, and
+    nobody can tell you exactly what your child needs to work on.
   </p>
 
   <p>
-    I came out of Bosnia as a refugee with nothing. My schooling was bad, whether because
-    of the chaos of war or the incompetence of a post-communist system.
-    Public education was my only option (my parents couldn't have paid for private school,
-    even if one had existed), and I came out of it confused and frustrated.
-    I didn't know what mattered, or how to do anything.
+    I know how that feels, and not in theory. I'm a parent in New York City.
+    When my daughter reached the age for Hunter and the SHSAT, I sat where
+    you're sitting. I looked at the same murky, overpriced options. I felt
+    the same FOMO: "If I don't sign her up for expensive prep, someone else
+    will, and their kid will get the seat."
   </p>
 
   <p>
-    Clarity came later, when I taught myself the things that mattered: statistics, philosophy,
-    logic, math. My education didn't teach me how to think. I had to do that myself.
+    But I had one advantage most parents don't. I'm a philosopher and
+    university professor, and I've spent over a decade at the City University
+    of New York teaching critical thinking and publishing research on
+    reasoning, education, and how we raise children to think for themselves.
+    A few years ago I wrote
+    <a href="https://www.nytimes.com/2019/06/06/opinion/fathers-philosophy.html" target="_blank" rel="noopener">a piece for The New York Times</a>
+    about what fatherhood teaches you about becoming a person, because these
+    questions are genuinely important to me, not just professionally but
+    personally.
   </p>
 
   <p>
-    That path led me to a Ph.D. in philosophy, a decade of teaching critical thinking at the
-    City University of New York, and published research on reasoning, education, and the ethics
-    of upbringing. Philosophy trained me to take arguments apart down to first principles. It
-    also made me allergic to bullshit, and a lot of what's sold as education is exactly that (I even
-    became an expert in bovine-excrement-as-a-language, <a href="https://link.springer.com/article/10.1007/s11406-018-9990-9" target="_blank" rel="noopener">see here</a>).
-  </p>
-
-  <div class="home-hero__image" style="margin: 24px 0 32px;">
-    <img src="{% static 'images/about-image.png' %}" alt="">
-  </div>
-
-  <p>
-    Then my daughter reached the age for NYC's admissions tests (first Hunter, then the SHSAT).
-    And I learned firsthand something I had only known in theory: from a parent's seat,
-    the test-prep industry is a bottomless pit of murky, extremely expensive options.
+    So instead of writing another check to a prep company, I did what
+    felt natural: I collected every officially released test I could find
+    and ran statistical and linguistic analysis on all of them. I mapped
+    reading complexity, classified every question by the kind of thinking
+    it demands, and tagged every wrong answer by the specific trap it sets.
+    What I found confirmed what I suspected: most test prep is built on
+    volume, not precision. Kids practice hundreds of questions, but nobody
+    tells the parent which mistakes keep repeating or why. That bothered
+    me, so I decided to build something that does.
   </p>
 
   <p>
-    We parents are easy targets. There's a special kind of NYC FOMO: "If I don't sign my child
-    up for expensive prep, someone else will, and their kid will get the seat." But few test-prep
-    companies tell you what they're actually doing. How exactly do they help your child?
-    How do they structure practice? What feedback does your child get?
-    It's nice that their tutors are young Stuy grads who aced these tests themselves.
-    But it's not enough. Standardized tests are built with science. The prep for them should be too.
+    Now, I know you're probably wary of online test prep platforms, and
+    you should be. Anybody with a ChatGPT subscription can put one together
+    over a weekend. But I'm in this out of intellectual curiosity and
+    professional interest. I research critical thinking and education
+    for a living, and this platform grew out of that work. After one
+    diagnostic test, you see exactly where your child loses points and
+    what to do about it, and then I get on a call with you and walk through
+    everything personally.
   </p>
 
   <p>
-    So I did what felt natural to me: I collected official tests and ran statistical and
-    linguistic analysis on all of them, to understand how these exams are really built.
-    I mapped reading complexity by year, classified every question by the kind of thinking
-    it asks for, and tagged every wrong answer by the specific trap it sets.
-    I started with Hunter and the SHSAT. More tests are coming.
+    Here's what I genuinely believe: the test prep industry takes advantage of
+    parental anxiety. Parents spend thousands of dollars on programs with no
+    real evidence that they work, because nobody wants to be the parent who
+    didn't try everything (I'm guily as charged). The real prep is teaching kids 
+    to think clearly — to read carefully, to notice traps, to manage time under 
+    pressure. That's what I'm building content around (on
+    <a href="https://www.youtube.com/@schoolofcriticalthinking" target="_blank" rel="noopener">YouTube</a>,
+    in articles, on this site) so parents can do a lot of this themselves. And
+    for families where $149 is a genuine stretch, I have a
+    <a href="/scholarships/">scholarship program</a>. I'd rather help your
+    deserving child than let price be the reason they miss out.
   </p>
 
   <p>
-    This platform is what came out of that work. I do two things here.
+    If you're the kind of parent who wants actual data on what your child
+    needs, not a sales pitch or a vague promise, then that's exactly what
+    I built this for.
   </p>
 
-  <p>
-    First, I publish research about standardized tests: data, insights, and practical advice
-    for parents and tutors (with lots of charts and the occasional photo collage in poor taste
-    and lame attempts at humor).
+  <p class="about-pubs-note">
+    If you're curious about my academic work, here are some recent publications, 
+    so you know I'm not an AI bot but a real human with history and expertise:
   </p>
-
-  <p>
-    Second, I make diagnostic tests so you can check how ready your child or student really is.
-    Every diagnostic test mirrors the real test's mix of skills, difficulty, and traps.
-    Every wrong answer is tagged by the type of error. After each test, you see exactly
-    which reasoning mistakes your child made most, and how to fix them.
-  </p>
-
-  <p>
-    Every Baseline test is free for parents. Not everyone can afford tutoring, and this is my
-    part in making things a little fairer. But I have to go to Trader Joe's every week too,
-    so I do charge for additional Benchmark tests and targeted practice sets.
-    They're affordable, and I think you'll find they're worth it.
-  </p>
-
-  <p>
-    Call me an optimist, but I believe anything can be broken down to first principles and
-    rebuilt from there. Done this way, anybody can learn any skill, no matter how complex.
-    Most educational programs are built for a median student who doesn't exist.
-    That's why they fail everyone else. I'm building the opposite: analytics down to
-    the atomic level, so every child learns from exactly where they are.
-  </p>
-
-  <p>
-    If there's anything I can do to help, feel free to <a href="/contact/">reach out</a>.
-  </p>
+  <ul class="about-pubs">
+    <li>
+      <a href="https://www.pdcnet.org/pdc/bvdb.nsf/purchase26?openform&fp=inquiryct&id=inquiryct_2026_0999_12_3_50" target="_blank" rel="noopener">"Critical Thinking as Structure Alignment"</a>
+      in <em>Inquiry: Critical Thinking Across the Disciplines</em>, 2026
+    </li>
+    <li>
+      <a href="https://www.tandfonline.com/doi/abs/10.1080/00131857.2026.2774934" target="_blank" rel="noopener">"How to teach AI literacy? A philosophical perspective"</a>
+      in <em>Educational Philosophy and Theory</em>, 2026
+    </li>
+  </ul>
 
   <div class="about-cta">
-    <!-- TODO: replace /baseline/ with the real URL of the free Baseline test -->
-    <a href="/shsat/" class="about-cta__btn">Take the free Baseline test &rarr;</a>
+    <a href="/test-prep/" class="about-cta__btn">Pick your test &rarr;</a>
     <a href="/analytics/" class="about-cta__btn about-cta__btn--ghost">See the methodology &rarr;</a>
   </div>
 
@@ -124,9 +120,9 @@
       <p class="about-founder-intro__label">Founder</p>
       <p class="about-founder-intro__name">Eldar Sarajlic</p>
       <p class="about-founder-intro__bio">
-        Dad. Husband. Ph.D. in philosophy. Associate Professor at the City University of New York.
+        Ph.D. in philosophy. Associate Professor at the City University of New York.
         Published researcher on reasoning, education, and the ethics of upbringing.
-        Coffee enthusiast (read: addict), bass player, rock climber, gamer.
+        NYC parent. Coffee addict.
       </p>
     </div>
   </div>

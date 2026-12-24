@@ -7,7 +7,7 @@ from django.core.mail import send_mail
 
 
 from .book_data import BOOKS
-from .models import ContactMessage, CurriculumLead, ModuleWaitlist, NewsletterSubscriber
+from .models import ContactMessage, CurriculumLead, ModuleWaitlist, NewsletterSubscriber, ScholarshipApplication
 from .module_data import MODULES_BY_SLUG
 
 
@@ -252,6 +252,69 @@ def contact(request):
         "pages/contact.html",
         {"path": path, "source": source, "sent": sent},
     )
+
+
+def scholarships(request):
+    sent = request.GET.get("sent") == "1"
+
+    if request.method == "POST":
+        # Honeypot
+        if request.POST.get("website"):
+            return redirect("/scholarships/?sent=1")
+
+        parent_name = (request.POST.get("parent_name") or "").strip()
+        email = (request.POST.get("email") or "").strip()
+        child_grade = (request.POST.get("child_grade") or "").strip()
+        school = (request.POST.get("school") or "").strip()
+        exam = (request.POST.get("exam") or "").strip()
+        reason = (request.POST.get("reason") or "").strip()
+
+        errors = {}
+        if not parent_name:
+            errors["parent_name"] = "Name is required."
+        if not email:
+            errors["email"] = "Email is required."
+        if not child_grade:
+            errors["child_grade"] = "Grade is required."
+        if not school:
+            errors["school"] = "School is required."
+        if not exam:
+            errors["exam"] = "Please select an exam."
+        if not reason:
+            errors["reason"] = "Please tell us a bit about why you're applying."
+
+        if not errors:
+            ScholarshipApplication.objects.create(
+                parent_name=parent_name,
+                email=email,
+                child_grade=child_grade,
+                school=school,
+                exam=exam,
+                reason=reason,
+            )
+            _notify_contact(parent_name, email, f"Scholarship application ({exam})\nGrade: {child_grade}\nSchool: {school}\n\n{reason}", source="scholarship")
+            return redirect("/scholarships/?sent=1")
+
+        return render(request, "pages/scholarships.html", {
+            "errors": errors,
+            "form": {
+                "parent_name": parent_name, "email": email,
+                "child_grade": child_grade, "school": school,
+                "exam": exam, "reason": reason,
+            },
+        })
+
+    from articles.models import Article
+    related_slugs = [
+        "is-the-shsat-unfair-to-black-and-hispanic-students",
+        "which-nyc-middle-schools-get-kids-into-stuyvesant",
+    ]
+    related_articles = list(Article.objects.filter(slug__in=related_slugs))
+
+    return render(request, "pages/scholarships.html", {
+        "sent": sent,
+        "related_articles": related_articles,
+    })
 
 
 def robots_txt(request):

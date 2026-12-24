@@ -13,299 +13,109 @@
 
 <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
 <div class="sl-hero">
-  <h1 class="sl-hero__title">Your kid isn't the problem. The prep method is.</h1>
+  <h1 class="sl-hero__title">What if you knew exactly what to study?</h1>
   <p class="sl-hero__sub">
-    Most SHSAT prep throws hundreds of questions at your child and hopes
-    something sticks. That's not a method. That's a Hail Mary.
+    Your child is going to sit down for the SHSAT and face a hundred
+    questions designed to trick them. You could spend months drilling
+    practice tests and hope the right topics come up, the way most
+    families do. Or you could find out, before any of that, which
+    specific traps your child actually falls for and what to do about
+    each one.
   </p>
   <p class="sl-hero__sub">
-    I do it differently. One diagnostic test, built from 1,368 real SHSAT
-    questions I analyzed. Then, if you upgrade ($149), you get the full
-    error analysis, 4 benchmark tests to track progress, and I personally
-    get on a Zoom call with you and tell you exactly where your child gets
-    tricked, why, and what to study next week. Not next semester. Next week.
-  </p>
-  <p class="sl-hero__sub">
-    The test is free. Right now, the personal briefing comes with every
-    upgrade. This isn't for parents who want a magic trick. It's for
-    parents who want to know exactly what to do.
+    That's what I built here. One diagnostic test, modeled on real SHSAT
+    data, followed by a full error analysis and a personal call where I
+    walk you through every mistake and tell you what to focus on this
+    week, not this semester.
   </p>
   <div class="sl-hero__actions">
     {% if user.is_authenticated %}
       <a href="{% url 'shsat_dashboard' %}" class="sl-btn">Your account &rarr;</a>
     {% else %}
-      <a href="{% url 'shsat_signup' %}" class="sl-btn">Take the free test &rarr;</a>
+      <a href="{% url 'shsat_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
       <a href="{% url 'shsat_login' %}" class="sl-btn sl-btn--ghost">Log in</a>
     {% endif %}
   </div>
 </div>
 
-<div class="home-hero__image">
-  <img src="{% static 'images/next-stop.png' %}" alt="">
+<!-- ── Link buttons ────────────────────────────────────────────────────────── -->
+<div class="sl-link-btns">
+  <a href="{% url 'shsat_try_question' %}" class="sl-link-btn">Try a real question &rarr;</a>
+  <a href="{% url 'shsat_see_dashboard' %}" class="sl-link-btn">See the dashboard &rarr;</a>
 </div>
 
-<!-- ── Objection handlers ──────────────────────────────────────────────── -->
-<section class="sl-diff">
-  <p class="sl-diff__label">Here's why we're different.</p>
-  <div class="sl-diff__grid">
+<!-- ── Value stack ────────────────────────────────────────────────────────── -->
+<section class="offer-stack">
+  <p class="offer-stack__label">What's included</p>
+  <h2 class="offer-stack__title">Everything between your child and an offer letter.</h2>
 
-    <div class="sl-diff-card">
-      <p class="sl-diff-card__marker">01</p>
-      <h2 class="sl-diff-card__title">My scores are deliberately conservative</h2>
-      <p class="sl-diff-card__body">
-        I'm not afraid to tell you if your child is weak at reading comprehension.
-        Better you hear it from me now than on results day. That's why I never inflate
-        scores. Every scaled score on this platform is calibrated to be strict, not flattering.
-        So if your child hits a cutoff here, they're in a strong position for test day.
-      </p>
-    </div>
+  <table class="offer-stack__table">
+    <tr class="offer-stack__row">
+      <td>Baseline Test (100 Qs, built from real SHSAT questions)</td>
+      <td>$99</td>
+    </tr>
+    <tr class="offer-stack__row">
+      <td>Full trap-by-trap error analysis</td>
+      <td>$99</td>
+    </tr>
+    <tr class="offer-stack__row">
+      <td>4 Benchmark Tests (track progress, same format as real SHSAT)</td>
+      <td>$196</td>
+    </tr>
+    <tr class="offer-stack__row">
+      <td>Personalized study plan</td>
+      <td>$100</td>
+    </tr>
+    <tr class="offer-stack__row">
+      <td>30-min personal consultation</td>
+      <td>$200</td>
+    </tr>
+    <tr class="offer-stack__total">
+      <td>Total value</td>
+      <td>$694</td>
+    </tr>
+  </table>
 
-    <div class="sl-diff-card">
-      <p class="sl-diff-card__marker">02</p>
-      <h2 class="sl-diff-card__title">No AI chatbot feedback. I'm human (imperfectly so).</h2>
-      <p class="sl-diff-card__body">
-        Anyone with a weekend and an AI account can churn out SHSAT-sounding questions
-        and "review lessons." They may even sound right. But nobody checks if they are right,
-        or if they're as hard as the real thing. I don't do that. My tests are built with
-        the same statistical methods test-makers use, and written by one person
-        (me) during one long, hot NYC summer.
-      </p>
-    </div>
-
-    <div class="sl-diff-card">
-      <p class="sl-diff-card__marker">03</p>
-      <h2 class="sl-diff-card__title">Reverse-engineered from the actual test</h2>
-      <p class="sl-diff-card__body">
-        Before I wrote a single question, I analyzed 1,368 questions from eight years
-        of DOE-released sample tests. Why? Because a practice test is only useful
-        if it looks like the real one. So every question here is built from that data:
-        same reading levels, same mix of skills, same trap types.
-        As close to the real thing as the data allows.
-      </p>
-    </div>
-
-    <div class="sl-diff-card">
-      <p class="sl-diff-card__marker">04</p>
-      <h2 class="sl-diff-card__title">If you want a shortcut, this isn't it</h2>
-      <p class="sl-diff-card__body">
-        If you want a quick solution to your test problem, look elsewhere. You must know that 
-        there are no tricks to game the SHSAT, no matter what anybody tells you. 
-        There is only hard work, both by you (the parent or a tutor) and by your child (or student).
-        This platform makes it a bit easier by telling you exactly where to focus most of your efforts.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── Interactive trap demo ────────────────────────────────────────────── -->
-<section class="sl-trap-demo">
-  <p class="sl-trap-demo__label">See it in action</p>
-  <h2 class="sl-trap-demo__title">Here's a taste of a real question. Click any answer.</h2>
-
-  <div class="sl-trap-demo__box" id="trapDemo">
-
-    <div class="sl-trap-demo__passage">
-      <p class="sl-trap-demo__passage-title">The Winter Orchard</p>
-      <div class="sl-trap-demo__passage-text">
-        <p>Nobody comes to the orchard now.<br>
-        The gate has forgotten the shape of a hand,<br>
-        and the path, uncertain, loses itself<br>
-        in a grammar of weeds gone to seed.</p>
-
-        <p>The trees stand in their black arithmetic,<br>
-        each branch a subtraction against the sky,<br>
-        holding nothing — no leaf, no fruit —<br>
-        only the cold geometry of having borne.</p>
-
-        <p>And yet the shapes are the same shapes:<br>
-        this bough still cups the ghost of an apple,<br>
-        that fork still cradles the memory of weight<br>
-        it carried through a hundred vanished summers.</p>
-
-        <p>A stranger would call them dead.<br>
-        But the roots are only reading the dark,<br>
-        counting, the way a sleeper counts,<br>
-        the slow arithmetic back toward light.</p>
-
-        <p>What looks like ending is a kind of waiting,<br>
-        a patience so deep it resembles stone.<br>
-        The orchard is not finished with the world.<br>
-        It is only holding its breath.</p>
-      </div>
-    </div>
-
-    <div class="sl-trap-demo__question">
-      <p class="sl-trap-demo__q-text">Which statement best expresses a central idea of the poem?</p>
-
-      <div class="sl-trap-demo__choices">
-        <button class="sl-trap-demo__choice" data-key="A" data-correct="false" data-trap="Changes meaning" data-explain="This uses the poem's own 'sleeper' image but sends it toward death — when the roots are counting toward light, toward return, not extinction.">
-          <span class="sl-trap-demo__choice-letter">A</span>
-          <span class="sl-trap-demo__choice-text">The orchard has calmly accepted its own death, waiting for the end the way a sleeper drifts off.</span>
-        </button>
-        <button class="sl-trap-demo__choice" data-key="B" data-correct="false" data-trap="Partly true but wrong" data-explain="The 'ghost of an apple' and 'memory of weight' are real details, but the poem's point is future renewal, not survival on memory alone.">
-          <span class="sl-trap-demo__choice-letter">B</span>
-          <span class="sl-trap-demo__choice-text">The orchard endures the winter by living on the memory of the fruit it once bore, sustained by its past rather than any future.</span>
-        </button>
-        <button class="sl-trap-demo__choice" data-key="C" data-correct="true" data-explain="Correct. The poem turns on the difference between how the orchard looks (dead) and what it is (alive, dormant, counting 'the slow arithmetic back toward light').">
-          <span class="sl-trap-demo__choice-letter">C</span>
-          <span class="sl-trap-demo__choice-text">Though it appears dead, the orchard is alive and dormant, its bare stillness a patient waiting for spring's return.</span>
-        </button>
-        <button class="sl-trap-demo__choice" data-key="D" data-correct="false" data-trap="Too broad" data-explain="This lifts off into a grand abstraction far larger and vaguer than the specific, hopeful dormancy the poem actually describes.">
-          <span class="sl-trap-demo__choice-letter">D</span>
-          <span class="sl-trap-demo__choice-text">Life and death are not opposites but merely different names for how patiently a living thing is willing to wait.</span>
-        </button>
-      </div>
-
-      <div class="sl-trap-demo__result" id="trapResult" style="display:none;">
-        <div class="sl-trap-demo__result-inner" id="trapResultInner"></div>
-      </div>
-
-      <button class="sl-trap-demo__reset" id="trapReset" style="display:none;">Try again</button>
-    </div>
-
+  <div class="offer-stack__price">
+    <span class="offer-stack__price-label">You pay</span>
+    <span class="offer-stack__price-amount">$149</span>
   </div>
 
-  <p class="sl-trap-demo__footnote">
-    This is one question from one test. My error analysis does this for all 100 of them, and then
-    shows you which trap types your child falls for most. At the end, you get a surgical diagnosis of
-    your child's readiness for the test.
-  </p>
-</section>
-
-<!-- ── Platform preview ───────────────────────────────────────────────────── -->
-<section class="sl-preview">
-  <p class="sl-preview__label">After the baseline</p>
-  <h2 class="sl-preview__title">Don't spend a dime on prep until you know it's working.</h2>
-  <p class="sl-preview__sub">
-    The aim of my Baseline and Benchmark tests is to give you a scientifically precise picture 
-    of your child's readiness for the SHSAT. Don't spend blindly on a test prep (if you really have 
-    money to waste, then sure, go ahead) before you know what exactly your child should prep for. 
-    Check below to see the example of a dashboard with your child's error analysis.
-  </p>
-  {% include "pages/includes/demo_dashboard.html" %}
-</section>
-
-<!-- ── Features ──────────────────────────────────────────────────────────── -->
-<section class="sl-features">
-  <p class="sl-features__label">What you walk away with</p>
-  <div class="sl-features__grid">
-    <div class="sl-feature">
-      <p class="sl-feature__title">Skills your child really rocks (or is terrible) in</p>
-      <p class="sl-feature__body">A detailed breakdown of your child's strenghts and weaknesses across all skill areas.</p>
-    </div>
-    <div class="sl-feature">
-      <p class="sl-feature__title">Which traps keep catching your child</p>
-      <p class="sl-feature__body">Every wrong answer is tagged by trap type. You'll see which patterns repeat across the whole test, so you can hammer on those.</p>
-    </div>
-    <div class="sl-feature">
-      <p class="sl-feature__title">Can your child really get into Stuyvesant?</p>
-      <p class="sl-feature__body">Projected cutoff distances for all eight specialized high schools and where your child is likely to place based on their latest performance.</p>
-    </div>
-    <div class="sl-feature">
-      <p class="sl-feature__title">A score that won't mislead you</p>
-      <p class="sl-feature__body">Conservative scaled scores calibrated to prevent overestimation. If I say your child is within range of Stuyvesant, they are.</p>
-    </div>
-    <div class="sl-feature">
-      <p class="sl-feature__title">Adaptive difficulty, like the real test</p>
-      <p class="sl-feature__body">The baseline routes into harder or easier modules based on performance, so the score reflects real readiness.</p>
-    </div>
-    <div class="sl-feature">
-      <p class="sl-feature__title">Progress across every attempt</p>
-      <p class="sl-feature__body">Score history, trajectory projection, and the ability to log scores from other prep books. You'll be able to track everything.</p>
-    </div>
+  <div class="offer-stack__callout offer-stack__callout--urgency">
+    Personal consultation included through <strong>March 31, 2027</strong>. After that, $200 extra.
   </div>
+
+  <div class="offer-stack__callout offer-stack__callout--guarantee">
+    If the consultation wasn't worth your time, full refund. No questions asked.
+  </div>
+
+  <a href="{% url 'shsat_signup' %}" class="offer-stack__cta">Get them ready &mdash; $149</a>
+  <p class="offer-stack__note">Secure checkout via Stripe. One payment, no subscription.</p>
 </section>
 
-<!-- ── Philosophy ────────────────────────────────────────────────────────── -->
+<!-- ── Scholarship ──────────────────────────────────────────────────────── -->
 <section class="sl-philosophy">
-  <p class="sl-philosophy__label">Why I built this</p>
-  <h2 class="sl-philosophy__title">Honestly, a lot of test prep out there is just bullshit.</h2>
+  <p class="sl-philosophy__label">Can't afford it?</p>
+  <h2 class="sl-philosophy__title">Don't let price stop you.</h2>
   <div class="sl-philosophy__body">
-    <p>Let's be honest here: most test prep is just a way to make money off of stressed parents and students. 
-      When these gigantic test-prep companies sell their expertise by saying how X% of their students
-      have gotten offers from Stuyvesant or Bronx Science, they're counting on your ignorance of statistics:
-      even if that is true, you can't really tell if those kids got in because of the prep or because of their 
-      natural ability. This is called selection bias. Smart parents will know that and be cautious before
-    they spend their entire vacation saving for a week of test prep (in case you haven't noticed, test prep
-    is waaaaaay too expensive).</p>
-    <p>I don't do that. Instead, I focus on helping your child improve. I give you information and intelligence. 
-      What you choose to do with that is up to you.
+    <p>If $149 is a real stretch for your family, tell me. I have full and
+      partial scholarships. You get the same diagnostic, the same error
+      analysis, the same consultation. The only difference is what you pay.</p>
+    <p style="margin-top: 16px;">
+      <a href="/scholarships/" class="sl-btn sl-btn--ghost">Apply for a scholarship</a>
     </p>
   </div>
 </section>
 
 <!-- ── CTA ────────────────────────────────────────────────────────────────── -->
 <section class="sl-cta">
-  <h2 class="sl-cta__title">Start with the free Baseline Test</h2>
-  <p class="sl-cta__sub">100 questions. Full trap-by-trap error analysis. No credit card.</p>
+  <h2 class="sl-cta__title">Give your child the edge that actually matters.</h2>
+  <p class="sl-cta__sub">Baseline test + error analysis + 4 benchmarks + personal consultation. $149.</p>
   {% if user.is_authenticated %}
     <a href="{% url 'shsat_dashboard' %}" class="sl-btn">Your account &rarr;</a>
   {% else %}
-    <a href="{% url 'shsat_signup' %}" class="sl-btn">Take the free test &rarr;</a>
+    <a href="{% url 'shsat_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
   {% endif %}
-  <p class="sl-no-ai">Be a critical thinking parent, not an ATM for the test prep industry.</p>
 </section>
-
-<script>
-(function(){
-  var demo = document.getElementById('trapDemo');
-  if (!demo) return;
-  var choices = demo.querySelectorAll('.sl-trap-demo__choice');
-  var result = document.getElementById('trapResult');
-  var inner = document.getElementById('trapResultInner');
-  var reset = document.getElementById('trapReset');
-  var answered = false;
-
-  choices.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      if (answered) return;
-      answered = true;
-
-      var isCorrect = btn.getAttribute('data-correct') === 'true';
-      var trap = btn.getAttribute('data-trap');
-      var explain = btn.getAttribute('data-explain');
-
-      // Find the correct choice
-      var correctBtn = demo.querySelector('[data-correct="true"]');
-
-      // Dim all, then highlight selected and correct
-      choices.forEach(function(c){ c.classList.add('sl-trap-demo__choice--disabled','sl-trap-demo__choice--dimmed'); });
-
-      btn.classList.remove('sl-trap-demo__choice--dimmed');
-      if (isCorrect) {
-        btn.classList.add('sl-trap-demo__choice--correct');
-      } else {
-        btn.classList.add('sl-trap-demo__choice--wrong');
-        correctBtn.classList.remove('sl-trap-demo__choice--dimmed');
-        correctBtn.classList.add('sl-trap-demo__choice--correct');
-      }
-
-      // Build result
-      var html = '';
-      if (isCorrect) {
-        result.className = 'sl-trap-demo__result sl-trap-demo__result--correct';
-        html = '<p class="sl-trap-demo__result-explain">' + explain + '</p>';
-      } else {
-        result.className = 'sl-trap-demo__result sl-trap-demo__result--wrong';
-        html = '<p class="sl-trap-demo__result-trap">Trap: ' + trap + '</p>';
-        html += '<p class="sl-trap-demo__result-explain">' + explain + '</p>';
-      }
-      inner.innerHTML = html;
-      result.style.display = 'block';
-      reset.style.display = 'inline-block';
-    });
-  });
-
-  reset.addEventListener('click', function(){
-    answered = false;
-    choices.forEach(function(c){
-      c.classList.remove('sl-trap-demo__choice--disabled','sl-trap-demo__choice--dimmed','sl-trap-demo__choice--correct','sl-trap-demo__choice--wrong');
-    });
-    result.style.display = 'none';
-    reset.style.display = 'none';
-  });
-})();
-</script>
 
 {% endblock %}

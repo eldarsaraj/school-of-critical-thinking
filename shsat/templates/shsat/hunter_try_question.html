@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Try a Real Hunter Question — School of Critical Thinking{% endblock %}
+
+{% block meta_description %}<meta name="description" content="Try an interactive Hunter entrance exam question with trap-by-trap analysis. See exactly how our error analysis works.">{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shsat/css/shsat.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="sl-trap-demo sl-trap-demo--page">
+  <h1 class="sl-trap-demo__title">Try a real Hunter question</h1>
+  <p class="sl-trap-demo__intro">Click any answer to see the trap analysis.</p>
+
+  <div class="sl-trap-demo__box" id="trapDemo">
+
+    <div class="sl-trap-demo__passage">
+      <p class="sl-trap-demo__passage-title">The Rule That Never Says No</p>
+      <div class="sl-trap-demo__passage-text">
+        <p>A horoscope never tells you something that couldn't be true. "You value loyalty but have been let down." "A challenge at work will test your patience." Every one of these descriptions runs so broad that almost anyone, reading almost any one of them, will find a fit — because the statement was never specific enough to be wrong.</p>
+
+        <p>Psychologists call this the Barnum effect, after the showman who understood that a vague positive statement will be claimed by nearly every listener as personally meaningful. People who fall for it are not especially gullible. The statement itself has been engineered to be unfalsifiable: there is no possible life to which "you sometimes doubt yourself" does not apply.</p>
+
+        <p>The same structure — a claim shaped so that no evidence could ever count against it — reaches well beyond astrology columns. It appears in advertising, in political promises, and in the kind of advice that sounds wise precisely because it commits to nothing. A rule that never says no carries no more weight than a sentence dressed up to look like one.</p>
+      </div>
+    </div>
+
+    <div class="sl-trap-demo__question">
+      <p class="sl-trap-demo__q-text">The passage is mainly concerned with</p>
+
+      <div class="sl-trap-demo__choices">
+        <button class="sl-trap-demo__choice" data-key="A" data-correct="true" data-explain="Correct. The passage's thesis is that unfalsifiable statements feel true only because they are too vague to be wrong — and that this structure appears well beyond horoscopes.">
+          <span class="sl-trap-demo__choice-letter">A</span>
+          <span class="sl-trap-demo__choice-text">explaining why statements that can never be proven wrong feel convincing even though they say very little</span>
+        </button>
+        <button class="sl-trap-demo__choice" data-key="B" data-correct="false" data-trap="Too narrow" data-explain="The passage uses horoscopes as its opening example, but the argument extends to advertising, politics, and vague advice — horoscopes are the illustration, not the subject.">
+          <span class="sl-trap-demo__choice-letter">B</span>
+          <span class="sl-trap-demo__choice-text">showing that horoscopes rely on deliberately vague language to appear accurate</span>
+        </button>
+        <button class="sl-trap-demo__choice" data-key="C" data-correct="false" data-trap="Too narrow" data-explain="The Barnum effect is named and explained in one paragraph, but the passage is about the broader pattern of unfalsifiable claims — the Barnum effect is the mechanism, not the main concern.">
+          <span class="sl-trap-demo__choice-letter">C</span>
+          <span class="sl-trap-demo__choice-text">defining the Barnum effect and describing the research behind it</span>
+        </button>
+        <button class="sl-trap-demo__choice" data-key="D" data-correct="false" data-trap="Opposite" data-explain="The passage explicitly says 'the key is not that people are gullible.' It shifts blame to the structure of the statement, not to the reader's credulity.">
+          <span class="sl-trap-demo__choice-letter">D</span>
+          <span class="sl-trap-demo__choice-text">arguing that people are easily fooled because they want to believe flattering things about themselves</span>
+        </button>
+        <button class="sl-trap-demo__choice" data-key="E" data-correct="false" data-trap="Partly true but wrong" data-explain="The final paragraph mentions advertising and politics, but as examples of the same unfalsifiable structure — the passage is not comparing fields, it is showing one pattern across many.">
+          <span class="sl-trap-demo__choice-letter">E</span>
+          <span class="sl-trap-demo__choice-text">comparing the persuasive techniques used in astrology with those used in advertising and politics</span>
+        </button>
+      </div>
+
+      <div class="sl-trap-demo__result" id="trapResult" style="display:none;">
+        <div class="sl-trap-demo__result-inner" id="trapResultInner"></div>
+      </div>
+
+      <button class="sl-trap-demo__reset" id="trapReset" style="display:none;">Try again</button>
+    </div>
+
+  </div>
+
+  <p class="sl-trap-demo__footnote">
+    This is one question from one passage. The full error analysis does this across the entire
+    test (reading, writing, and math) and then shows you which trap types your child falls for
+    most.
+  </p>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section class="sl-cta">
+  <h2 class="sl-cta__title">Give your child the edge that actually matters.</h2>
+  <p class="sl-cta__sub">Baseline test + error analysis + benchmarks + essay scoring + personal consultation. $149.</p>
+  {% if user.is_authenticated %}
+    <a href="{% url 'hunter_dashboard' %}" class="sl-btn">Your account &rarr;</a>
+  {% else %}
+    <a href="{% url 'hunter_signup' %}" class="sl-btn">Get them ready &mdash; $149</a>
+  {% endif %}
+</section>
+
+<script>
+(function(){
+  var demo = document.getElementById('trapDemo');
+  if (!demo) return;
+  var choices = demo.querySelectorAll('.sl-trap-demo__choice');
+  var result = document.getElementById('trapResult');
+  var inner = document.getElementById('trapResultInner');
+  var reset = document.getElementById('trapReset');
+  var answered = false;
+
+  choices.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (answered) return;
+      answered = true;
+
+      var isCorrect = btn.getAttribute('data-correct') === 'true';
+      var trap = btn.getAttribute('data-trap');
+      var explain = btn.getAttribute('data-explain');
+      var correctBtn = demo.querySelector('[data-correct="true"]');
+
+      choices.forEach(function(c){ c.classList.add('sl-trap-demo__choice--disabled','sl-trap-demo__choice--dimmed'); });
+
+      btn.classList.remove('sl-trap-demo__choice--dimmed');
+      if (isCorrect) {
+        btn.classList.add('sl-trap-demo__choice--correct');
+      } else {
+        btn.classList.add('sl-trap-demo__choice--wrong');
+        correctBtn.classList.remove('sl-trap-demo__choice--dimmed');
+        correctBtn.classList.add('sl-trap-demo__choice--correct');
+      }
+
+      var html = '';
+      if (isCorrect) {
+        result.className = 'sl-trap-demo__result sl-trap-demo__result--correct';
+        html = '<p class="sl-trap-demo__result-explain">' + explain + '</p>';
+      } else {
+        result.className = 'sl-trap-demo__result sl-trap-demo__result--wrong';
+        html = '<p class="sl-trap-demo__result-trap">Trap: ' + trap + '</p>';
+        html += '<p class="sl-trap-demo__result-explain">' + explain + '</p>';
+      }
+      inner.innerHTML = html;
+      result.style.display = 'block';
+      reset.style.display = 'inline-block';
+    });
+  });
+
+  reset.addEventListener('click', function(){
+    answered = false;
+    choices.forEach(function(c){
+      c.classList.remove('sl-trap-demo__choice--disabled','sl-trap-demo__choice--dimmed','sl-trap-demo__choice--correct','sl-trap-demo__choice--wrong');
+    });
+    result.style.display = 'none';
+    reset.style.display = 'none';
+  });
+})();
+</script>
+
+{% endblock %}

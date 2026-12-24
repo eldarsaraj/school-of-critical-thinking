@@ -5,6 +5,8 @@ from . import views
 urlpatterns = [
     # Public
     path("", views.landing, name="shsat_landing"),
+    path("try-a-question/", views.try_question, name="shsat_try_question"),
+    path("see-the-dashboard/", views.see_dashboard, name="shsat_see_dashboard"),
     path("signup/", views.shsat_signup, name="shsat_signup"),
     path("login/", views.shsat_login, name="shsat_login"),
     path("logout/", views.shsat_logout, name="shsat_logout"),
