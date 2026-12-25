@@ -378,6 +378,13 @@ def shsat_signup(request):
                 from django.template.loader import render_to_string as _wr
                 _wbody = _wr("shsat/email_welcome_shsat.html", {"first_name": user.first_name or "there"})
                 _wm("Welcome to SHSAT Analytics", "", settings.DEFAULT_FROM_EMAIL, [user.email], html_message=_wbody)
+                # Notify founder
+                _wm(
+                    f"New SHSAT signup: {user.first_name} {user.last_name}",
+                    f"Name: {user.first_name} {user.last_name}\nEmail: {user.email}\nGrade: {grade or 'not specified'}\nSource: {signup_source or 'direct'}",
+                    settings.DEFAULT_FROM_EMAIL,
+                    ["eldar@schoolofcriticalthinking.org"],
+                )
             except Exception:
                 pass
             user = authenticate(request, email=user.email, password=form.cleaned_data["password1"])
