@@ -91,6 +91,15 @@
 </div>
 {% endif %}
 
+{% if has_paid and days_since_baseline is not None %}
+<div style="background:#f9f6f2;border:1px solid #eee2d3;border-radius:6px;padding:14px 20px;margin:0 0 32px;max-width:560px;">
+  <p style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:14px;color:#240f05;margin:0 0 8px;line-height:1.5;">
+    <strong>Your diagnostic walkthrough is included.</strong> Book a 30-minute call and I'll walk you through every mistake pattern and give you a study plan.
+  </p>
+  <a href="https://cal.com/school-of-critical-thinking/diagnostic-walkthrough" target="_blank" rel="noopener" style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:13px;color:#ab553f;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(171,85,63,0.4);">Book your walkthrough &rarr;</a>
+</div>
+{% endif %}
+
 <!-- School placement bars -->
 {% if placement_data %}
 <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;color:#240f05;margin-bottom:4px;">Distance to cutoff</div>

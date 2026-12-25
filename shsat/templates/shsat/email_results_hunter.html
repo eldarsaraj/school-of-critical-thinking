@@ -47,6 +47,21 @@
     </a>
   </p>
 
+  {% if is_baseline and hunter_has_paid %}
+  <hr style="border: none; border-top: 1px solid #ddd; margin: 32px 0;">
+
+  <p style="margin: 0 0 8px 0; font-size: 16px; font-weight: bold;">Book your diagnostic walkthrough</p>
+  <p style="margin: 0 0 16px 0; font-size: 14px; color: #555; line-height: 1.7;">
+    Your 30-minute walkthrough is included. I'll go through every mistake pattern with you
+    and give you a clear plan for what to work on first.
+  </p>
+  <p style="margin: 0 0 32px 0;">
+    <a href="https://cal.com/school-of-critical-thinking/diagnostic-walkthrough" style="display: inline-block; padding: 12px 24px; background: #ab553f; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px;">
+      Book your walkthrough &rarr;
+    </a>
+  </p>
+  {% endif %}
+
   {% if show_pilot_offer %}
   <hr style="border: none; border-top: 1px solid #ddd; margin: 32px 0;">
 
