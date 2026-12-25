@@ -4191,12 +4191,19 @@ a.curriculum-book:hover .curriculum-book__title {
   margin: 0 0 24px 0;
 }
 
+.about-inline-figure {
+  margin: 8px 0 32px 0;
+}
+.about-inline-figure figcaption {
+  font-size: 13px;
+  color: rgba(0,0,0,0.45);
+  margin-top: 8px;
+}
 .about-inline-img {
   width: 100%;
   max-width: 660px;
   height: auto;
   border-radius: 6px;
-  margin: 8px 0 32px 0;
 }
 
 .about-narrative ul {
