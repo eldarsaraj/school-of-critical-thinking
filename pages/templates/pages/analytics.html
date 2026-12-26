@@ -3,18 +3,18 @@
 
 {% block title %}Method — School of Critical Thinking{% endblock %}
 
-{% block meta_description %}<meta name="description" content="Two layers of analytical methodology — front-end exam corpus analysis and back-end student diagnostics — built on statistics, NLP, and machine learning across 1,368 SHSAT questions.">{% endblock %}
+{% block meta_description %}<meta name="description" content="How I reverse-engineer standardized tests and build scientifically calibrated diagnostics using IRT, NLP, and psychometric principles. Built on 1,368+ analyzed SHSAT questions.">{% endblock %}
 
 {% block social_meta %}
   <meta property="og:site_name" content="School of Critical Thinking" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Method — School of Critical Thinking" />
-  <meta property="og:description" content="Two layers of analytical methodology — exam corpus analysis and student diagnostics — built on statistics, NLP, and machine learning." />
+  <meta property="og:description" content="How I reverse-engineer standardized tests and build scientifically calibrated diagnostics using IRT, NLP, and psychometric principles." />
   <meta property="og:url" content="{{ request.build_absolute_uri }}" />
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.png' %}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Method — School of Critical Thinking" />
-  <meta name="twitter:description" content="Two layers of analytical methodology — exam corpus analysis and student diagnostics." />
+  <meta name="twitter:description" content="How I reverse-engineer standardized tests and build scientifically calibrated diagnostics." />
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.png' %}" />
 {% endblock %}
 
@@ -26,64 +26,56 @@
 
 <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
 <div class="tp-hero">
-  <p class="tp-hero__label">Methodology</p>
-  <h1 class="tp-hero__title">Nobody knows exactly how these tests are made. Including me.</h1>
+  <p class="tp-hero__label">Method</p>
+  <h1 class="tp-hero__title">Nobody knows how these tests are made.</h1>
   <p class="tp-hero__sub">
     That's the dirty secret of test prep.
-    Official institutions (like the NYC Department of Education) don't publish
-    their question-design guidelines or difficulty specifications for tests like the SHSAT.
-    So every test-prep company is working from incomplete information.
-    Everyone is fumbling in the dark. Few admit it.
+    The NYC Department of Education doesn't publish its question-design guidelines or
+    difficulty specifications for the SHSAT. The Hunter College admissions office
+    doesn't explain how its entrance exam is constructed. So every test-prep company
+    is working from incomplete information. Everyone is fumbling in the dark. Few admit it.
   </p>
   <p class="tp-hero__sub">
     I'll admit it. I don't have a crystal ball.
-    But you don't need one to uncover how a test is built; you just need the right tools.
+    But you don't need one to figure out how a test works if you have the right tools
+    and enough patience to take the whole thing apart piece by piece.
   </p>
   <p class="tp-hero__sub">
-    I use statistics, machine learning, and natural language processing to find out
-    what skills a test looks for, how its questions are shaped, and which traps and
-    distractors it relies on. Then I use what I find in two ways: to explain the test
-    to parents and tutors, and to build diagnostic tests that show how ready a student really is.
-  </p>
-  <p class="tp-hero__sub">
-    So every question, every distractor, and every number in your child's report
-    is grounded in data.
-  </p>
-  <p class="tp-hero__sub">
-    Who am I? My name is Eldar Sarajlic. I hold a Ph.D. in philosophy and I'm an
-    Associate Professor at the City University of New York. I study reasoning,
-    judgment, and education. I'm also a parent who watched families spend thousands
-    on prep that often didn't work. I built this so you can get the information
-    you need without breaking the bank.
-  </p>
-  <p class="tp-hero__sub">
-    Below is a taste of how I take these tests apart.
-    For deeper dives, see the <a href="/articles/">Research</a> section.
+    My method has two halves. First, I reverse-engineer the real exams to find out what
+    they actually test, how their questions are built, and which traps they set.
+    Then I use what I find, along with psychometric principles from the field of
+    educational measurement, to build diagnostic tests that tell you exactly where
+    your child stands and what they need to work on.
   </p>
 </div>
 <div class="home-hero__image">
   <img src="{% static 'images/analytics-image.png' %}" alt="">
 </div>
 
-<!-- ── Front-end analytics ─────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  PART I — TEST ANALYTICS                                             -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+
 <div class="tp-method">
-  <p class="tp-method__label">01 — Front-end analytics: examining the test</p>
-  <h2 class="tp-method__title">1,368 questions. 5,000+ answer choices. Every one analyzed.</h2>
+  <p class="tp-method__label" style="font-size: 13px; letter-spacing: 0.12em; color: #ab553f;">Part I</p>
+  <h2 class="tp-method__title" style="font-size: 28px;">Test analytics: reverse-engineering the exam</h2>
   <p class="tp-method__body">
-    For the SHSAT, I collected over a thousand pages of official sample tests.
-    Then I measured how hard every reading passage is, sorted every question by
-    the kind of thinking it asks for, classified every wrong answer by the mistake
-    it's designed to catch, and mapped how skills, topics, and difficulty shift across years.
+    For the SHSAT, I collected over a thousand pages of officially released sample tests,
+    going back years. That gave me 1,368 questions and more than 5,000 individual answer
+    choices to work with. I ran every piece of it through statistical analysis, natural
+    language processing, and machine learning to answer a simple question: what does this
+    test actually measure, and how does it try to trick you?
   </p>
   <p class="tp-method__body">
-    The goal: find out what these exams actually measure, not what they claim to measure.
-    Below is what I found for the SHSAT. I use the same approach for every test I analyze.
+    Below is a sample of what I found. I use the same approach for every test I analyze,
+    including the Hunter entrance exam. For the full deep dive, see the
+    <a href="/articles/how-i-reverse-engineered-the-shsat/">research article</a>.
   </p>
 </div>
 
 <!-- ── Reading complexity ──────────────────────────────────────────────── -->
 <div class="tp-method">
-  <p class="tp-method__label">02 — Reading complexity</p>
+  <p class="tp-method__label">01 — Reading complexity</p>
   <h2 class="tp-method__title">SHSAT passages read at nearly an 11th-grade level.</h2>
   <p class="tp-method__body">
     I ran every released reading passage through a standard readability formula
@@ -98,7 +90,7 @@
 
 <!-- ── Question types ──────────────────────────────────────────────────── -->
 <div class="tp-method">
-  <p class="tp-method__label">03 — Question classification</p>
+  <p class="tp-method__label">02 — Question classification</p>
   <h2 class="tp-method__title">More than a third of questions require the reader to draw an inference.</h2>
   <p class="tp-method__body">
     I sorted every reading question by the kind of thinking it asks for.
@@ -114,16 +106,16 @@
 
 <!-- ── Distractor traps ────────────────────────────────────────────────── -->
 <div class="tp-method">
-  <p class="tp-method__label">04 — Distractor taxonomy</p>
-  <h2 class="tp-method__title">28 kinds of traps. Each one built to catch a specific mistake.</h2>
+  <p class="tp-method__label">03 — Distractor taxonomy</p>
+  <h2 class="tp-method__title">40 kinds of traps. Each one built to catch a specific mistake.</h2>
   <p class="tp-method__body">
-    I analyzed every wrong answer choice in the reading comprehension sections
-    and sorted them into 28 trap types. A misidentified-detail trap points to something
-    that really is in the passage, just not what the question asks about.
-    A wrong-concept trap sounds plausible but rests on a misreading of the text.
-    The partly-true-but-wrong trap is the most effective: it's partly accurate,
-    which is exactly what makes it tempting under time pressure.
-    Once your child can name the trap, it stops working on them.
+    This is where things get interesting. I analyzed every wrong answer choice across
+    both reading and math sections and sorted them into a taxonomy of 40 distinct trap
+    types. A misidentified-detail trap, for instance, points to something that really is
+    in the passage, just not what the question is asking about. A wrong-concept trap
+    sounds plausible but rests on a misreading of the text. The partly-true-but-wrong trap
+    is the most effective one: it's partly accurate, which is exactly what makes it tempting
+    under time pressure. Once your child can name the trap, it stops working on them.
   </p>
   <div class="tp-chart">
     <img src="https://res.cloudinary.com/dd40pgoh0/image/upload/v1/media/articles/inline/chart-13_h6nfcx" alt="Most common reading comprehension distractor types on the SHSAT">
@@ -132,7 +124,7 @@
 
 <!-- ── Math ─────────────────────────────────────────────────────────────── -->
 <div class="tp-method">
-  <p class="tp-method__label">05 — Math distribution and traps</p>
+  <p class="tp-method__label">04 — Math distribution and traps</p>
   <h2 class="tp-method__title">Ratios, proportions, and algebra dominate. The traps target the setup.</h2>
   <p class="tp-method__body">
     Ratios, proportions, and algebra are the most frequently tested math skills.
@@ -151,58 +143,172 @@
   </div>
 </div>
 
-<!-- ── Back-end analytics ──────────────────────────────────────────────── -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  PART II — TEST DEVELOPMENT                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+
 <div class="tp-method">
-  <p class="tp-method__label">06 — Back-end analytics: diagnosing the student</p>
-  <h2 class="tp-method__title">Then I analyze your child.</h2>
+  <p class="tp-method__label" style="font-size: 13px; letter-spacing: 0.12em; color: #ab553f;">Part II</p>
+  <h2 class="tp-method__title" style="font-size: 28px;">Test development: building the diagnostic</h2>
   <p class="tp-method__body">
-    The first layer of analysis describes what the exam does. The second describes
-    what your child does. After each practice test, every answer is processed
-    automatically: which traps caught them, how accurate they are in each skill area
-    and at each difficulty level, how long they spend per question, and how their
-    score compares with real cutoffs for each specialized high school.
+    Knowing how the real test works is only the first half. The second half is building
+    practice tests that are genuinely useful, which turns out to be a much harder problem
+    than most people realize. A good diagnostic test can't just be "a bunch of practice
+    questions." It needs to measure ability precisely, adapt to the student's level, and
+    produce scores that actually mean something. That requires psychometrics, the science
+    of educational measurement, and a fair amount of obsessive calibration.
+  </p>
+</div>
+
+<!-- ── Question writing ─────────────────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">05 — Question design</p>
+  <h2 class="tp-method__title">Every question is written to match the real test's fingerprint.</h2>
+  <p class="tp-method__body">
+    I design every question to match the distributions I found in Part I:
+    the same reading complexity levels, the same balance of question types (inference,
+    author's craft, supporting detail, and so on across 17 skill categories), and the
+    same kinds of traps in the wrong answer choices. Every single distractor on my tests
+    is tagged with its trap type from the distractor taxonomy, so when your child picks
+    a wrong answer, the system knows exactly which reasoning failure caught them, not just
+    that they got it wrong.
+  </p>
+</div>
+
+<!-- ── Difficulty and IRT ──────────────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">06 — Difficulty calibration</p>
+  <h2 class="tp-method__title">Three difficulty tiers, scored with a psychometric model from the testing industry.</h2>
+  <p class="tp-method__body">
+    Every question is assigned one of three difficulty levels: easy, medium, or hard.
+    These aren't arbitrary labels. Each level corresponds to a specific difficulty parameter
+    in a psychometric model called Item Response Theory (IRT), which is the same framework
+    used by the makers of the SAT, GRE, and most major standardized tests worldwide.
+    The specific model I use is called a Rasch model, or a one-parameter IRT. Without getting into
+    the math, it works like this: each question has a measured difficulty, and each student
+    has an estimated ability. The probability that a student gets a question right depends
+    on the gap between their ability and the question's difficulty. A student whose ability
+    is well above the question's difficulty will almost certainly get it right; a student
+    whose ability is below it will likely get it wrong; and a student right at the boundary
+    has about a 50-50 chance.
   </p>
   <p class="tp-method__body">
-    Across several tests, I track which mistakes keep coming back and which disappear.
-    That's how I tell a gap in knowledge from a gap in reasoning. They need different fixes.
-    This is what powers the dashboards, so parents and tutors know exactly what to work on next.
+    What makes this better than just counting correct answers is that it accounts for the
+    difficulty of the questions a student actually faced. Getting 70% right on hard questions
+    is a stronger performance than getting 70% right on easy ones, and IRT captures that
+    distinction. The model estimates your child's ability as a single number (called theta
+    in the literature), and that number is what gets translated into a scaled score.
+  </p>
+</div>
+
+<!-- ── Adaptive testing ────────────────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">07 — Adaptive testing</p>
+  <h2 class="tp-method__title">The test adapts to your child's level in real time.</h2>
+  <p class="tp-method__body">
+    The SHSAT itself is an adaptive test: students answer a set of routing questions first,
+    and based on how they do, they're sent to either an easier or a harder set of questions
+    for the rest of the section. My diagnostic tests work the same way. After the routing
+    stage, the system estimates your child's ability using the IRT model and assigns them to
+    the appropriate difficulty track. This means two students taking the same test might see
+    different questions in the second half, depending on how they performed in the first.
+  </p>
+  <p class="tp-method__body">
+    The advantage of this approach is precision. A student who's struggling doesn't waste
+    time on questions that are way above their level (which only produces frustration, not
+    data). And a student who's strong doesn't coast through easy questions that tell us
+    nothing about where their ceiling is. The routing ensures that every question the
+    student sees is informative, which makes the final score more reliable.
+  </p>
+</div>
+
+<!-- ── Scoring ──────────────────────────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">08 — Scoring and scaling</p>
+  <h2 class="tp-method__title">Scores are intentionally conservative.</h2>
+  <p class="tp-method__body">
+    After your child finishes the test, the IRT model produces an ability estimate for
+    each section. I then map those estimates onto a scaled score using a carefully designed
+    conversion curve. For SHSAT students, the composite score lands on the same scale as
+    the real exam, so you can compare it directly against published cutoff scores for
+    Stuyvesant, Bronx Science, Brooklyn Tech, and the other specialized high schools.
+    For Hunter students, scores are reported as percentages across Reading Comprehension,
+    Quantitative Reasoning, and Math Achievement.
+  </p>
+  <p class="tp-method__body">
+    One deliberate design choice: my scaling is conservative. If anything, the scores on my
+    tests will slightly underestimate your child's ability rather than overestimate it.
+    I'd much rather a parent walk into test day thinking "we need to push a little harder"
+    than thinking "we're all set" and then getting blindsided by the real score. Too many
+    prep programs give students inflated practice scores that feel good in the moment but
+    leave families unprepared. I'd rather give you an honest number.
+  </p>
+</div>
+
+<!-- ── Error analysis ──────────────────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">09 — Error analysis</p>
+  <h2 class="tp-method__title">A wrong answer is never just "wrong."</h2>
+  <p class="tp-method__body">
+    This is the part that I think makes the whole thing worthwhile. After your child finishes a test,
+    every answer goes through a multi-layered analysis. The system identifies which distractor
+    traps caught them and how many times, breaks down their accuracy by skill area and
+    difficulty level, tracks how long they spent on each question, and compares their
+    performance against real admissions cutoffs. If your child fell for the same type of
+    trap three times across different questions, the error analysis will show you that
+    pattern, explain what the trap does, and list the specific questions where it happened.
+  </p>
+  <p class="tp-method__body">
+    Across multiple tests, I track which mistake patterns keep coming back and which ones
+    disappear. That's how I distinguish a gap in knowledge (which needs teaching) from a gap
+    in reasoning (which needs a different kind of practice). This is what I walk through
+    with you on the diagnostic call: not just the score, but the story behind the score.
+  </p>
+</div>
+
+<!-- ── Essay evaluation (Hunter) ───────────────────────────────────────── -->
+<div class="tp-method">
+  <p class="tp-method__label">10 — Essay evaluation (Hunter)</p>
+  <h2 class="tp-method__title">For Hunter applicants, the essay gets its own diagnostic.</h2>
+  <p class="tp-method__body">
+    The Hunter entrance exam includes a writing component, and grading an essay is a
+    fundamentally different problem from scoring multiple-choice questions. I built a
+    dedicated evaluation pipeline that combines computational linguistics with AI-assisted
+    feedback. The system measures vocabulary diversity (using a metric called MTLD, which
+    is more robust than simple word counts), concreteness of language (based on published
+    psycholinguistic norms from Brysbaert et al.), sentence structure variety, spelling
+    accuracy, and transition quality between sentences (using sentence embeddings and
+    cosine similarity to detect abrupt jumps in thought).
+  </p>
+  <p class="tp-method__body">
+    On top of those quantitative metrics, the system evaluates how well the essay addresses
+    the prompt, whether it includes specific concrete details, and whether it demonstrates
+    genuine reflection. All of this gets reported as a set of visual metric bars alongside
+    written feedback, so parents and students can see both the numbers and the explanation
+    of what to improve.
   </p>
 </div>
 
 <!-- ── Philosophy ──────────────────────────────────────────────────────── -->
 <div class="tp-method">
-  <p class="tp-method__label">07 — Philosophy of education</p>
-  <h2 class="tp-method__title">A wrong answer isn't one mistake. It's one of three.</h2>
+  <p class="tp-method__label">11 — Why all of this matters</p>
+  <h2 class="tp-method__title">I tell you the reason behind the score.</h2>
   <p class="tp-method__body">
-    Standardized tests are, at their core, a measure of critical thinking under pressure.
-    My goal is not to teach tricks, but reasoning. So the analytics here look for where
-    a student's reasoning breaks down, not just where an answer is wrong.
+    Standardized tests are, at their core, a measure of reasoning under pressure.
     Misreading the question, falling for a plausible trap, and rushing past a key detail
-    are three different failures. Each one needs a different fix. Good tutors know this well.
+    are three completely different failures, and each one needs a different fix. A child
+    who keeps falling for partly-true distractors needs to slow down and read more carefully.
+    A child who keeps making setup errors in math needs to check their work before they
+    start solving. A child who runs out of time needs pacing practice, not more content.
+    Good tutors know all of this intuitively, but most parents have no way to see it.
   </p>
   <p class="tp-method__body">
-    This distinction, between wrong answers and the reasoning behind them,
-    is the foundation of everything I've built here.
-  </p>
-</div>
-
-<!-- ── What I built from this ──────────────────────────────────────────── -->
-<div class="tp-method">
-  <p class="tp-method__label">08 — What this produces</p>
-  <h2 class="tp-method__title">Practice tests calibrated to the real distribution.</h2>
-  <p class="tp-method__body">
-    The first layer of analysis produced Baseline and Benchmark tests that match,
-    as closely as the data allows, the real test's reading difficulty, question types,
-    skill areas, and traps. Every question is carefully written and double-checked
-    by a (coffee-powered and slightly obsessive) human, not AI.
-  </p>
-  <p class="tp-method__body">
-    The second layer turns each completed test into a detailed diagnosis:
-    which traps caught your child and how often, how accuracy varies by skill area,
-    which mistakes keep coming back, and where your child stands against real admissions cutoffs.
+    That's what I built this for. Every question, every distractor, every score, and every
+    chart in your child's report is there to answer one question: what specifically does
+    my child need to work on, and how do I help them do it?
   </p>
   <p class="tp-method__body" style="margin-top: 20px;">
-    <a href="/shsat/" style="display: inline-block; padding: 12px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none;">Get them ready &rarr;</a>
+    <a href="/test-prep/" style="display: inline-block; padding: 12px 22px; background: #000; color: #fff; font-weight: 600; text-decoration: none;">See where your child stands &rarr;</a>
   </p>
   <p class="tp-method__body" style="margin-top: 12px;">
     <a href="/articles/how-i-reverse-engineered-the-shsat/" style="color: rgba(0,0,0,0.55); font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.2); text-decoration: none;">Read the full analysis &rarr;</a>
