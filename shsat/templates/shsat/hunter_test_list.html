@@ -13,7 +13,7 @@
 
 <ul class="shsat-test-list">
   {% for test in tests %}
-  {% if test.is_free or hunter_has_paid %}
+  {% if hunter_has_paid or test.is_free and baseline_access %}
   <li class="shsat-test-item">
     <div>
       <div class="shsat-test-item__title">{{ test.title }}</div>

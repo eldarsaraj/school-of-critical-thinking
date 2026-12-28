@@ -180,6 +180,8 @@ def hunter_verify_pending(request):
     try:
         parent = request.user.shsat_profile
         if parent.email_verified:
+            if not parent.hunter_has_paid and not request.user.is_staff:
+                return redirect("hunter_upgrade")
             return redirect("hunter_dashboard")
     except Parent.DoesNotExist:
         pass
@@ -253,6 +255,9 @@ def hunter_dashboard(request):
 
     if not parent.email_verified and not request.user.is_staff:
         return redirect("hunter_verify_pending")
+
+    if not parent.hunter_has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+        return redirect("hunter_upgrade")
 
     # All completed non-drill Hunter attempts, oldest first for charts
     attempts_asc = list(
@@ -632,6 +637,9 @@ def hunter_test_list(request):
     if not parent.email_verified and not request.user.is_staff:
         return redirect("hunter_verify_pending")
 
+    if not parent.hunter_has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+        return redirect("hunter_upgrade")
+
     if request.user.is_staff:
         tests = Test.objects.filter(exam_type="hunter").order_by("order", "id")
     else:
@@ -648,6 +656,7 @@ def hunter_test_list(request):
         "completed_ids": completed_ids,
         "in_progress_ids": in_progress_ids,
         "hunter_has_paid": parent.hunter_has_paid or _student_has_tutor_access(parent) or request.user.is_staff,
+        "baseline_access": parent.baseline_access,
     }
     return render(request, "shsat/hunter_test_list.html", context)
 

@@ -399,6 +399,8 @@ def verify_pending(request):
     try:
         parent = request.user.shsat_profile
         if parent.email_verified:
+            if not parent.has_paid and not request.user.is_staff:
+                return redirect("shsat_upgrade")
             return redirect("shsat_dashboard")
     except Parent.DoesNotExist:
         pass
@@ -427,8 +429,16 @@ def verify_email(request, token):
     parent.save(update_fields=["email_verified"])
     if not request.user.is_authenticated:
         login(request, parent.user, backend="shsat.backends.EmailBackend")
+    if parent.user.is_staff:
+        if parent.platform == "hunter":
+            return redirect("hunter_dashboard")
+        return redirect("shsat_dashboard")
     if parent.platform == "hunter":
+        if not parent.hunter_has_paid:
+            return redirect("hunter_upgrade")
         return redirect("hunter_dashboard")
+    if not parent.has_paid:
+        return redirect("shsat_upgrade")
     return redirect("shsat_dashboard")
 
 
@@ -475,6 +485,13 @@ def resources(request):
 @_require_shsat
 def dashboard(request):
     parent, _ = Parent.objects.get_or_create(user=request.user)
+
+    if not parent.email_verified and not request.user.is_staff:
+        return redirect("shsat_verify_pending")
+
+    if not parent.has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+        return redirect("shsat_upgrade")
+
     attempts = (
         TestAttempt.objects.filter(parent=parent, is_completed=True, test__is_drill=False, test__exam_type="shsat")
         .select_related("test")
@@ -846,6 +863,13 @@ def delete_manual_score(request, score_id):
 @_require_shsat
 def test_list(request):
     parent, _ = Parent.objects.get_or_create(user=request.user)
+
+    if not parent.email_verified and not request.user.is_staff:
+        return redirect("shsat_verify_pending")
+
+    if not parent.has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+        return redirect("shsat_upgrade")
+
     can_access_paid = parent.has_paid or _student_has_tutor_access(parent) or request.user.is_staff
 
     if can_access_paid:
@@ -872,6 +896,7 @@ def test_list(request):
         "tests_taken": tests_taken,
         "has_paid": parent.has_paid,
         "can_access_paid": can_access_paid,
+        "baseline_access": parent.baseline_access,
     }
     return render(request, "shsat/test_list.html", context)
 
@@ -887,7 +912,7 @@ def test_intro(request, test_id):
         if test.exam_type == "shsat" and parent.platform not in ("shsat", "both"):
             return redirect("hunter_test_list")
     _can_access = (parent.hunter_has_paid or _student_has_tutor_access(parent)) if test.exam_type == "hunter" else (parent.has_paid or _student_has_tutor_access(parent))
-    if not test.is_published and not test.is_free and not _can_access and not request.user.is_staff:
+    if not _can_access and not (test.is_free and parent.baseline_access) and not request.user.is_staff:
         from django.http import Http404
         raise Http404
     in_progress = TestAttempt.objects.filter(parent=parent, test=test, is_completed=False, is_abandoned=False).first()
@@ -933,7 +958,7 @@ def test_take(request, test_id):
         if test.exam_type == "shsat" and parent.platform not in ("shsat", "both"):
             return redirect("hunter_test_list")
     _can_access = (parent.hunter_has_paid or _student_has_tutor_access(parent)) if test.exam_type == "hunter" else (parent.has_paid or _student_has_tutor_access(parent))
-    if not test.is_published and not test.is_free and not _can_access and not request.user.is_staff:
+    if not _can_access and not (test.is_free and parent.baseline_access) and not request.user.is_staff:
         from django.http import Http404
         raise Http404
 
