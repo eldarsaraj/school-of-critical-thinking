@@ -1,63 +1,88 @@
 {% extends "shsat/base_hunter.html" %}
 {% load static %}
 
-{% block title %}Unlock Benchmark Tests — Hunter Prep{% endblock %}
+{% block title %}Unlock Practice Tests — Hunter Prep{% endblock %}
 
 {% block shsat_content %}
 <div class="up-wrap">
 
   <h1 class="up-title">You know your child belongs there.</h1>
   <p class="up-sub">
-    Hunter changes a child's life. The peers, the teachers, the opportunities.
-    But Hunter doesn't publish practice tests, so most families walk into the exam
-    with no way to know if their child is actually ready. Benchmark Tests fix that.
-    Two real Hunter-format exams with full error analysis after each one, so you can
-    see exactly where your child needs work and whether they're improving.
+    Hunter doesn't publish practice tests, which means most families have no way to find out
+    where their child is actually losing points until the real exam is over and the letter
+    says no. I built these tests from the source material so you can find out now, while
+    there's still time to do something about it. Three full-length Hunter-format exams, a
+    complete error analysis after each one, and a personal call where I walk you through
+    every mistake your child made and tell you exactly what to work on next.
   </p>
 
-  <!-- Pricing + CTA -->
-  <div class="up-pricing">
-    <span class="up-pricing__early">Early access price</span>
-    <div class="up-pricing__price">$149 <span class="up-pricing__was">$249</span></div>
+  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin:32px 0 48px;border-radius:6px;">
+
+  <!-- Value stack table (matches landing page) -->
+  <section class="offer-stack" style="padding-top:0;">
+    <p class="offer-stack__label">What's included</p>
+    <h2 class="offer-stack__title">Everything between your child and an offer letter.</h2>
+
+    <table class="offer-stack__table">
+      <tr class="offer-stack__row">
+        <td>Baseline Test (full-length Hunter: RC, Writing, QR, Math)</td>
+        <td>$99</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Full trap-by-trap error analysis</td>
+        <td>$99</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>2 Benchmark Tests</td>
+        <td>$98</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Essay analysis (NLP-based scoring)</td>
+        <td>$100</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Personalized study plan</td>
+        <td>$100</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>30-min personal consultation</td>
+        <td>$200</td>
+      </tr>
+      <tr class="offer-stack__total">
+        <td>Total value</td>
+        <td>$696</td>
+      </tr>
+    </table>
+
+    <div class="offer-stack__price">
+      <span class="offer-stack__price-label">You pay</span>
+      <span class="offer-stack__price-amount">$149</span>
+    </div>
+
+    <div class="offer-stack__callout offer-stack__callout--urgency">
+      Personal consultation included through <strong>March 31, 2027</strong>. After that, $200 extra.
+    </div>
+
+    <div class="offer-stack__callout offer-stack__callout--guarantee">
+      If the consultation wasn't worth your time, full refund. No questions asked.
+    </div>
+
     {% if debrief_eligible %}
-    <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:14px 18px;margin:16px 0 20px;max-width:480px;">
+    <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:14px 18px;margin:16px 0 0;">
       <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#ab553f;">Free bonus: 30-min Zoom debrief</p>
       <p style="margin:0;font-size:14px;color:rgba(0,0,0,0.6);line-height:1.6;">
         Upgrade in the next <strong>{{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }}</strong> and I'll get on a Zoom call with you to walk through your child's results, explain what the traps mean, and give you a focused study plan.
       </p>
     </div>
     {% endif %}
-    <a href="{% url 'hunter_checkout' %}" class="up-cta">
-      Unlock Benchmark Tests + Full Error Analysis
-    </a>
-  </div>
-  <p class="up-cta-note">
-    Secure checkout via Stripe. Not sure yet? Check the <a href="{% url 'hunter_test_list' %}">test list</a> to see what's included.<br>
+
+    <a href="{% url 'hunter_checkout' %}" class="offer-stack__cta">Get them ready &mdash; $149</a>
+    <p class="offer-stack__note">Secure checkout via Stripe. One payment, no subscription.</p>
+  </section>
+
+  <p class="up-cta-note" style="margin-top:0;">
     Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
   </p>
-
-  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin-bottom:48px;border-radius:6px;">
-
-  <!-- What you get -->
-  <p class="up-section-label">What you get</p>
-  <div class="up-features">
-    <div class="up-feature">
-      <div class="up-feature__title">2 full-length Hunter-format tests</div>
-      <div class="up-feature__body">Reading, Writing, Quantitative Reasoning, and Math Achievement: the same structure as the real exam.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">The full trap analysis</div>
-      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Essay analysis</div>
-      <div class="up-feature__body">Comprehensive analysis of your child's writing sample, along with linguistic criteria that contribute to good writing.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Progress over time</div>
-      <div class="up-feature__body">See whether your child is closing the gap or staying flat.</div>
-    </div>
-  </div>
 
 </div>
 {% endblock %}

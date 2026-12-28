@@ -45,16 +45,16 @@
 <div style="margin-top:48px;border-top:1px solid rgba(0,0,0,0.08);padding-top:24px;">
   <p class="shsat-section-title">Access</p>
   {% if parent.has_paid %}
-  <p style="font-size:15px;">SHSAT: <strong>Paid</strong> — all Benchmark Tests unlocked.</p>
+  <p style="font-size:15px;">SHSAT: <strong>Paid</strong> — all practice tests unlocked.</p>
   {% else %}
-  <p style="font-size:15px;">SHSAT: <strong>Free</strong> — <a href="{% url 'shsat_upgrade' %}">upgrade to unlock Benchmark Tests →</a></p>
+  <p style="font-size:15px;">SHSAT: <strong>Free</strong> — <a href="{% url 'shsat_upgrade' %}">upgrade to unlock practice tests →</a></p>
   {% endif %}
 
   {% if parent.platform == 'both' %}
   {% if parent.hunter_has_paid %}
-  <p style="font-size:15px;margin-top:10px;">Hunter Prep: <strong>Paid</strong> — both Benchmark Tests unlocked. <a href="{% url 'hunter_dashboard' %}" style="color:rgba(0,0,0,0.45);font-size:13px;">Go to Hunter ↗</a></p>
+  <p style="font-size:15px;margin-top:10px;">Hunter Prep: <strong>Paid</strong> — all practice tests unlocked. <a href="{% url 'hunter_dashboard' %}" style="color:rgba(0,0,0,0.45);font-size:13px;">Go to Hunter ↗</a></p>
   {% else %}
-  <p style="font-size:15px;margin-top:10px;">Hunter Prep: <strong>Free</strong> — <a href="{% url 'hunter_upgrade' %}">upgrade to unlock Benchmark Tests →</a></p>
+  <p style="font-size:15px;margin-top:10px;">Hunter Prep: <strong>Free</strong> — <a href="{% url 'hunter_upgrade' %}">upgrade to unlock practice tests →</a></p>
   {% endif %}
   {% else %}
   <div style="margin-top:20px;padding:16px 20px;border:1px solid rgba(0,0,0,.08);background:rgba(0,0,0,.018);max-width:480px;">

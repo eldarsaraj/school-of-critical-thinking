@@ -1,64 +1,92 @@
 {% extends "shsat/base_shsat.html" %}
 {% load static %}
 
-{% block title %}Unlock Benchmark Tests — SHSAT Prep{% endblock %}
+{% block title %}Unlock Practice Tests — SHSAT Prep{% endblock %}
 
 {% block shsat_content %}
 <div class="up-wrap">
 
   <h1 class="up-title">Other parents hope. You'll know.</h1>
   <p class="up-sub">
-    Every family applying to specialized high schools wants the same thing. But most are guessing.
-    Your child's Baseline already showed that they fall for specific traps on this test.
-    Benchmark Tests track exactly which ones, how often, and whether that's changing over time.
-    Four full-length tests, each one followed by a complete error analysis.
+    Every family applying to specialized high schools wants the same thing, but most of them
+    are guessing. They do general practice, run through whatever free materials they can find,
+    and hope it's enough. What they don't have is a way to see exactly which traps their child
+    keeps falling for and whether that's changing over time. That's what I built here: a baseline
+    test to find the patterns, four benchmark tests to track them, a complete error analysis after
+    each one, and a personal call where I walk you through every mistake and tell you exactly
+    what to work on next.
   </p>
 
-  <!-- Pricing + CTA -->
-  <div class="up-pricing">
-    <span class="up-pricing__early">Early access price</span>
-    <div class="up-pricing__price">$149 <span class="up-pricing__was">$289</span></div>
-    <div class="up-pricing__desc">Less than two hours with a private tutor, for four full tests and a complete map of your child's mistakes.</div>
+  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin:32px 0 48px;border-radius:6px;">
+
+  <!-- Value stack table -->
+  <section class="offer-stack" style="padding-top:0;">
+    <p class="offer-stack__label">What's included</p>
+    <h2 class="offer-stack__title">Everything you need to close the gap.</h2>
+
+    <table class="offer-stack__table">
+      <tr class="offer-stack__row">
+        <td>Baseline Test (full-length SHSAT: 50 ELA + 50 Math)</td>
+        <td>$99</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Full trap-by-trap error analysis</td>
+        <td>$99</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>4 Benchmark Tests (track progress over time)</td>
+        <td>$196</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Focused practice drills</td>
+        <td>$100</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>Personalized study plan</td>
+        <td>$100</td>
+      </tr>
+      <tr class="offer-stack__row">
+        <td>30-min personal consultation</td>
+        <td>$200</td>
+      </tr>
+      <tr class="offer-stack__total">
+        <td>Total value</td>
+        <td>$794</td>
+      </tr>
+    </table>
+
+    <div class="offer-stack__price">
+      <span class="offer-stack__price-label">You pay</span>
+      <span class="offer-stack__price-amount">$149</span>
+    </div>
+
+    <div class="offer-stack__callout offer-stack__callout--urgency">
+      Personal consultation included through <strong>March 31, 2027</strong>. After that, $200 extra.
+    </div>
+
+    <div class="offer-stack__callout offer-stack__callout--guarantee">
+      If the consultation wasn't worth your time, full refund. No questions asked.
+    </div>
+
     {% if debrief_eligible %}
-    <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:14px 18px;margin:16px 0 20px;max-width:480px;">
+    <div style="background:#f9f6f2;border-left:3px solid #ab553f;padding:14px 18px;margin:16px 0 0;">
       <p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#ab553f;">Free bonus: 30-min Zoom debrief</p>
       <p style="margin:0;font-size:14px;color:rgba(0,0,0,0.6);line-height:1.6;">
         Upgrade in the next <strong>{{ debrief_hours_left }} hour{{ debrief_hours_left|pluralize }}</strong> and I'll get on a Zoom call with you to walk through your child's results, explain what the traps mean, and give you a focused study plan.
       </p>
     </div>
     {% endif %}
-    <a href="{% url 'shsat_checkout' %}" class="up-cta">
-      Unlock Benchmark Tests + Full Error Analysis
-    </a>
-  </div>
-  <p class="up-cta-note">
-    Secure checkout via Stripe. One payment, no subscription.<br>
-    By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.<br>
+
+    <a href="{% url 'shsat_checkout' %}" class="offer-stack__cta">Get them ready &mdash; $149</a>
+    <p class="offer-stack__note">
+      Secure checkout via Stripe. One payment, no subscription.<br>
+      By completing your purchase you agree to our <a href="{% url 'shsat_terms' %}" target="_blank">Terms of Purchase</a>.
+    </p>
+  </section>
+
+  <p class="up-cta-note" style="margin-top:0;">
     Questions? Email <a href="mailto:hello@schoolofcriticalthinking.org">hello@schoolofcriticalthinking.org</a> — I answer personally.
   </p>
-
-  <img src="{% static 'images/upgrade-image.png' %}" alt="Error analysis example" style="width:100%;margin-bottom:48px;border-radius:6px;">
-
-  <!-- What you get -->
-  <p class="up-section-label">What you get</p>
-  <div class="up-features">
-    <div class="up-feature">
-      <div class="up-feature__title">4 full-length Benchmark Tests</div>
-      <div class="up-feature__body">Same format as the real SHSAT (50 ELA + 50 Math).</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">The full trap analysis</div>
-      <div class="up-feature__body">Which traps still catch your child, which ones they've stopped falling for, and what to practice next.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Progress over time</div>
-      <div class="up-feature__body">Scores charted test by test, so you can see whether the gap to your target school is closing.</div>
-    </div>
-    <div class="up-feature">
-      <div class="up-feature__title">Yours to keep</div>
-      <div class="up-feature__body">One payment, no subscription, no expiry.</div>
-    </div>
-  </div>
 
 </div>
 {% endblock %}
