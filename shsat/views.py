@@ -14,6 +14,15 @@ from .forms import SignupForm, LoginForm, ManualScoreForm, NotesForm, AccountFor
 from .scoring import scale_score, compute_placement
 
 
+def _answers_match(selected, correct):
+    """Compare answers — works for single-letter and SATA (comma-separated)."""
+    if not selected or not correct:
+        return False
+    s = set(x.strip().upper() for x in selected.split(","))
+    c = set(x.strip().upper() for x in correct.split(","))
+    return s == c
+
+
 # ---------------------------------------------------------------------------
 # Trap descriptions — parent-friendly 1-2 sentence explanations
 # ---------------------------------------------------------------------------
@@ -1044,6 +1053,7 @@ def test_take(request, test_id):
             "choice_c": q.choice_c,
             "choice_d": q.choice_d,
             "choice_e": q.choice_e,
+            "is_sata": "," in (q.correct_answer or ""),
             "selected": ans.selected_answer if ans else "",
             "essay_text": ans.essay_text if ans else "",
             "is_flagged": ans.is_flagged if ans else False,
@@ -1060,7 +1070,7 @@ def test_take(request, test_id):
             if q.question_type == "essay":
                 continue
             if ans.selected_answer:
-                ans.is_correct = ans.selected_answer.upper() == q.correct_answer.upper()
+                ans.is_correct = _answers_match(ans.selected_answer, q.correct_answer)
                 ans.save(update_fields=["is_correct"])
         scored = list(Answer.objects.filter(attempt=attempt, is_correct__isnull=False))
         if test.exam_type == "hunter":
@@ -1197,7 +1207,7 @@ def test_submit(request, test_id):
         if q.question_type == "essay":
             continue
         if ans.selected_answer:
-            correct = ans.selected_answer.upper() == q.correct_answer.upper()
+            correct = _answers_match(ans.selected_answer, q.correct_answer)
             ans.is_correct = correct
             ans.save(update_fields=["is_correct"])
 
@@ -1488,7 +1498,7 @@ def test_results(request, attempt_id):
 
         trap_counts = {}
         for ans in wrong_answers:
-            trap = ans.question.distractor_types.get(ans.selected_answer, "")
+            trap = ans.question.distractor_types.get(ans.selected_answer, "") if "," not in (ans.selected_answer or "") else ""
             if trap:
                 raw_label = _dist_label.get(trap, trap.replace("_", " ").title())
                 clean_label = _re.sub(r"^\([EM]\)\s*", "", raw_label)
@@ -1680,7 +1690,7 @@ def error_analysis(request, attempt_id):
     # Collect per-trap question details
     _trap_cards_raw = {}  # (trap_key, section_group) -> {label, questions: [...]}
     for ans in wrong_answers:
-        trap_key = ans.question.distractor_types.get(ans.selected_answer, "")
+        trap_key = ans.question.distractor_types.get(ans.selected_answer, "") if "," not in (ans.selected_answer or "") else ""
         if not trap_key:
             continue
         q = ans.question
@@ -1815,15 +1825,17 @@ def error_analysis(request, attempt_id):
         for letter, text in choices_src:
             if not text:
                 continue
+            correct_set = set(x.strip().upper() for x in (q.correct_answer or "").split(","))
+            selected_set = set(x.strip().upper() for x in (ans.selected_answer or "").split(",")) if ans.selected_answer else set()
             status = "neutral"
-            if letter == q.correct_answer:
+            if letter in correct_set:
                 status = "correct"
-            if letter == ans.selected_answer and not ans.is_correct:
+            if letter in selected_set and not ans.is_correct:
                 status = "wrong"
             choices.append({"letter": letter, "text": text, "status": status})
         distractor_type = ""
         if ans.selected_answer and not ans.is_correct and q.distractor_types:
-            distractor_type = q.distractor_types.get(ans.selected_answer, "")
+            distractor_type = q.distractor_types.get(ans.selected_answer, "") if "," not in (ans.selected_answer or "") else ""
         skill_raw = q.skill or "unknown"
         skill_display = skill_label_map.get(skill_raw, skill_raw)
         question_review.append({
@@ -2054,7 +2066,8 @@ def save_answer(request):
         data = json.loads(request.body)
         attempt_id = data.get("attempt_id")
         question_id = data.get("question_id")
-        selected = data.get("selected_answer", "").upper()
+        raw = data.get("selected_answer", "")
+        selected = ",".join(sorted(set(x.strip().upper() for x in raw.split(",") if x.strip())))
         time_spent = data.get("time_spent")
 
         parent, _ = Parent.objects.get_or_create(user=request.user)
@@ -2113,7 +2126,7 @@ def assign_modules(request):
         responses = []
         for a in routing_answers:
             r_total += 1
-            correct = bool(a.selected_answer and a.selected_answer.upper() == a.question.correct_answer.upper())
+            correct = _answers_match(a.selected_answer, a.question.correct_answer)
             if correct:
                 r_correct += 1
             if attempt.test.is_adaptive:
@@ -2187,6 +2200,7 @@ def assign_modules(request):
                 "choice_b": q.choice_b,
                 "choice_c": q.choice_c,
                 "choice_d": q.choice_d,
+                "is_sata": "," in (q.correct_answer or ""),
                 "selected": ans.selected_answer if ans else "",
                 "essay_text": ans.essay_text if ans else "",
                 "is_flagged": ans.is_flagged if ans else False,
