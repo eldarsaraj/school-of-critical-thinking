@@ -25,10 +25,10 @@
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      {% if test.id in completed_ids %}
+      {% if test.under_revision and not user.is_staff %}
+        <span style="font-size:13px;color:rgba(0,0,0,0.35);">Under revision</span>
+      {% elif test.id in completed_ids %}
         <span class="shsat-btn shsat-btn--sm shsat-btn--done">Completed</span>
-      {% endif %}
-      {% if test.id in completed_ids %}
         {% if user.is_staff %}
           <a href="{% url 'shsat_test_intro' test.id %}" class="shsat-btn shsat-btn--sm shsat-btn--retake">Retake</a>
         {% endif %}

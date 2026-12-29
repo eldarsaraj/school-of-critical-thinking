@@ -914,6 +914,10 @@ def test_list(request):
 def test_intro(request, test_id):
     parent, _ = Parent.objects.get_or_create(user=request.user)
     test = get_object_or_404(Test, id=test_id)
+    # Block tests under revision for non-staff
+    if test.under_revision and not request.user.is_staff:
+        from django.http import Http404
+        raise Http404
     # Platform guard: ensure user can only access tests for their platform
     if not request.user.is_staff:
         if test.exam_type == "hunter" and parent.platform not in ("hunter", "both"):

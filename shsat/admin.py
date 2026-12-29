@@ -92,8 +92,8 @@ class HunterParentAdmin(_BaseParentAdmin):
 
 @admin.register(Test)
 class TestAdmin(admin.ModelAdmin):
-    list_display = ["title", "exam_type", "source", "is_free", "is_drill", "is_published", "order", "total_questions"]
-    list_filter = ["exam_type", "is_free", "is_drill", "is_published"]
+    list_display = ["title", "exam_type", "source", "is_free", "is_drill", "is_published", "under_revision", "order", "total_questions"]
+    list_filter = ["exam_type", "is_free", "is_drill", "is_published", "under_revision"]
 
     def total_questions(self, obj):
         return obj.questions.count()
