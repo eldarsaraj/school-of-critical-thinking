@@ -256,7 +256,7 @@ def hunter_dashboard(request):
     if not parent.email_verified and not request.user.is_staff:
         return redirect("hunter_verify_pending")
 
-    if not parent.hunter_has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+    if not parent.hunter_has_paid and not parent.baseline_access and not _student_has_tutor_access(parent) and not request.user.is_staff:
         return redirect("hunter_upgrade")
 
     # All completed non-drill Hunter attempts, oldest first for charts
@@ -637,7 +637,7 @@ def hunter_test_list(request):
     if not parent.email_verified and not request.user.is_staff:
         return redirect("hunter_verify_pending")
 
-    if not parent.hunter_has_paid and not _student_has_tutor_access(parent) and not request.user.is_staff:
+    if not parent.hunter_has_paid and not parent.baseline_access and not _student_has_tutor_access(parent) and not request.user.is_staff:
         return redirect("hunter_upgrade")
 
     if request.user.is_staff:
