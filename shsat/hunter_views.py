@@ -180,7 +180,7 @@ def hunter_verify_pending(request):
     try:
         parent = request.user.shsat_profile
         if parent.email_verified:
-            if not parent.hunter_has_paid and not request.user.is_staff:
+            if not parent.hunter_has_paid and not parent.baseline_access and not request.user.is_staff:
                 return redirect("hunter_upgrade")
             return redirect("hunter_dashboard")
     except Parent.DoesNotExist:
