@@ -1116,13 +1116,10 @@ def test_take(request, test_id):
     modules_assigned = bool(attempt.ela_module)
 
     # Expected total questions per section (for progress bar display).
-    # For adaptive SHSAT tests, the full section has 50 questions (routing + module)
-    # even though only routing questions are loaded initially.
-    if test.is_adaptive and test.exam_type == "shsat":
-        section_totals = {}
-        for sec in set(q.section for q in ordered_questions):
-            total_in_section = test.questions.filter(section=sec).count()
-            section_totals[sec] = total_in_section
+    # For adaptive tests, the user sees 50 per section (routing + one module),
+    # not all questions in the DB (which includes multiple modules).
+    if test.is_adaptive:
+        section_totals = {sec: 50 for sec in set(q.section for q in ordered_questions)}
     else:
         section_totals = {sec: count for sec, count in section_counters.items()}
 
