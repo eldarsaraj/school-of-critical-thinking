@@ -71,7 +71,7 @@ class SHSATParentAdmin(_BaseParentAdmin):
     actions = [export_shsat_parents_csv]
 
     def get_queryset(self, request):
-        return super().get_queryset(request).filter(platform="shsat")
+        return super().get_queryset(request).filter(platform__in=["shsat", "both"])
 
 
 # ---------------------------------------------------------------------------
@@ -83,7 +83,7 @@ class HunterParentAdmin(_BaseParentAdmin):
     actions = [export_hunter_parents_csv]
 
     def get_queryset(self, request):
-        return super().get_queryset(request).filter(platform="hunter")
+        return super().get_queryset(request).filter(platform__in=["hunter", "both"])
 
 
 # ---------------------------------------------------------------------------
