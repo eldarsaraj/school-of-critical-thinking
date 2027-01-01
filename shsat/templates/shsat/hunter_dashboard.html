@@ -381,7 +381,7 @@ function makeProjData(arr) {
     ? [
         { label: "Overall", data: [], ...greyLine },
         { label: "RC",      data: [], ...greyLine },
-        { label: "QR+MA",   data: [], ...greyLine },
+        { label: "Math",   data: [], ...greyLine },
       ]
     : [
         { label: "Overall", data: history.map(d => d.total),
@@ -390,7 +390,7 @@ function makeProjData(arr) {
         { label: "RC", data: history.map(d => d.rc),
           borderColor: P.rc, backgroundColor: "transparent", pointBackgroundColor: P.rc,
           borderWidth: 2, tension: 0.2, pointRadius: 4 },
-        { label: "QR+MA", data: history.map(d => d.math),
+        { label: "Math", data: history.map(d => d.math),
           borderColor: P.math, backgroundColor: "transparent", pointBackgroundColor: P.math,
           borderWidth: 2, tension: 0.2, pointRadius: 4 },
         proj ? { label: "Overall (projected)", data: makeProjData(proj.total),
@@ -401,7 +401,7 @@ function makeProjData(arr) {
           borderColor: "rgba(122,135,117,0.25)", backgroundColor: "transparent",
           pointBackgroundColor: "rgba(122,135,117,0.2)", borderWidth: 1.5, borderDash: [4, 4],
           tension: 0.2, pointRadius: 3 } : null,
-        proj ? { label: "QR+MA (projected)", data: makeProjData(proj.math),
+        proj ? { label: "Math (projected)", data: makeProjData(proj.math),
           borderColor: "rgba(171,85,63,0.25)", backgroundColor: "transparent",
           pointBackgroundColor: "rgba(171,85,63,0.2)", borderWidth: 1.5, borderDash: [4, 4],
           tension: 0.2, pointRadius: 3 } : null,
@@ -697,7 +697,7 @@ function makeProjData(arr) {
   if (!allData.length) return;
 
   const RC_SECTIONS  = new Set(["reading_comprehension", "writing"]);
-  const MATH_SECTIONS = new Set(["quantitative_reasoning", "math_achievement"]);
+  const MATH_SECTIONS = new Set(["quantitative_reasoning", "math_achievement", "mathematics"]);
 
   function aggregateByLabel(data) {
     const byLabel = {};
@@ -857,7 +857,7 @@ function makeProjData(arr) {
   const allSkills = JSON.parse(el.textContent);
 
   const RC_SECTIONS   = new Set(["reading_comprehension", "writing"]);
-  const MATH_SECTIONS = new Set(["quantitative_reasoning", "math_achievement"]);
+  const MATH_SECTIONS = new Set(["quantitative_reasoning", "math_achievement", "mathematics"]);
 
   function renderRadar(canvasId, wrapId, skills, fillColor, borderColor, chartTitle, chartSubtitle) {
     if (!skills.length) return;

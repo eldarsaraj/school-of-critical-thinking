@@ -619,7 +619,7 @@ def dashboard(request):
 
     # Compute total wrong per section for percentage calculation
     ELA_SECTIONS = {"ELA", "reading_comprehension", "writing"}
-    MATH_SECTIONS = {"Math", "quantitative_reasoning", "math_achievement"}
+    MATH_SECTIONS = {"Math", "quantitative_reasoning", "math_achievement", "mathematics"}
     total_wrong_ela = sum(v for (s, _), v in trap_aggregate.items() if s in ELA_SECTIONS)
     total_wrong_math = sum(v for (s, _), v in trap_aggregate.items() if s in MATH_SECTIONS)
 
@@ -951,12 +951,16 @@ def test_intro(request, test_id):
         "url_start_over": "hunter_start_over" if is_hunter_test else "shsat_start_over",
     }
     if is_hunter_test:
-        context["hunter_sections"] = [
-            ("Reading Comprehension", test.questions.filter(section="reading_comprehension").count()),
-            ("Writing", test.questions.filter(section="writing").count()),
-            ("Quantitative Reasoning", test.questions.filter(section="quantitative_reasoning").count()),
-            ("Math Achievement", test.questions.filter(section="math_achievement").count()),
-        ]
+        _hs = []
+        _hs.append(("Reading Comprehension", test.questions.filter(section="reading_comprehension").count()))
+        _hs.append(("Writing", test.questions.filter(section="writing").count()))
+        _math_count = test.questions.filter(section="mathematics").count()
+        if _math_count:
+            _hs.append(("Mathematics", _math_count))
+        else:
+            _hs.append(("Quantitative Reasoning", test.questions.filter(section="quantitative_reasoning").count()))
+            _hs.append(("Math Achievement", test.questions.filter(section="math_achievement").count()))
+        context["hunter_sections"] = _hs
     return render(request, "shsat/test_intro.html", context)
 
 
@@ -992,7 +996,7 @@ def test_take(request, test_id):
             results_url = "hunter_test_results" if test.exam_type == "hunter" else "shsat_test_results"
             return redirect(results_url, attempt_id=completed_attempt.id)
         if test.exam_type == "hunter":
-            HUNTER_SECTION_ORDER = ["reading_comprehension", "writing", "quantitative_reasoning", "math_achievement"]
+            HUNTER_SECTION_ORDER = ["reading_comprehension", "writing", "mathematics", "quantitative_reasoning", "math_achievement"]
             question_ids = []
             for sec in HUNTER_SECTION_ORDER:
                 question_ids += list(test.questions.filter(section=sec).order_by('question_number').values_list('id', flat=True))
@@ -1081,8 +1085,9 @@ def test_take(request, test_id):
             rc_correct = sum(1 for a in scored if a.is_correct and a.question.section == "reading_comprehension")
             qr_correct = sum(1 for a in scored if a.is_correct and a.question.section == "quantitative_reasoning")
             ma_correct = sum(1 for a in scored if a.is_correct and a.question.section == "math_achievement")
+            math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "mathematics")
             attempt.ela_correct = rc_correct
-            attempt.math_correct = qr_correct + ma_correct
+            attempt.math_correct = qr_correct + ma_correct + math_correct
             from .scoring import irt_score_hunter_attempt
             h_scores = irt_score_hunter_attempt(attempt)
             attempt.ela_scaled = h_scores["ela_scaled"]
@@ -1218,8 +1223,9 @@ def test_submit(request, test_id):
         rc_correct = sum(1 for a in scored if a.is_correct and a.question.section == "reading_comprehension")
         qr_correct = sum(1 for a in scored if a.is_correct and a.question.section == "quantitative_reasoning")
         ma_correct = sum(1 for a in scored if a.is_correct and a.question.section == "math_achievement")
+        _math_correct = sum(1 for a in scored if a.is_correct and a.question.section == "mathematics")
         ela_correct = rc_correct
-        math_correct = qr_correct + ma_correct
+        math_correct = qr_correct + ma_correct + _math_correct
         from .scoring import irt_score_hunter_attempt
         h_scores = irt_score_hunter_attempt(attempt)
         ela_scaled = h_scores["ela_scaled"]
@@ -1332,7 +1338,8 @@ def test_submit(request, test_id):
             rc_total = answers.filter(question__section="reading_comprehension").count()
             qr_total = answers.filter(question__section="quantitative_reasoning").count()
             ma_total = answers.filter(question__section="math_achievement").count()
-            math_total = qr_total + ma_total
+            _m_total = answers.filter(question__section="mathematics").count()
+            math_total = qr_total + ma_total + _m_total
             comp_total = rc_total + math_total
             rc_pct = round(rc_correct / rc_total * 100) if rc_total else None
             qr_pct = round(qr_correct / qr_total * 100) if qr_total else None
@@ -1345,17 +1352,22 @@ def test_submit(request, test_id):
                 and not parent.pilot_email_sent
                 and Parent.objects.filter(pilot_email_sent=True).count() < django_settings.HUNTER_PILOT_EMAIL_CAP
             )
+            math_pct = round(math_correct / math_total * 100) if math_total else None
             body = render_to_string("shsat/email_results_hunter.html", {
                 "test_title": attempt.test.title,
                 "rc_correct": rc_correct,
                 "qr_correct": qr_correct,
                 "ma_correct": ma_correct,
+                "math_correct": _math_correct,
                 "rc_total": rc_total,
                 "qr_total": qr_total,
                 "ma_total": ma_total,
+                "m_total": _m_total,
+                "math_total": math_total,
                 "rc_pct": rc_pct,
                 "qr_pct": qr_pct,
                 "ma_pct": ma_pct,
+                "math_pct": math_pct,
                 "composite_pct": composite_pct,
                 "composite_band": composite_band,
                 "error_analysis_url": error_analysis_url,
@@ -1445,13 +1457,14 @@ def test_results(request, attempt_id):
 
     if is_hunter:
         ela_answers = [a for a in answers if a.question.section == "reading_comprehension"]
-        math_answers = [a for a in answers if a.question.section in ("quantitative_reasoning", "math_achievement")]
+        math_answers = [a for a in answers if a.question.section in ("quantitative_reasoning", "math_achievement", "mathematics")]
         hunter_rc_answers = [a for a in answers if a.question.section == "reading_comprehension"]
         hunter_qr_answers = [a for a in answers if a.question.section == "quantitative_reasoning"]
         hunter_ma_answers = [a for a in answers if a.question.section == "math_achievement"]
+        hunter_math_answers = [a for a in answers if a.question.section == "mathematics"]
         hunter_writing_answers = [a for a in answers if a.question.section == "writing"]
         _rc_total = len(hunter_rc_answers)
-        _math_total = len(hunter_qr_answers) + len(hunter_ma_answers)
+        _math_total = len(hunter_qr_answers) + len(hunter_ma_answers) + len(hunter_math_answers)
         _comp_total = _rc_total + _math_total
         hunter_rc_pct = round(attempt.ela_correct / _rc_total * 100) if _rc_total and attempt.ela_correct is not None else None
         hunter_math_pct = round(attempt.math_correct / _math_total * 100) if _math_total and attempt.math_correct is not None else None
@@ -1469,7 +1482,7 @@ def test_results(request, attempt_id):
             [a for a in answers if a.question.section == "Math"],
             key=lambda a: order_map.get(a.question_id, 9999),
         )
-        hunter_rc_answers = hunter_qr_answers = hunter_ma_answers = hunter_writing_answers = []
+        hunter_rc_answers = hunter_qr_answers = hunter_ma_answers = hunter_math_answers = hunter_writing_answers = []
         hunter_rc_pct = hunter_math_pct = hunter_composite_pct = None
         hunter_rc_band = hunter_math_band = hunter_composite_band = None
         hunter_rc_color = hunter_math_color = hunter_composite_color = None
@@ -1573,8 +1586,9 @@ def test_results(request, attempt_id):
         "hunter_rc_answers": hunter_rc_answers,
         "hunter_qr_answers": hunter_qr_answers,
         "hunter_ma_answers": hunter_ma_answers,
+        "hunter_math_answers": hunter_math_answers,
         "hunter_writing_answers": hunter_writing_answers,
-        "hunter_qr_ma_total": len(hunter_qr_answers) + len(hunter_ma_answers),
+        "hunter_qr_ma_total": len(hunter_qr_answers) + len(hunter_ma_answers) + len(hunter_math_answers),
         "hunter_rc_pct": hunter_rc_pct,
         "hunter_math_pct": hunter_math_pct,
         "hunter_composite_pct": hunter_composite_pct,
@@ -1686,7 +1700,7 @@ def error_analysis(request, attempt_id):
             _dist_label[entry[0]] = entry[1]
 
     ELA_SECTIONS = {"ELA", "reading_comprehension", "writing"}
-    MATH_SECTIONS = {"Math", "quantitative_reasoning", "math_achievement"}
+    MATH_SECTIONS = {"Math", "quantitative_reasoning", "math_achievement", "mathematics"}
 
     # Collect per-trap question details
     _trap_cards_raw = {}  # (trap_key, section_group) -> {label, questions: [...]}
@@ -1750,6 +1764,7 @@ def error_analysis(request, attempt_id):
     if is_hunter:
         _sections_ordered = [
             ("reading_comprehension", "Reading Comprehension"),
+            ("mathematics", "Mathematics"),
             ("quantitative_reasoning", "Quantitative Reasoning"),
             ("math_achievement", "Math Achievement"),
         ]
@@ -1776,6 +1791,8 @@ def error_analysis(request, attempt_id):
     section_summary_data = []
     for code, _ in _sections_ordered:
         s = section_summary_raw[code]
+        if not s["total"] and is_hunter:
+            continue  # skip sections with no questions (old/new format mismatch)
         pct = round(s["correct"] / s["total"] * 100, 1) if s["total"] else 0
         section_summary_data.append({
             "section": s["label"],
@@ -2320,6 +2337,7 @@ def content_test_edit(request, test_id):
 
 HUNTER_SECTION_DISPLAY = [
     ("reading_comprehension", "Reading"),
+    ("mathematics", "Mathematics"),
     ("quantitative_reasoning", "Quant"),
     ("math_achievement", "Math Achievement"),
     ("writing", "Writing"),
@@ -2388,6 +2406,7 @@ def content_test(request, test_id):
             for code, label in [
                 ("reading_comprehension", "Reading Comprehension"),
                 ("writing", "Writing"),
+                ("mathematics", "Mathematics"),
                 ("quantitative_reasoning", "Quantitative Reasoning"),
                 ("math_achievement", "Math Achievement"),
             ]

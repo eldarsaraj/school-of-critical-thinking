@@ -27,6 +27,7 @@ class Command(BaseCommand):
         parser.add_argument("--title", required=True, type=str, help="Test title (used as unique key).")
         parser.add_argument("--description", default="", type=str)
         parser.add_argument("--order", default=200, type=int, help="Sort order (higher = further down the list).")
+        parser.add_argument("--exam-type", default="shsat", choices=["shsat", "hunter"], help="Exam type.")
 
     def handle(self, *args, **options):
         yaml_path = options["yaml_file"]
@@ -47,7 +48,7 @@ class Command(BaseCommand):
                 "is_published": True,
                 "is_adaptive": False,
                 "is_drill": True,
-                "exam_type": "shsat",
+                "exam_type": options["exam_type"],
                 "order": options["order"],
             },
         )

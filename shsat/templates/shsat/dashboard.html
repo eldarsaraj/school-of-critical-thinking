@@ -852,7 +852,7 @@ function makeProjData(arr) {
   }
 
   const ELA_SECTIONS  = new Set(["ELA", "reading_comprehension", "writing"]);
-  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement"]);
+  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement", "mathematics"]);
 
   function aggregateByLabel(data) {
     const byLabel = {};
@@ -1084,7 +1084,7 @@ function makeProjData(arr) {
   const allSkills = JSON.parse(el.textContent);
 
   const ELA_SECTIONS  = new Set(["ELA", "reading_comprehension", "writing"]);
-  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement"]);
+  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement", "mathematics"]);
 
   function renderRadar(canvasId, wrapId, skills, fillColor, borderColor, chartTitle, chartSubtitle) {
     if (!skills.length) return;

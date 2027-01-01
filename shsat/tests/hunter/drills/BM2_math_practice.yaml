@@ -1,0 +1,1357 @@
+- section: mathematics
+  stage: routing
+  question_number: 1
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The sum of two numbers is 34 and their difference is 8. What is the larger number?
+  choice_a: '13'
+  choice_b: '17'
+  choice_c: '21'
+  choice_d: '26'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Adding the two conditions removes the smaller number: if the numbers are x and y with x + y = 34 and x - y
+    = 8, then 2x = 42 and x = 21. (The other number is 13, and 21 + 13 = 34 while 21 - 13 = 8.) The traps: A reports the smaller
+    number; B halves the sum and stops, which would be right only if the two numbers were equal; D subtracts 8 from 34.'
+  distractor_types:
+    A: partial_answer
+    B: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 2
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Nine test scores are arranged in order from least to greatest, and the median is 40. Each of the four highest
+    scores is then increased by 10 points. What happens to the median?
+  choice_a: It increases by 10.
+  choice_b: It increases by about 4.4.
+  choice_c: It cannot be determined.
+  choice_d: It stays 40.
+  choice_e: ''
+  correct_answer: D
+  explanation: 'With nine scores the median is the fifth one in order. The four scores that changed are all above it, so the
+    fifth score is untouched and its position in the order is untouched too: the median is still 40. The traps: A adds the
+    increase to the median as though every score had changed; B computes the change in the mean, which is 40 / 9 of a point,
+    and offers it as the change in the median; C treats the question as underspecified, when the position of the median settles
+    it.'
+  distractor_types:
+    A: wrong_setup
+    B: procedure_substitution
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 3
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A whole number is rounded to the nearest hundred and the result is 4,600. How many different whole numbers
+    could it have been?
+  choice_a: '50'
+  choice_b: '99'
+  choice_c: '100'
+  choice_d: '101'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Two steps. Find the two ends of the range: the smallest number that rounds to 4,600 is 4,550, and the largest
+    is 4,649. Then count the whole numbers from 4,550 to 4,649 inclusive: 4,649 - 4,550 + 1 = 100. The traps: B subtracts
+    the endpoints and forgets that both ends are included; D includes 4,650, which rounds to 4,700; A counts only one side
+    of 4,600.'
+  distractor_types:
+    A: wrong_setup
+    B: last_step_trap
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 4
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: If 3(x + 2) = 5(x - 4), what is the value of x?
+  choice_a: '-7'
+  choice_b: '7'
+  choice_c: '13'
+  choice_d: '26'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Expand both sides: 3x + 6 = 5x - 20. Collecting gives 26 = 2x, so x = 13. (Check: 3(15) = 45 and 5(9) = 45.)
+    The traps: D stops at 26 and never divides by 2; B moves the constants in the wrong direction, getting 14 = 2x; A drops
+    a sign while expanding the right-hand side.'
+  distractor_types:
+    A: sign_error
+    B: arithmetic_slip
+    D: last_step_trap
+- section: mathematics
+  stage: routing
+  question_number: 5
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A square has the same perimeter as a rectangle measuring 10 cm by 6 cm. What is the area of the square?
+  choice_a: 16 cm2
+  choice_b: 60 cm2
+  choice_c: 256 cm2
+  choice_d: 64 cm2
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Two steps. The rectangle''s perimeter is 2(10 + 6) = 32 cm, so each side of the square is 32 / 4 = 8 cm. The
+    square''s area is 8 x 8 = 64 square centimeters. Notice it is larger than the rectangle''s area, even though the perimeters
+    match. The traps: B gives the rectangle''s area instead; C uses a side of 16 cm, halving rather than quartering the perimeter;
+    A squares 4 instead of 8.'
+  distractor_types:
+    A: arithmetic_slip
+    B: procedure_substitution
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 6
+  question_type: multiple_choice
+  skill: probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A standard six-sided number cube is rolled twice. What is the probability that the first roll shows a greater
+    number than the second?
+  choice_a: 5/12
+  choice_b: 1/6
+  choice_c: 1/2
+  choice_d: 7/12
+  choice_e: ''
+  correct_answer: A
+  explanation: 'There are 36 equally likely pairs. In 6 of them the two rolls are equal. That leaves 30 pairs, and by symmetry
+    the first roll is the greater one in exactly half of them, which is 15. The probability is 15/36 = 5/12. The traps: C
+    forgets the six ties and splits all 36 pairs evenly; D counts the ties on the wrong side, giving 21/36; B gives the probability
+    of a tie.'
+  distractor_types:
+    B: partial_answer
+    C: wrong_setup
+    D: last_step_trap
+- section: mathematics
+  stage: routing
+  question_number: 7
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which of these numbers lies between 3/7 and 5/9?
+  choice_a: 3/8
+  choice_b: 2/5
+  choice_c: 1/2
+  choice_d: 4/7
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Convert everything to decimals and compare. 3/7 is about 0.429 and 5/9 is about 0.556, so the value must fall
+    between them. Of the choices, 3/8 = 0.375, 2/5 = 0.400, 1/2 = 0.500, and 4/7 is about 0.571. Only 1/2 lands inside the
+    range. The traps: D sits just above the upper end and catches anyone who estimates 5/9 as larger than it is; B and A both
+    sit below the lower end.'
+  distractor_types:
+    A: arithmetic_slip
+    B: estimation_failure
+    D: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 8
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The number n satisfies 4n + 9 < 33. What is the greatest integer value n can have?
+  choice_a: '4'
+  choice_b: '5'
+  choice_c: '6'
+  choice_d: '24'
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Solve the inequality: 4n < 24, so n < 6. Since n must be less than 6 and an integer, the greatest value it
+    can take is 5. (At n = 6 the left side equals 33 exactly, which the strict inequality does not allow.) The traps: C takes
+    the boundary value itself; D stops at 24 without dividing by 4; A undershoots by one.'
+  distractor_types:
+    A: arithmetic_slip
+    C: last_step_trap
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 9
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Five scores are 14, 18, 18, 22, and 28. A sixth score is added. Afterward the mode is still 18 and the median
+    is 19. What is the sixth score?
+  choice_a: '16'
+  choice_b: '19'
+  choice_c: '20'
+  choice_d: '22'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'With six scores the median is the average of the third and fourth in order, so those two must add to 38. The
+    existing third and fourth values are 18 and 22, and inserting a new score x between them gives 18 + x = 38, so x = 20.
+    Checking: the ordered list is 14, 18, 18, 20, 22, 28, the median is (18 + 20) / 2 = 19, and 18 is still the only repeated
+    value. The traps: B assumes the new score must equal the new median; D would make the median (18 + 22) / 2 = 20; A would
+    leave the median at 18.'
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 10
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Renting a kayak costs, in dollars, seven less than three times the number of hours of the rental. What is
+    the cost of a 5-hour rental?
+  choice_a: $4
+  choice_b: $8
+  choice_c: $15
+  choice_d: $22
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps. Translate the description into a rule: cost = 3h - 7. Then evaluate it at h = 5: 3(5) - 7 = 15
+    - 7 = $8. The traps: C stops at 3h and never subtracts; D adds the 7 instead of subtracting it; A is a slip in the arithmetic.'
+  distractor_types:
+    A: arithmetic_slip
+    C: partial_answer
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 11
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is three quarters of two thirds of 96?
+  choice_a: '48'
+  choice_b: '64'
+  choice_c: '72'
+  choice_d: '128'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Work from the inside out. Two thirds of 96 is 64. Three quarters of 64 is 48. (Multiplying the fractions first
+    gives the same result: 2/3 x 3/4 = 1/2, and half of 96 is 48.) The traps: B stops after the first fraction; C applies
+    three quarters to the original 96; D divides by the fractions instead of multiplying.'
+  distractor_types:
+    B: last_step_trap
+    C: wrong_setup
+    D: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 12
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Two sides of a triangle measure 7 cm and 10 cm. Which of these could NOT be the length of the third side?
+  choice_a: 4 cm
+  choice_b: 9 cm
+  choice_c: 16 cm
+  choice_d: 18 cm
+  choice_e: ''
+  correct_answer: D
+  explanation: 'The third side must be shorter than the sum of the other two and longer than their difference, so it must
+    be more than 10 - 7 = 3 cm and less than 10 + 7 = 17 cm. Of the choices, 4, 9, and 16 all fall inside that range, but
+    18 does not, so 18 cm is impossible. The traps: C is the closest value that still works and catches anyone who rounds
+    the upper limit down; A is the closest value above the lower limit; B is comfortably inside the range and is chosen by
+    students who think the third side must fall between 7 and 10.'
+  distractor_types:
+    A: estimation_failure
+    B: fast_pattern_match
+    C: estimation_failure
+- section: mathematics
+  stage: routing
+  question_number: 13
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The first term of a sequence is 5. Each term after the first is 3 more than twice the term before it. What
+    is the fourth term?
+  choice_a: '29'
+  choice_b: '45'
+  choice_c: '125'
+  choice_d: '61'
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Build the sequence one term at a time. The second term is 2(5) + 3 = 13, the third is 2(13) + 3 = 29, and
+    the fourth is 2(29) + 3 = 61. The traps: A stops at the third term; C doubles three times and ignores the +3 at each stage,
+    or applies the rule to the whole run at once; B adds 3 three times to 2 x 5 x 2.'
+  distractor_types:
+    A: last_step_trap
+    B: arithmetic_slip
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 14
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a class of 24 students, the ratio of those who take band to those who do not is 3 to 5. How many more
+    students do NOT take band than do?
+  choice_a: '2'
+  choice_b: '6'
+  choice_c: '9'
+  choice_d: '15'
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps. The ratio splits the class into 3 + 5 = 8 parts, and 24 / 8 = 3 students per part, so 9 take band
+    and 15 do not. The difference is 15 - 9 = 6. The traps: D stops at the students who do not take band; C gives the students
+    who do; A reports the difference between the ratio numbers rather than between the counts.'
+  distractor_types:
+    A: wrong_setup
+    C: partial_answer
+    D: last_step_trap
+- section: mathematics
+  stage: routing
+  question_number: 15
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the least common multiple of 84 and 126 divided by their greatest common factor?
+  choice_a: '6'
+  choice_b: '3'
+  choice_c: '42'
+  choice_d: '252'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Factor both numbers: 84 = 2 x 2 x 3 x 7 and 126 = 2 x 3 x 3 x 7. The greatest common factor takes the shared
+    factors, 2 x 3 x 7 = 42. The least common multiple takes the highest power of each prime, 2 x 2 x 3 x 3 x 7 = 252. Dividing
+    gives 252 / 42 = 6. The traps: C and D each stop at one of the two quantities without dividing; B is a slip in the final
+    division.'
+  distractor_types:
+    B: arithmetic_slip
+    C: partial_answer
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 16
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: For the rule y = 2x - 5, first find the value of x that gives y = 11. Then find the value of y when x is
+    3 more than that.
+  choice_a: '8'
+  choice_b: '11'
+  choice_c: '14'
+  choice_d: '17'
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Two steps. Setting y = 11 gives 2x - 5 = 11, so 2x = 16 and x = 8. Then x becomes 8 + 3 = 11, and y = 2(11)
+    - 5 = 17. The traps: A stops at the first value of x; B mistakes the new x for the answer, or repeats the 11 from the
+    question; C adds 3 to the first y instead of to x.'
+  distractor_types:
+    A: partial_answer
+    B: fast_pattern_match
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 17
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The length of a rectangle is tripled and its width is halved. What happens to its area?
+  choice_a: It is unchanged.
+  choice_b: It is multiplied by 3/2.
+  choice_c: It is multiplied by 3.
+  choice_d: It is multiplied by 6.
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Area is length times width, so tripling one factor and halving the other multiplies the area by 3 x 1/2 =
+    3/2. (Check with a 4 by 6 rectangle: the area goes from 24 to 12 x 3 = 36, and 36 / 24 = 3/2.) The traps: A assumes the
+    two changes cancel, which they would only if one were halved and the other doubled; C follows the tripling and forgets
+    the halving; D multiplies the two factors instead of applying them together.'
+  distractor_types:
+    A: wrong_setup
+    C: partial_answer
+    D: procedure_substitution
+- section: mathematics
+  stage: routing
+  question_number: 18
+  question_type: multiple_choice
+  skill: probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A jar holds 3 red, 5 blue, and 2 green marbles. Marbles are drawn one at a time without replacement and without
+    looking. What is the least number of marbles that must be drawn to be certain of having two of the same color?
+  choice_a: '3'
+  choice_b: '4'
+  choice_c: '5'
+  choice_d: '7'
+  choice_e: ''
+  correct_answer: B
+  explanation: 'There are only three colors, so three marbles could still come out one of each. A fourth marble has no new
+    color available to it and must match one already drawn, so four draws guarantee a matching pair. The traps: A is the number
+    of colors and is the value most students stop at; C and D add extra draws that are never needed, mistaking certainty about
+    a pair for certainty about a particular color.'
+  distractor_types:
+    A: wrong_setup
+    C: estimation_failure
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 19
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the value of (6x squared times y) divided by (2x times y squared) when x = 4 and y = 3?
+  choice_a: '4'
+  choice_b: 1/4
+  choice_c: '9'
+  choice_d: '12'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Simplify before substituting. The expression reduces to 3x / y, since 6 / 2 = 3, one x cancels, and one y
+    cancels. Then 3(4) / 3 = 12 / 3 = 4. The traps: D stops at 3x and never divides by y; B turns the fraction upside down;
+    C is a slip that leaves the y in the numerator.'
+  distractor_types:
+    B: proportion_inversion
+    C: arithmetic_slip
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 20
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Four friends' ages have a mean of 12 and a median of 11. The youngest is 8 years old. How old is the oldest?
+  choice_a: '14'
+  choice_b: '16'
+  choice_c: '18'
+  choice_d: '22'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Two steps. The four ages total 4 x 12 = 48. With four ages in order, the median is the average of the middle
+    two, so those two add to 2 x 11 = 22. The oldest is therefore 48 - 8 - 22 = 18. The traps: D reports the total of the
+    two middle ages; A doubles the median and stops; B is a slip in the subtraction.'
+  distractor_types:
+    A: wrong_setup
+    B: arithmetic_slip
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 21
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which of these expressions has the greatest value?
+  choice_a: 6 squared
+  choice_b: 4 cubed divided by 2
+  choice_c: 5 squared plus 12
+  choice_d: 2 cubed times 3 squared
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Evaluate each one. 6 squared is 36; 4 cubed divided by 2 is 64 / 2 = 32; 5 squared plus 12 is 25 + 12 = 37;
+    and 2 cubed times 3 squared is 8 x 9 = 72. The greatest is 72. The traps: A looks largest because 6 is the biggest base;
+    B divides before applying the exponent and lands short; C is the runner-up and catches anyone who stops comparing once
+    two values are close.'
+  distractor_types:
+    A: fast_pattern_match
+    B: order_of_operations
+    C: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 22
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A stall's profit P in dollars after selling n items is given by P = 15n - 240. What is the smallest number
+    of items that must be sold for the profit to be greater than zero?
+  choice_a: '15'
+  choice_b: '16'
+  choice_c: '17'
+  choice_d: '18'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Set the profit above zero: 15n - 240 > 0 gives 15n > 240 and n > 16. Since n counts whole items and must be
+    strictly greater than 16, the answer is 17. (At 16 items the profit is exactly zero, which is breaking even, not a profit.)
+    The traps: B takes the break-even point itself; A picks up the 15 from the rule; D overshoots by one.'
+  distractor_types:
+    A: fast_pattern_match
+    B: last_step_trap
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 23
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A recipe uses 250 milliliters of milk. Aisha starts with a full 2-liter carton and makes the recipe 6 times.
+    How many milliliters of milk are left?
+  choice_a: '0.5'
+  choice_b: '500'
+  choice_c: 1,500
+  choice_d: 1,750
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps, and the units must match. Two liters is 2,000 milliliters. Six batches use 6 x 250 = 1,500 milliliters,
+    so 2,000 - 1,500 = 500 milliliters remain. The traps: C gives the milk used rather than the milk left; A answers in liters
+    when the question asks for milliliters; D subtracts only one batch.'
+  distractor_types:
+    A: unit_conversion_error
+    C: last_step_trap
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 24
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The equation 6x + 5 = 2(3x + k) is true for every value of x. What is the value of k?
+  choice_a: '2.5'
+  choice_b: '1.5'
+  choice_c: '5'
+  choice_d: '10'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Expand the right side: 2(3x + k) = 6x + 2k. For the equation to hold for every x, the two sides must be identical,
+    so 5 = 2k and k = 2.5. The traps: C copies the 5 straight across without halving it; D doubles the 5 instead of halving
+    it; B is a slip in the division.'
+  distractor_types:
+    B: arithmetic_slip
+    C: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 25
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a bowl of mixed nuts, the ratio of almonds to cashews is 4 to 3. There are 84 nuts in all and no other
+    kinds. How many more almonds than cashews are there?
+  choice_a: '1'
+  choice_b: '12'
+  choice_c: '21'
+  choice_d: '48'
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps. The ratio makes 4 + 3 = 7 parts, and 84 / 7 = 12 nuts per part, so there are 48 almonds and 36
+    cashews. The difference is 48 - 36 = 12. (A shortcut: the difference is 1 part, which is 12.) The traps: D stops at the
+    almonds; A gives the difference between the ratio numbers instead of between the counts; C is a slip that uses 3 parts
+    instead of 1.'
+  distractor_types:
+    A: wrong_setup
+    C: arithmetic_slip
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 26
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a survey of 18 households the mean number of pets per household was 2.0. Two more households are then
+    surveyed, each with 6 pets. What is the mean for all 20 households?
+  choice_a: '2.0'
+  choice_b: '2.2'
+  choice_c: '4.0'
+  choice_d: '2.4'
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Rebuild the totals. The first 18 households have 18 x 2.0 = 36 pets. The two new ones add 12, making 48 pets
+    across 20 households, so the mean is 48 / 20 = 2.4. The traps: C averages 2 and 6 as though the two groups were the same
+    size; A assumes adding households cannot move the mean; B is a slip in the final division.'
+  distractor_types:
+    A: fast_pattern_match
+    B: arithmetic_slip
+    C: procedure_substitution
+- section: mathematics
+  stage: routing
+  question_number: 27
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the value of 5 squared minus 3 times (8 - 6) cubed?
+  choice_a: '1'
+  choice_b: '19'
+  choice_c: '22'
+  choice_d: '176'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Work inside the parentheses first: 8 - 6 = 2. Then apply the exponents: 5 squared is 25 and 2 cubed is 8.
+    Then multiply: 3 x 8 = 24. Finally subtract: 25 - 24 = 1. The traps: B forgets to cube the 2 and computes 25 - 6; C subtracts
+    3 from 25 and ignores the rest; D subtracts before multiplying, giving 22 x 8.'
+  distractor_types:
+    B: last_step_trap
+    C: order_of_operations
+    D: order_of_operations
+- section: mathematics
+  stage: routing
+  question_number: 28
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Ben is 4 years older than Maya. In 6 years the sum of their ages will be 40. How old is Maya now?
+  choice_a: '12'
+  choice_b: '14'
+  choice_c: '16'
+  choice_d: '18'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Let Maya be m years old now, so Ben is m + 4. In 6 years their ages will be m + 6 and m + 10, and these add
+    to 2m + 16 = 40, giving 2m = 24 and m = 12. (Check: Maya 12 and Ben 16 now; in 6 years, 18 + 22 = 40.) The traps: C gives
+    Ben''s present age; D gives Maya''s age in 6 years; B halves 40 and then subtracts 6.'
+  distractor_types:
+    B: arithmetic_slip
+    C: partial_answer
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 29
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which is closest to 19.8 percent of 4,050?
+  choice_a: '80'
+  choice_b: '400'
+  choice_c: '800'
+  choice_d: 8,000
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Round to friendly numbers before multiplying: 19.8 percent is close to 20 percent, or one fifth, and 4,050
+    is close to 4,000. One fifth of 4,000 is 800. (The exact value is about 802.) The traps: B takes 10 percent instead of
+    20; A and D each shift the answer by a factor of ten in one direction or the other.'
+  distractor_types:
+    A: unit_conversion_error
+    B: estimation_failure
+    D: estimation_failure
+- section: mathematics
+  stage: routing
+  question_number: 30
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: For any two numbers a and b, let a * b mean a squared minus b. What is the value of (3 * 2) * 4?
+  choice_a: '3'
+  choice_b: '21'
+  choice_c: '45'
+  choice_d: '53'
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Work the inner operation first. 3 * 2 means 3 squared minus 2, which is 9 - 2 = 7. Then 7 * 4 means 7 squared
+    minus 4, which is 49 - 4 = 45. The traps: A applies the rule only once and then subtracts, giving 7 - 4; D squares the
+    4 as well, computing 49 + 4 or 9 - 2 + 49 - 4 in the wrong order; B is a slip in squaring 7.'
+  distractor_types:
+    A: wrong_setup
+    B: arithmetic_slip
+    D: order_of_operations
+- section: mathematics
+  stage: routing
+  question_number: 31
+  question_type: multiple_choice
+  skill: probability
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: 'A spinner has 8 equal sections: 4 are red, 3 are blue, and 1 is yellow. The spinner is spun twice. What
+    is the probability that it lands on red neither time?'
+  choice_a: 1/4
+  choice_b: 1/16
+  choice_c: 1/2
+  choice_d: 3/4
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Two steps. On one spin the chance of not landing on red is 4 out of 8, or 1/2. The two spins are independent,
+    so the chance of avoiding red both times is 1/2 x 1/2 = 1/4. The traps: C stops after one spin; D adds the two probabilities
+    rather than multiplying; B treats the spinner as though only one section were not red.'
+  distractor_types:
+    B: wrong_setup
+    C: partial_answer
+    D: wrong_formula
+- section: mathematics
+  stage: routing
+  question_number: 32
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The line y = mx + 4 passes through the point (3, -2). What is the value of m?
+  choice_a: '-6'
+  choice_b: '-2'
+  choice_c: 2/3
+  choice_d: '2'
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Substitute the point into the equation: -2 = 3m + 4. Subtracting 4 gives 3m = -6, so m = -2. The traps: A
+    stops at 3m = -6 and reports -6; D loses the negative sign at the end; C divides 4 by 6 somewhere along the way.'
+  distractor_types:
+    A: partial_answer
+    C: wrong_setup
+    D: sign_error
+- section: mathematics
+  stage: routing
+  question_number: 33
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which expression is equivalent to (a + b)/c + (a - b)/c ?
+  choice_a: 2a/c
+  choice_b: a/c
+  choice_c: 2b/c
+  choice_d: 2a/2c
+  choice_e: ''
+  correct_answer: A
+  explanation: 'The two fractions already share the denominator c, so add the numerators: (a + b) + (a - b) = 2a. The result
+    is 2a/c, since the b terms cancel. (Check with a = 5, b = 3, c = 2: the original is 8/2 + 2/2 = 5, and 2(5)/2 = 5.) The
+    traps: B averages the numerators instead of adding them; C cancels the a terms instead of the b terms; D doubles the denominator
+    as well as the numerator.'
+  distractor_types:
+    B: arithmetic_slip
+    C: sign_error
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 34
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A car uses 8 liters of fuel for every 100 kilometers driven. Fuel costs $1.60 per liter. What is the fuel
+    cost of a 275-kilometer trip?
+  choice_a: $13.75
+  choice_b: $22.00
+  choice_c: $44.00
+  choice_d: $35.20
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Two steps. At 8 liters per 100 km, a 275 km trip uses 8 x 2.75 = 22 liters. At $1.60 a liter that costs 22
+    x 1.60 = $35.20. The traps: B stops at the liters and reports them as dollars; A turns the rate upside down, dividing
+    275 by 100 and then by 8; C doubles the liters instead of multiplying by the price.'
+  distractor_types:
+    A: proportion_inversion
+    B: partial_answer
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 35
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The mean of nine numbers is 30. Every number in the set is first increased by 4 and then doubled. What is
+    the mean of the new set?
+  choice_a: '34'
+  choice_b: '60'
+  choice_c: '64'
+  choice_d: '68'
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Whatever is done to every number is done to the mean. Increasing each number by 4 raises the mean from 30
+    to 34, and doubling each number then doubles it to 68. (Check with totals: the original total is 270; adding 4 nine times
+    makes 306; doubling makes 612; and 612 / 9 = 68.) The traps: C performs the two steps in the wrong order, doubling first
+    and then adding 4; B doubles and forgets the increase; A adds 4 and forgets the doubling.'
+  distractor_types:
+    A: partial_answer
+    B: wrong_setup
+    C: order_of_operations
+- section: mathematics
+  stage: routing
+  question_number: 36
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A tank is 2/5 full. After 36 liters of water are added, it is 7/10 full. What is the tank's full capacity?
+  choice_a: 60 liters
+  choice_b: 90 liters
+  choice_c: 360 liters
+  choice_d: 120 liters
+  choice_e: ''
+  correct_answer: D
+  explanation: 'Two steps. The water added raised the level by 7/10 - 2/5 = 7/10 - 4/10 = 3/10 of the tank. So 3/10 of the
+    capacity is 36 liters, which makes 1/10 of it 12 liters and the full capacity 120 liters. (Check: 2/5 of 120 is 48, and
+    48 + 36 = 84, which is 7/10 of 120.) The traps: C treats 36 liters as 1/10 of the tank; A applies the 36 liters to the
+    wrong fraction; B is a slip in the division.'
+  distractor_types:
+    A: wrong_setup
+    B: arithmetic_slip
+    C: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 37
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The total surface areas of two cubes are in the ratio 9 to 25. What is the ratio of their volumes?
+  choice_a: 3 to 5
+  choice_b: 9 to 25
+  choice_c: 27 to 125
+  choice_d: 81 to 625
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Go through the edges. Surface area depends on the square of the edge, so an area ratio of 9 to 25 means an
+    edge ratio of 3 to 5. Volume depends on the cube of the edge, so the volumes are in the ratio 3 cubed to 5 cubed, that
+    is 27 to 125. The traps: A stops at the edge ratio; B leaves the surface-area ratio unchanged; D squares the area ratio
+    instead of working through the edges.'
+  distractor_types:
+    A: partial_answer
+    B: fast_pattern_match
+    D: wrong_formula
+- section: mathematics
+  stage: routing
+  question_number: 38
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a trading game, 1 coin is worth 4 gems and 3 gems are worth 15 shards. A player holds 60 shards. How many
+    coins are they worth?
+  choice_a: '3'
+  choice_b: '12'
+  choice_c: '15'
+  choice_d: '48'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Convert one step at a time, keeping each rate pointing the right way. Since 3 gems are worth 15 shards, one
+    gem is worth 5 shards, so 60 shards are worth 12 gems. Since 1 coin is worth 4 gems, 12 gems are worth 3 coins. The traps:
+    B stops at the gems; D inverts the last rate and multiplies by 4 instead of dividing; C repeats a number from the exchange
+    rates.'
+  distractor_types:
+    B: partial_answer
+    C: wrong_setup
+    D: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 39
+  question_type: multiple_choice
+  skill: statistics_data
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A scatterplot compares hours worked with dollars earned. Its line of best fit passes through the points (4,
+    62) and (10, 128). According to that line, how much would be earned for working 0 hours?
+  choice_a: $11
+  choice_b: $18
+  choice_c: $26
+  choice_d: $62
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps. First find the hourly rate from the two points: earnings rise 128 - 62 = $66 across 10 - 4 = 6
+    hours, which is $11 an hour. Then work back to zero hours from a known point: 4 hours of work account for 4 x 11 = $44
+    of the $62, so the line starts at 62 - 44 = $18. The traps: A stops at the hourly rate; D repeats the earnings at 4 hours;
+    C subtracts the rate from the wrong figure.'
+  distractor_types:
+    A: partial_answer
+    C: arithmetic_slip
+    D: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 40
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a theater, 35 percent of the seats are in the balcony. There are 273 balcony seats. How many more seats
+    are NOT in the balcony than are?
+  choice_a: '234'
+  choice_b: '273'
+  choice_c: '507'
+  choice_d: '780'
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Three short steps. If 273 seats are 35 percent of the total, the theater has 273 / 0.35 = 780 seats. The seats
+    outside the balcony number 780 - 273 = 507. The question asks for the difference: 507 - 273 = 234. The traps: C stops
+    at the seats outside the balcony; D stops at the whole theater; B repeats the figure given in the question.'
+  distractor_types:
+    B: fast_pattern_match
+    C: last_step_trap
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 41
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A triangle and a rectangle have the same area. The triangle has a base of 12 cm and a height of 10 cm. The
+    rectangle is 8 cm wide. How long is the rectangle?
+  choice_a: 6 cm
+  choice_b: 7.5 cm
+  choice_c: 15 cm
+  choice_d: 60 cm
+  choice_e: ''
+  correct_answer: B
+  explanation: 'Two steps. The triangle''s area is 1/2 x 12 x 10 = 60 square centimeters. The rectangle must match it, so
+    its length is 60 / 8 = 7.5 cm. The traps: C forgets the one half in the triangle''s area and divides 120 by 8; D reports
+    the shared area rather than the length; A is a slip in the division.'
+  distractor_types:
+    A: arithmetic_slip
+    C: wrong_formula
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 42
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "3a - 7 = 20.\r\n\r\nColumn A: The value of a\r\n\r\nColumn B: 9"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Solve the equation: 3a = 27, so a = 9. Column A is 9 and Column B is 9, and the two quantities are equal.
+    Because the equation pins a down to a single value, nothing here is left open, so ''cannot be determined'' does not apply.
+    The most common error is adding 7 to the wrong side or dividing before adding, either of which produces a value other
+    than 9 and sends the student to A or B.'
+  distractor_types:
+    A: arithmetic_slip
+    B: sign_error
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 43
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "Column A: (0.2) cubed\r\n\r\nColumn B: 0.2 divided by 100"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: A
+  explanation: Column A is 0.2 x 0.2 x 0.2 = 0.008. Column B is 0.2 / 100 = 0.002. Since 0.008 is greater than 0.002, Column
+    A is greater. The trap is treating 'cubed' as though it moved the decimal point three places, which would give 0.0002
+    and reverse the comparison; cubing a number multiplies it by itself three times, which here moves the decimal only two
+    places.
+  distractor_types:
+    B: wrong_formula
+    C: estimation_failure
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 44
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "Column A: The number of whole-number factors of 36\r\n\r\nColumn B: The number of whole-number factors of\
+    \ 48"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: B
+  explanation: Count them. The factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, and 36, which is nine of them. The factors of 48
+    are 1, 2, 3, 4, 6, 8, 12, 16, 24, and 48, which is ten. Since 10 is greater than 9, Column B is greater. The trap is assuming
+    the two counts must match because both numbers are close in size, or that 36 must have more factors because it is a perfect
+    square; being a square actually forces an odd number of factors, which is what leaves 36 one short here.
+  distractor_types:
+    A: estimation_failure
+    C: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 45
+  question_type: multiple_choice
+  skill: ratios_proportions
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "A bicycle costs $80.00.\r\n\r\nColumn A: The price after two successive increases of 10 percent\r\n\r\n\
+    Column B: The price after a single increase of 21 percent"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: C
+  explanation: 'Column A: the first increase brings $80 to $88, and the second 10 percent is figured on $88, adding $8.80
+    for a price of $96.80. Column B: a single 21 percent increase adds 0.21 x 80 = $16.80, also giving $96.80. The two are
+    equal, because raising a price by 10 percent twice multiplies it by 1.10 x 1.10 = 1.21, which is exactly a 21 percent
+    rise. Anyone who assumes two 10 percent rises must equal a 20 percent rise will pick A.'
+  distractor_types:
+    A: estimation_failure
+    B: procedure_substitution
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 46
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "A cyclist rides 45 km at an average speed of 15 km/h and then rides 40 km at an average speed of 20 km/h.\r\
+    \n\r\nColumn A: The total time for the cyclist's two rides\r\n\r\nColumn B: The time taken to ride 90 km at a steady 20\
+    \ km/h"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: A
+  explanation: Time is distance divided by speed. The first ride takes 45 / 15 = 3 hours and the second takes 40 / 20 = 2
+    hours, so Column A is 5 hours. Column B is 90 / 20 = 4.5 hours. Since 5 is greater than 4.5, Column A is greater. The
+    trap is comparing distances, where 45 + 40 = 85 km falls short of 90 km and points the other way; the slower first leg
+    more than makes up the difference in time.
+  distractor_types:
+    B: wrong_setup
+    C: estimation_failure
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 47
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "x and y are positive numbers, and 3x = 5y.\r\n\r\nColumn A: x\r\n\r\nColumn B: y"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Rearranged, the equation gives x = 5y/3. Since y is positive, 5y/3 is larger than y, so Column A is greater.
+    Testing confirms it: y = 3 gives x = 5, and y = 6 gives x = 10. The trap is reading the coefficients as though they ranked
+    the variables, so that 3x = 5y seems to make x the smaller quantity; in fact the smaller coefficient must sit with the
+    larger variable for the two sides to balance.'
+  distractor_types:
+    B: wrong_setup
+    C: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 48
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "A square has an area of 100 square centimeters.\r\n\r\nColumn A: The length of the square's diagonal\r\n\
+    \r\nColumn B: 15 centimeters"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: B
+  explanation: 'The square has side 10 cm, so its diagonal is the hypotenuse of a right triangle with legs 10 and 10: the
+    square root of 200. Since 14 squared is 196 and 15 squared is 225, that root lies between 14 and 15, closer to 14.1. Since
+    15 is greater, Column B is greater. The trap is guessing that a diagonal must be much longer than a side, or reaching
+    for 20 by adding the two legs; the diagonal is only about 1.4 times the side.'
+  distractor_types:
+    A: estimation_failure
+    C: wrong_setup
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 49
+  question_type: multiple_choice
+  skill: geometry
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "A rectangle has a perimeter of 40 centimeters, and it is not a square.\r\n\r\nColumn A: The area of the\
+    \ rectangle\r\n\r\nColumn B: 100 square centimeters"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: B
+  explanation: 'A perimeter of 40 means the length and width add to 20. Test the possibilities: 10 by 10 gives 100, but that
+    is the square the question rules out. 9 by 11 gives 99, 8 by 12 gives 96, 5 by 15 gives 75, and every further step away
+    from equal sides makes the area smaller still. The square is the largest-area rectangle for a given perimeter, so once
+    it is excluded the area is always below 100 and Column B is greater. The trap is testing only 10 by 10 and answering C,
+    or seeing that the sides can vary and answering D without noticing that the comparison points the same way every time.'
+  distractor_types:
+    A: estimation_failure
+    C: wrong_setup
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 50
+  question_type: multiple_choice
+  skill: probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "Two standard six-sided number cubes are rolled and the two numbers showing are added.\r\n\r\nColumn A: The\
+    \ probability that the sum is a multiple of 3\r\n\r\nColumn B: 1/3"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: C
+  explanation: There are 36 equally likely rolls. The sums that are multiples of 3 are 3, 6, 9, and 12, and they occur in
+    2, 5, 4, and 1 ways respectively, for 12 rolls in all. That gives a probability of 12/36 = 1/3, so the two quantities
+    are equal. The trap is counting the four qualifying sums against the eleven possible sums and reporting 4/11, which treats
+    sums as equally likely when they are not.
+  distractor_types:
+    A: wrong_setup
+    B: estimation_failure
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 51
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "z is a number greater than 1.\r\n\r\nColumn A: 1/z\r\n\r\nColumn B: 1 divided by z squared"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Because z is greater than 1, squaring it makes it larger, so z squared is greater than z. Dividing 1 by the
+    larger number gives the smaller result, so 1/z squared is less than 1/z and Column A is greater. Testing confirms it:
+    z = 3 gives 1/3 against 1/9, and z = 1.5 gives about 0.67 against about 0.44. The case that misleads is a value between
+    0 and 1, where squaring shrinks the number and the comparison flips, but the given range excludes it.'
+  distractor_types:
+    B: wrong_setup
+    C: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 52
+  question_type: multiple_choice
+  skill: algebra
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "2(p + 3) = 22 and q/3 - 2 = 3.\r\n\r\nColumn A: p\r\n\r\nColumn B: q"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: B
+  explanation: Solve each equation on its own. From 2(p + 3) = 22, dividing by 2 gives p + 3 = 11, so p = 8. From q/3 - 2
+    = 3, adding 2 gives q/3 = 5, so q = 15. Since 15 is greater than 8, Column B is greater. The traps are distributing the
+    2 incorrectly on the left, or dividing rather than multiplying at the last step of the second equation, which would give
+    q = 5/3 and reverse the comparison.
+  distractor_types:
+    A: wrong_setup
+    C: arithmetic_slip
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 53
+  question_type: multiple_choice
+  skill: number_operations
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "m is an integer greater than 1.\r\n\r\nColumn A: 2 times m squared\r\n\r\nColumn B: m squared plus m"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: A
+  explanation: 'Subtracting m squared from both columns leaves m squared against m. Since m is greater than 1, m squared is
+    greater than m, so Column A is greater. Testing confirms it: m = 2 gives 8 against 6, and m = 5 gives 50 against 30. The
+    case that would tie is m = 1, where both columns equal 2, but the given range excludes it, so the answer is not ''cannot
+    be determined''.'
+  distractor_types:
+    B: wrong_setup
+    C: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 54
+  question_type: multiple_choice
+  skill: probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: "A spinner has 5 equal sections numbered 1 through 5. It is spun twice.\r\n\r\nColumn A: The probability\
+    \ that the two spins show the same number\r\n\r\nColumn B: The probability that the two spins add to 6"
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: ''
+  correct_answer: C
+  explanation: 'There are 25 equally likely pairs of spins. The two spins match in 5 of them: (1,1), (2,2), (3,3), (4,4),
+    and (5,5), so Column A is 5/25. The spins add to 6 in 5 of them as well: (1,5), (2,4), (3,3), (4,2), and (5,1), so Column
+    B is also 5/25. The two probabilities are equal. The trap is counting (3,3) once for the matching event but forgetting
+    it belongs to the sum-of-6 list too, or treating (1,5) and (5,1) as a single outcome.'
+  distractor_types:
+    A: wrong_setup
+    B: arithmetic_slip
+    D: wrong_setup

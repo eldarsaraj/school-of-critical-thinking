@@ -24,7 +24,7 @@
   </div>
   <div class="shsat-score-box">
     <div class="shsat-score-box__value">{% if hunter_math_pct is not None %}{{ hunter_math_pct }}%{% else %}—{% endif %}</div>
-    <div class="shsat-score-box__label">QR + Math</div>
+    <div class="shsat-score-box__label">Math</div>
     {% if hunter_math_band %}
     <div style="display:inline-block;margin-top:8px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:{{ hunter_math_color }}22;color:{{ hunter_math_color }};">{{ hunter_math_band }}</div>
     {% endif %}
@@ -87,7 +87,27 @@
 </div>
 {% endfor %}
 
-<!-- Quantitative Reasoning review -->
+<!-- Mathematics review (new format) -->
+{% if hunter_math_answers %}
+<p class="shsat-section-title" style="margin-top:32px;">Mathematics — answer review</p>
+<div style="margin-bottom:8px;font-size:12px;color:rgba(0,0,0,0.4);display:grid;grid-template-columns:40px 1fr 60px 60px;gap:8px;padding:0 0 6px;border-bottom:1px solid rgba(0,0,0,0.1);">
+  <span>#</span><span>Question</span><span>Given</span><span>Correct</span>
+</div>
+{% for ans in hunter_math_answers %}
+<div class="shsat-answer-row
+  {% if not ans.selected_answer %}shsat-answer-row--unanswered
+  {% elif ans.is_correct %}shsat-answer-row--correct
+  {% else %}shsat-answer-row--wrong{% endif %}">
+  <span>{{ ans.question.question_number }}</span>
+  <span style="font-size:13px;color:rgba(0,0,0,0.6);">{{ ans.question.question_text|truncatechars:60 }}</span>
+  <span class="shsat-answer-given">{% if ans.selected_answer %}{{ ans.selected_answer }}{% else %}—{% endif %}</span>
+  <span>{% if not ans.is_correct %}{{ ans.question.correct_answer }}{% endif %}</span>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- Quantitative Reasoning review (legacy format) -->
+{% if hunter_qr_answers %}
 <p class="shsat-section-title" style="margin-top:32px;">Quantitative Reasoning — answer review</p>
 <div style="margin-bottom:8px;font-size:12px;color:rgba(0,0,0,0.4);display:grid;grid-template-columns:40px 1fr 60px 60px;gap:8px;padding:0 0 6px;border-bottom:1px solid rgba(0,0,0,0.1);">
   <span>#</span><span>Question</span><span>Given</span><span>Correct</span>
@@ -103,8 +123,10 @@
   <span>{% if not ans.is_correct %}{{ ans.question.correct_answer }}{% endif %}</span>
 </div>
 {% endfor %}
+{% endif %}
 
-<!-- Math Achievement review -->
+<!-- Math Achievement review (legacy format) -->
+{% if hunter_ma_answers %}
 <p class="shsat-section-title" style="margin-top:32px;">Math Achievement — answer review</p>
 <div style="margin-bottom:8px;font-size:12px;color:rgba(0,0,0,0.4);display:grid;grid-template-columns:40px 1fr 60px 60px;gap:8px;padding:0 0 6px;border-bottom:1px solid rgba(0,0,0,0.1);">
   <span>#</span><span>Question</span><span>Given</span><span>Correct</span>
@@ -120,6 +142,7 @@
   <span>{% if not ans.is_correct %}{{ ans.question.correct_answer }}{% endif %}</span>
 </div>
 {% endfor %}
+{% endif %}
 
 {% if is_baseline and not has_paid %}
 <!-- Benchmark upsell -->

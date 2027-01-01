@@ -1,0 +1,1281 @@
+- section: mathematics
+  stage: routing
+  question_number: 1
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: If 3y − 2 = 10, then what must 6y − 4 equal?
+  choice_a: '4'
+  choice_b: '12'
+  choice_c: '20'
+  choice_d: '24'
+  choice_e: null
+  correct_answer: C
+  explanation: 'Notice that 6y − 4 is exactly twice 3y − 2. Since 3y − 2 = 10, doubling both sides gives 6y − 4 = 20, with
+    no need to find y. (Checking: 3y − 2 = 10 gives y = 4, and 6·4 − 4 = 20.) A reports y itself; B reports the original 12;
+    D forgets to subtract 4. Verified: 20.'
+  distractor_types:
+    A: partial_answer
+    B: partial_answer
+    D: last_step_trap
+- section: mathematics
+  stage: routing
+  question_number: 2
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A colony of 24 ants increased by 250%. What is the total number of ants after the increase?
+  choice_a: '30'
+  choice_b: '60'
+  choice_c: '84'
+  choice_d: '274'
+  choice_e: null
+  correct_answer: C
+  explanation: '250% of 24 is 2.5 × 24 = 60, the amount of increase. The new total is the original plus the increase: 24 +
+    60 = 84. A confuses 250% with 25%; B stops at the increase and never adds the starting 24; D treats the percent as a plain
+    number. Verified: increase 60, total 84.'
+  distractor_types:
+    A: wrong_setup
+    B: last_step_trap
+    D: unit_conversion_error
+- section: mathematics
+  stage: routing
+  question_number: 3
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A computer picks a whole number from 1 to 6 at random for each trial. What is the probability that the numbers
+    picked on the first two trials are both greater than 2?
+  choice_a: 1/9
+  choice_b: 4/9
+  choice_c: 1/2
+  choice_d: 2/3
+  choice_e: null
+  correct_answer: B
+  explanation: 'The numbers greater than 2 are 3, 4, 5, 6 — that is 4 of the 6 outcomes, so one trial succeeds with probability
+    4/6 = 2/3. The two trials are independent, so both succeed with probability 2/3 × 2/3 = 4/9. D stops after one trial;
+    A uses the wrong four numbers (1 and 2). Verified: 4/9.'
+  distractor_types:
+    A: wrong_setup
+    C: wrong_setup
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 4
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A set of 5 numbers has a mean of 14. What number must be added to the set to create a set of 6 numbers whose
+    mean is 4 less than the original mean?
+  choice_a: −20
+  choice_b: −10
+  choice_c: −4
+  choice_d: '4'
+  choice_e: null
+  correct_answer: B
+  explanation: 'The original total is 5 × 14 = 70. The new mean is 14 − 4 = 10 across 6 numbers, so the new total is 6 × 10
+    = 60. The added number is 60 − 70 = −10. A uses the wrong count; C confuses the change in mean with the number itself.
+    Verified: −10.'
+  distractor_types:
+    A: wrong_setup
+    C: wrong_setup
+    D: sign_error
+- section: mathematics
+  stage: routing
+  question_number: 5
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Bill has 12 coins, all nickels and dimes. If each of his nickels were a dime and each of his dimes were a
+    nickel, his coins would be worth 20 cents more. How many dimes does Bill have? (1 nickel = $0.05; 1 dime = $0.10.)
+  choice_a: '2'
+  choice_b: '4'
+  choice_c: '6'
+  choice_d: '8'
+  choice_e: null
+  correct_answer: B
+  explanation: 'Swapping turns each nickel into a dime (+5¢) and each dime into a nickel (−5¢), so the change is 5 × (nickels
+    − dimes) = 20¢, giving nickels − dimes = 4. With nickels + dimes = 12, there are 8 nickels and 4 dimes. D reports the
+    nickels. Verified: 8 nickels, 4 dimes, swap gain 20¢.'
+  distractor_types:
+    A: wrong_setup
+    C: wrong_setup
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 6
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: There are 8 identical cups, each full of juice. Fred drinks 1/3 of each cup and Janice drinks 1/5 of each
+    cup. Approximately how many cups of juice remain?
+  choice_a: '3'
+  choice_b: '3.5'
+  choice_c: '4'
+  choice_d: '4.5'
+  choice_e: null
+  correct_answer: C
+  explanation: 'From each cup, Fred and Janice together drink 1/3 + 1/5 = 5/15 + 3/15 = 8/15, leaving 7/15 of each cup. Across
+    8 cups: 8 × 7/15 = 56/15 ≈ 3.7, which is closest to 4. Verified: 56/15 ≈ 3.73.'
+  distractor_types:
+    A: estimation_failure
+    B: arithmetic_slip
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 7
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: 'A game uses gems, tokens, and shells. The exchange rates are: 1 gem = 3 tokens, and 4 shells = 2 gems. A
+    player pays 12 shells. How many tokens is this payment worth?'
+  choice_a: '6'
+  choice_b: '9'
+  choice_c: '12'
+  choice_d: '18'
+  choice_e: null
+  correct_answer: D
+  explanation: 'Since 4 shells = 2 gems, 2 shells = 1 gem, so 12 shells = 6 gems. Each gem is 3 tokens, so 6 gems = 18 tokens.
+    A stops at gems; C just repeats 12. Verified: 12 shells → 6 gems → 18 tokens.'
+  distractor_types:
+    A: partial_answer
+    B: proportion_inversion
+    C: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 8
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a parking lot, 30% of the cars are white. There are 12 white cars. The rest of the cars are not white.
+    How many cars are not white?
+  choice_a: '8'
+  choice_b: '12'
+  choice_c: '28'
+  choice_d: '40'
+  choice_e: null
+  correct_answer: C
+  explanation: 'If 12 cars are 30% of the lot, then 1% is 12 ÷ 30 = 0.4 car, so the lot has 40 cars. The cars that are not
+    white are the other 70%: 0.70 × 40 = 28. D gives the whole lot; A applies the percent to the wrong number. Verified: total
+    40, not-white 28.'
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 9
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Column A: set y = 20, so 3x + 2 = 20, 3x = 18, x = 6. Column B: put x = 6 in, y = 3(6) + 2 = 20. So Column
+    A is 6 and Column B is 20, and Column B is greater. The two columns use the same rule but ask for different things, which
+    is why the answer is not ''equal.'' Verified: x = 6 and y = 20.'
+  distractor_types:
+    A: magnitude_misjudged
+    C: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 10
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Column A: √(36 + 64) = √100 = 10. Column B: √36 + √64 = 6 + 8 = 14. Since 14 is greater than 10, Column B
+    is greater. The trap is assuming the square root of a sum equals the sum of the square roots; it does not. Verified: 10
+    vs 14.'
+  distractor_types:
+    A: magnitude_misjudged
+    C: special_case_overgeneralized
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 11
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Column A: −5² means −(5 × 5) = −25, because the exponent applies before the negative sign. Column B: (−5)²
+    = (−5)(−5) = 25. Since 25 is greater than −25, Column B is greater. Verified: −25 vs 25.'
+  distractor_types:
+    A: sign_error
+    C: sign_error
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 12
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: A
+  explanation: 'Column A: a 30% discount on $200 saves 0.30 × 200 = $60. Column B: the first 15% brings $200 to $170 (saving
+    $30); the second 15% is taken on $170, bringing it to $144.50 (saving $25.50 more), for $55.50 saved in all. Because the
+    second 15% is figured on the already-reduced price, the two cuts save less than one 30% cut. Since $60 > $55.50, Column
+    A is greater. Verified: 60 vs 55.5.'
+  distractor_types:
+    B: magnitude_misjudged
+    C: special_case_overgeneralized
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 13
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: A
+  explanation: 'Column A: x + 2y = 8 gives 2y = −x + 8, so y = −½x + 4 and the slope is −½. Column B: slope = (−6 − 0)/(4
+    − 0) = −6/4 = −3/2. Comparing −½ and −3/2, the value −½ is to the right on the number line, so Column A is greater. The
+    trap is treating −3/2 as larger because 3/2 is bigger in size. Verified: −0.5 > −1.5.'
+  distractor_types:
+    B: sign_error
+    C: sign_error
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 14
+  question_type: multiple_choice
+  skill: Measurement
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Both routes go the same 600 ft east and 400 ft south overall; they only differ in the order of the steps.
+    The normal route is 600 + 400 = 1000 ft, and the staircase, adding up all its horizontal pieces (600 ft) and all its vertical
+    pieces (400 ft), is also 1000 ft. The shortcut saves 0 ft. Since 150 ft > 0 ft, Column B is greater. Verified: saved =
+    0.'
+  distractor_types:
+    A: special_case_overgeneralized
+    C: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 15
+  question_type: multiple_choice
+  skill: Geometry
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: A
+  explanation: 'Let the square''s side be s. Each corner triangle has legs s/4, so its area is ½ · (s/4) · (s/4) = s²/32.
+    The four corners remove 4 · s²/32 = s²/8, which is one-eighth of the square. That leaves seven-eighths shaded. Since seven-eighths
+    is much more than one-eighth, the shaded area is greater — and the comparison holds for any side length. Verified for
+    s = 8: shaded 62 vs unshaded 2.'
+  distractor_types:
+    B: magnitude_misjudged
+    C: special_case_overgeneralized
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 16
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: C
+  explanation: 'There are 10 equally likely results. Even numbers: 2, 4, 6, 8, 10 — that is 5, so the probability is 5/10.
+    Numbers greater than 5: 6, 7, 8, 9, 10 — also 5, so the probability is 5/10. The two probabilities are both 1/2 and are
+    equal. Verified: 5 evens, 5 numbers over 5.'
+  distractor_types:
+    A: magnitude_misjudged
+    B: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 17
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: D
+  explanation: 'The two distances add to 20 − 4 = 16, but where S sits inside the segment is not given. If S is at 6, then
+    PS = 2 and ST = 14, so Column B is larger; if S is at 18, then PS = 14 and ST = 2, so Column A is larger. Because the
+    relationship changes depending on S, it cannot be determined from the information given. Verified: the order flips between
+    two legal positions.'
+  distractor_types:
+    A: misses_D_when_indeterminate
+    B: misses_D_when_indeterminate
+    C: misses_D_when_indeterminate
+- section: mathematics
+  stage: routing
+  question_number: 18
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Column A: √0.49 = 0.7 exactly. Column B: √4.9 is between √4 = 2 and √9 = 3 (about 2.2). Since 2.2 is much
+    larger than 0.7, Column B is greater. Note that 4.9 is ten times 0.49, so its root is √10 ≈ 3.16 times as large, not ten
+    times. Verified: 0.7 vs ≈2.21.'
+  distractor_types:
+    A: magnitude_misjudged
+    C: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 19
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: A
+  explanation: 'First equation: x/3 − 4 = 6 gives x/3 = 10, so x = 30. Second equation: 5y + 8 = 43 gives 5y = 35, so y =
+    7. Since 30 > 7, Column A is greater. Verified: x = 30, y = 7.'
+  distractor_types:
+    B: magnitude_misjudged
+    C: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 20
+  question_type: multiple_choice
+  skill: Measurement
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: B
+  explanation: 'Triangle 1 has area ½ · 6 · 8 = 24; scaled by 1/2, each length halves, so the new base is 3 and height 4,
+    giving area ½ · 3 · 4 = 6 (that is 24 × (1/2)²). Triangle 2 has area ½ · 10 · 4 = 20; scaled by 3/2, the base is 15 and
+    height 6, giving area ½ · 15 · 6 = 45 (that is 20 × (3/2)²). Since 45 > 6, Column B is greater. Verified: 6 vs 45.'
+  distractor_types:
+    A: magnitude_misjudged
+    C: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 21
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Compare the quantity in Column A with the quantity in Column B.
+  choice_a: The quantity in Column A is greater.
+  choice_b: The quantity in Column B is greater.
+  choice_c: The two quantities are equal.
+  choice_d: The relationship cannot be determined from the information given.
+  choice_e: null
+  correct_answer: C
+  explanation: 'Out of 36 equally likely rolls, a sum of 5 happens 4 ways: (1,4), (2,3), (3,2), (4,1). A sum of 9 also happens
+    4 ways: (3,6), (4,5), (5,4), (6,3). Both probabilities are 4/36, so they are equal. Sums 5 and 9 are the same distance
+    from 7, which is why they match. Verified: 4 ways each.'
+  distractor_types:
+    A: magnitude_misjudged
+    B: magnitude_misjudged
+    D: picks_D_when_determinable
+- section: mathematics
+  stage: routing
+  question_number: 22
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the sum of 8,765 + 5,678?
+  choice_a: 13,443
+  choice_b: 14,343
+  choice_c: 14,443
+  choice_d: 14,543
+  choice_e: null
+  correct_answer: C
+  explanation: 'Line up place values and add with carrying: 8,765 + 5,678 = 14,443. The other choices drop or add a single
+    carry. Verified: 8765 + 5678 = 14443.'
+  distractor_types:
+    A: arithmetic_slip
+    B: arithmetic_slip
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 23
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A jar holds 5 red, 2 yellow, and 8 green marbles. If one marble is drawn at random, what is the probability
+    it is red?
+  choice_a: 1/3
+  choice_b: 1/2
+  choice_c: 5/8
+  choice_d: 2/3
+  choice_e: null
+  correct_answer: A
+  explanation: 'There are 5 + 2 + 8 = 15 marbles in all, and 5 are red, so P(red) = 5/15 = 1/3. The distractors divide 5 by
+    the wrong total or answer for green. Verified: 5/15 = 1/3.'
+  distractor_types:
+    B: wrong_setup
+    C: wrong_setup
+    D: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 24
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A plumber's total charge is given by y = 45x + 60 dollars for a job that lasts x hours. What does the 60
+    represent?
+  choice_a: The plumber charges $60 for each hour of work.
+  choice_b: For every 60 hours worked, the charge rises by $1.
+  choice_c: After 45 hours of work, the charge is $60.
+  choice_d: The charge is $60 before any hours are worked.
+  choice_e: null
+  correct_answer: D
+  explanation: Setting x = 0 (no hours worked) gives y = 45·0 + 60 = 60, so 60 is the fixed base charge that applies before
+    any time is billed; the 45 is the hourly rate. Verified by evaluating at x = 0.
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 25
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: On a map, 4 centimeters represents 60 kilometers. Two towns are 10 centimeters apart on the map. What is
+    the actual distance between them?
+  choice_a: 15 km
+  choice_b: 150 km
+  choice_c: 240 km
+  choice_d: 600 km
+  choice_e: null
+  correct_answer: B
+  explanation: 'Since 4 cm stands for 60 km, 1 cm stands for 60 ÷ 4 = 15 km, so 10 cm stands for 10 × 15 = 150 km. Verified:
+    15 km/cm × 10 = 150 km.'
+  distractor_types:
+    A: partial_answer
+    C: wrong_setup
+    D: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 26
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the value of 2¼ ÷ 1⅕ ?
+  choice_a: 1 5/8
+  choice_b: 1 7/8
+  choice_c: 2 7/10
+  choice_d: 3 1/4
+  choice_e: null
+  correct_answer: B
+  explanation: 'Rewrite as improper fractions: 2¼ = 9/4 and 1⅕ = 6/5. Dividing means multiplying by the reciprocal: 9/4 ×
+    5/6 = 45/24 = 15/8 = 1 7/8. Verified: 9/4 ÷ 6/5 = 15/8.'
+  distractor_types:
+    A: arithmetic_slip
+    C: procedure_substitution
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 27
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which expression is equal to 30?
+  choice_a: 6 × 3 + 2
+  choice_b: 6 + 3 × 2
+  choice_c: (6 + 3) × 2
+  choice_d: 6 × (3 + 2)
+  choice_e: null
+  correct_answer: D
+  explanation: 'Work the parentheses first: 6 × (3 + 2) = 6 × 5 = 30. The others give 20, 12, and 18. Verified each value.'
+  distractor_types:
+    A: order_of_operations
+    B: order_of_operations
+    C: order_of_operations
+- section: mathematics
+  stage: routing
+  question_number: 28
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In a class, 60% of the students finished the first task. Of those who finished, 3/4 also finished the second
+    task. What fraction of the whole class finished both tasks?
+  choice_a: 3/10
+  choice_b: 9/20
+  choice_c: 3/5
+  choice_d: 3/4
+  choice_e: null
+  correct_answer: B
+  explanation: 'Finishing both means 3/4 of the 60%: 3/5 × 3/4 = 9/20 of the class. The distractors stop at one of the two
+    fractions or misread 3/4. Verified: 0.6 × 3/4 = 0.45 = 9/20.'
+  distractor_types:
+    A: arithmetic_slip
+    C: partial_answer
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 29
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which equation is equivalent to m = n/4 + 2 ?
+  choice_a: (1/4)n = m − 2
+  choice_b: (1/4)n = 2 + m
+  choice_c: 4n = m − 2
+  choice_d: n = 4m − 2
+  choice_e: null
+  correct_answer: A
+  explanation: 'Subtract 2 from both sides: m − 2 = n/4, i.e., (1/4)n = m − 2. (Clearing the fraction gives n = 4m − 8, not
+    4m − 2.) Verified symbolically.'
+  distractor_types:
+    B: sign_error
+    C: wrong_setup
+    D: order_of_operations
+- section: mathematics
+  stage: routing
+  question_number: 30
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Over 6 games a player's scores average 15. Her highest score is 24 and the range of her scores is 19. What
+    was her lowest score?
+  choice_a: '5'
+  choice_b: '6'
+  choice_c: '9'
+  choice_d: '19'
+  choice_e: null
+  correct_answer: A
+  explanation: 'Range = highest − lowest, so 19 = 24 − lowest, giving lowest = 24 − 19 = 5. The average of 15 and the count
+    of 6 are not needed. Verified: 24 − 19 = 5.'
+  distractor_types:
+    B: arithmetic_slip
+    C: wrong_setup
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 31
+  question_type: multiple_choice
+  skill: Measurement
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The surface area of a cube is 96 cm². What is the volume of the cube?
+  choice_a: 16 cm³
+  choice_b: 24 cm³
+  choice_c: 64 cm³
+  choice_d: 96 cm³
+  choice_e: null
+  correct_answer: C
+  explanation: 'A cube has 6 equal faces, so one face is 96 ÷ 6 = 16 cm²; the edge is √16 = 4 cm; the volume is 4³ = 64 cm³.
+    Verified: face 16, edge 4, volume 64.'
+  distractor_types:
+    A: partial_answer
+    B: wrong_setup
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 32
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the least common multiple of 6, 9, and 12?
+  choice_a: '3'
+  choice_b: '12'
+  choice_c: '18'
+  choice_d: '36'
+  choice_e: null
+  correct_answer: D
+  explanation: 'Factor: 6 = 2·3, 9 = 3², 12 = 2²·3. The LCM takes the highest power of each prime: 2²·3² = 36, and 36 is divisible
+    by 6, 9, and 12. Verified: LCM(6,9,12) = 36.'
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    C: procedure_substitution
+- section: mathematics
+  stage: routing
+  question_number: 33
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the slope of the line 5x − 3y = 12 ?
+  choice_a: 3/5
+  choice_b: 5/3
+  choice_c: '3'
+  choice_d: '5'
+  choice_e: null
+  correct_answer: B
+  explanation: 'Solve for y: 5x − 3y = 12 gives −3y = −5x + 12, so y = (5/3)x − 4 and the slope is 5/3. Verified by isolating
+    y.'
+  distractor_types:
+    A: proportion_inversion
+    C: partial_answer
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 34
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which is equivalent to the expression 45(26 + 54) / 9 ?
+  choice_a: '80'
+  choice_b: '400'
+  choice_c: '720'
+  choice_d: 3,600
+  choice_e: null
+  correct_answer: B
+  explanation: 'Parentheses first: 26 + 54 = 80. Then 45 × 80 = 3,600, and 3,600 ÷ 9 = 400. Verified: 45·80/9 = 400.'
+  distractor_types:
+    A: partial_answer
+    C: arithmetic_slip
+    D: last_step_trap
+- section: mathematics
+  stage: routing
+  question_number: 35
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A jacket originally priced at $80 is marked 25% off. At the register, an additional 20% is taken off the
+    sale price. What is the final price?
+  choice_a: $44
+  choice_b: $48
+  choice_c: $52
+  choice_d: $60
+  choice_e: null
+  correct_answer: B
+  explanation: 'First discount: 80 × 0.75 = $60. Second discount on that: 60 × 0.80 = $48. Taking 25% then 20% is not the
+    same as 45% off. Verified: 80·0.75·0.80 = 48.'
+  distractor_types:
+    A: wrong_setup
+    C: arithmetic_slip
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 36
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A bag holds 1 white, 3 black, and 2 gray marbles. One marble is drawn at random. Which describes a pair of
+    complementary events?
+  choice_a: Drawing white, and drawing black.
+  choice_b: Drawing black, and drawing gray.
+  choice_c: Drawing white, and drawing black or gray.
+  choice_d: Drawing gray, and drawing white, black, or gray.
+  choice_e: null
+  correct_answer: C
+  explanation: Complementary events must cover every outcome exactly once. 'White' and 'black or gray' together cover all
+    marbles with no overlap, so their probabilities add to 1. The others either miss a color or overlap. Verified by checking
+    coverage of all 6 marbles.
+  distractor_types:
+    A: wrong_setup
+    B: wrong_setup
+    D: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 37
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which of these numbers has no whole-number factors other than itself and 1?
+  choice_a: '15'
+  choice_b: '21'
+  choice_c: '27'
+  choice_d: '23'
+  choice_e: null
+  correct_answer: D
+  explanation: 15 = 3·5, 21 = 3·7, and 27 = 3·9 all have other factors. Only 23 is prime. Verified by factoring each.
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    C: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 38
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the value of 0.6 + 1.25 + 0.4 + 3.19 ?
+  choice_a: '4.44'
+  choice_b: '5.44'
+  choice_c: '5.54'
+  choice_d: '5.90'
+  choice_e: null
+  correct_answer: B
+  explanation: 'Align and add: 0.60 + 1.25 + 0.40 + 3.19 = 5.44. Verified: sum is 5.44.'
+  distractor_types:
+    A: arithmetic_slip
+    C: arithmetic_slip
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 39
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In the proportion N/30 = 12/18, what is the value of N?
+  choice_a: '12'
+  choice_b: '15'
+  choice_c: '20'
+  choice_d: '45'
+  choice_e: null
+  correct_answer: C
+  explanation: 'Since 12/18 = 2/3, N is 2/3 of 30: N = 30 × 12 ÷ 18 = 20. Verified: 20/30 = 2/3 = 12/18.'
+  distractor_types:
+    A: partial_answer
+    B: arithmetic_slip
+    D: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 40
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: In the equation x − 8 + 3 = y, what is the value of x − y?
+  choice_a: −5
+  choice_b: −3
+  choice_c: '3'
+  choice_d: '5'
+  choice_e: null
+  correct_answer: D
+  explanation: 'The equation says y = x − 8 + 3 = x − 5, so x − y = x − (x − 5) = 5. Verified: x − y = 5.'
+  distractor_types:
+    A: sign_error
+    B: wrong_setup
+    C: sign_error
+- section: mathematics
+  stage: routing
+  question_number: 41
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Today's homework increased by two and a half times the amount assigned yesterday. By what percent did the
+    homework increase?
+  choice_a: 250%
+  choice_b: 2.5%
+  choice_c: 25%
+  choice_d: 350%
+  choice_e: null
+  correct_answer: A
+  explanation: '''Increased by two and a half times'' means the increase is 2.5 × the original, which is a 250% increase.
+    (The new total would be 350% of the original, but the question asks for the increase.) Verified: an increase of 2.5× is
+    250%.'
+  distractor_types:
+    B: unit_conversion_error
+    C: wrong_setup
+    D: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 42
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A taxi charges $3.00 for the first mile and $1.50 for each additional mile. Which rule gives the total cost
+    T for a ride of m miles, where m is a whole number of miles?
+  choice_a: T = 1.5m + 3
+  choice_b: T = 3m + 1.5
+  choice_c: T = 1.5(m − 1) + 3
+  choice_d: T = 1.5m − 3
+  choice_e: null
+  correct_answer: C
+  explanation: 'The first mile is $3.00; the other (m − 1) miles are $1.50 each, so T = 1.5(m − 1) + 3. Check m = 3: 1.5(2)
+    + 3 = $6, matching $3 + $1.50 + $1.50. Verified.'
+  distractor_types:
+    A: wrong_setup
+    B: wrong_setup
+    D: sign_error
+- section: mathematics
+  stage: routing
+  question_number: 43
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A student randomly picks one of 3 hats, one of 5 scarves, and one of 2 pairs of gloves. What is the probability
+    of picking the favorite hat, the favorite scarf, and the favorite gloves?
+  choice_a: 1/30
+  choice_b: 1/10
+  choice_c: 1/5
+  choice_d: 1/3
+  choice_e: null
+  correct_answer: A
+  explanation: 'The picks are independent, so multiply: 1/3 × 1/5 × 1/2 = 1/30. Adding the counts (giving 1/10) is the classic
+    error. Verified: 1/30.'
+  distractor_types:
+    B: wrong_setup
+    C: partial_answer
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 44
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A school play costs between $1,800 and $2,200 to put on. It runs for 12 nights with an average audience of
+    80 to 120 people per night, and tickets cost $10 each. Approximately what profit is expected?
+  choice_a: $8,000
+  choice_b: $10,000
+  choice_c: $12,000
+  choice_d: $14,000
+  choice_e: null
+  correct_answer: B
+  explanation: 'Use midpoints: audience ≈ 100/night, cost ≈ $2,000. Revenue ≈ 12 × 100 × $10 = $12,000; profit ≈ 12,000 −
+    2,000 = $10,000. Choice C forgets the cost. Verified: 12·100·10 − 2000 = 10000.'
+  distractor_types:
+    A: estimation_failure
+    C: last_step_trap
+    D: estimation_failure
+- section: mathematics
+  stage: routing
+  question_number: 45
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A jar has 6 more red marbles than blue marbles. If there are 9 blue marbles, what fraction of the marbles
+    are blue?
+  choice_a: 3/8
+  choice_b: 1/2
+  choice_c: 3/5
+  choice_d: 5/8
+  choice_e: null
+  correct_answer: A
+  explanation: 'There are 9 + 6 = 15 red marbles, so 24 in all, and 9 are blue: 9/24 = 3/8. Choice D gives the red fraction
+    15/24 = 5/8. Verified: 9/24 = 3/8.'
+  distractor_types:
+    B: wrong_setup
+    C: wrong_setup
+    D: partial_answer
+- section: mathematics
+  stage: routing
+  question_number: 46
+  question_type: multiple_choice
+  skill: Geometry
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: '[VISUAL: coordinate plane showing triangle ABC and its image A''B''C'' shifted 5 units to the right, same
+    size and orientation, with no flip or turn.] What transformation maps triangle ABC to A''B''C''?'
+  choice_a: reflection
+  choice_b: rotation
+  choice_c: dilation
+  choice_d: translation
+  choice_e: null
+  correct_answer: D
+  explanation: 'The image is the same size and orientation, just slid to the right — that is a translation. A reflection flips,
+    a rotation turns, and a dilation resizes. Verified: only position changed.'
+  distractor_types:
+    A: wrong_setup
+    B: fast_pattern_match
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 47
+  question_type: multiple_choice
+  skill: Number & Operations (Whole Numbers)
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Mr. Reyes asked his class to estimate (612 × 39) ÷ 1,200. Which is the closest estimate?
+  choice_a: '2'
+  choice_b: '20'
+  choice_c: '200'
+  choice_d: 2,000
+  choice_e: null
+  correct_answer: B
+  explanation: 'Round to 600 × 40 = 24,000, then divide by 1,200 to get 20. Verified: (612·39)/1200 ≈ 19.9.'
+  distractor_types:
+    A: estimation_failure
+    C: estimation_failure
+    D: estimation_failure
+- section: mathematics
+  stage: routing
+  question_number: 48
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: The expression (m/n)(n/p + m/p) is equivalent to which expression?
+  choice_a: (m/p)(1 + m/n)
+  choice_b: (m/n)(1 + m/p)
+  choice_c: (m/p)(1 + 1/n)
+  choice_d: (mn + m²)/p
+  choice_e: null
+  correct_answer: A
+  explanation: 'Combine inside the parentheses: n/p + m/p = (n + m)/p. Then (m/n)·(n + m)/p = m(n + m)/(np), which factors
+    as (m/p)(1 + m/n). Verified symbolically that only B matches.'
+  distractor_types:
+    B: order_of_operations
+    C: wrong_setup
+    D: wrong_formula
+- section: mathematics
+  stage: routing
+  question_number: 49
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: What is the value of x in the equation (x + 5)/x = 8/10 ?
+  choice_a: −25
+  choice_b: −5
+  choice_c: '5'
+  choice_d: '25'
+  choice_e: null
+  correct_answer: A
+  explanation: 'Cross-multiply: 10(x + 5) = 8x, so 10x + 50 = 8x, giving 2x = −50 and x = −25. Check: (−25 + 5)/(−25) = 20/25
+    = 8/10. Verified.'
+  distractor_types:
+    B: wrong_setup
+    C: arithmetic_slip
+    D: sign_error
+- section: mathematics
+  stage: routing
+  question_number: 50
+  question_type: multiple_choice
+  skill: Data Analysis & Probability
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: '[VISUAL: stem-and-leaf plot (key 3|2 = 32 push-ups). 0 | 5 6 8; 1 | 0 2 2 4 5 6 8; 2 | 1 3 3 5; 3 | 0 2
+    7; 4 | 4.] The plot shows how many push-ups each person did. How many people were recorded?'
+  choice_a: '5'
+  choice_b: '15'
+  choice_c: '18'
+  choice_d: '23'
+  choice_e: null
+  correct_answer: C
+  explanation: 'Each leaf is one person. Counting the leaves: 3 + 7 + 4 + 3 + 1 = 18. The stems are the tens digits, not data
+    values. Verified: 18 leaves.'
+  distractor_types:
+    A: wrong_setup
+    B: partial_answer
+    D: arithmetic_slip
+- section: mathematics
+  stage: routing
+  question_number: 51
+  question_type: multiple_choice
+  skill: Geometry
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: '[VISUAL: four vertex-edge network diagrams labeled (A)–(D) connecting points P, Q, R, and S with different
+    sets of edges.] Which network shows exactly the routes P–Q, P–R, Q–S, and R–S, and no other routes?'
+  choice_a: Network B (adds an extra edge P–S)
+  choice_b: Network C (missing the edge R–S)
+  choice_c: Network A (edges P–Q, P–R, Q–S, R–S only)
+  choice_d: Network D (edges P–Q and R–S only)
+  choice_e: null
+  correct_answer: C
+  explanation: The network must contain P–Q, P–R, Q–S, and R–S and nothing else. Only Network A has exactly those four edges.
+    Verified against the required edge set.
+  distractor_types:
+    A: wrong_setup
+    B: wrong_setup
+    D: fast_pattern_match
+- section: mathematics
+  stage: routing
+  question_number: 52
+  question_type: multiple_choice
+  skill: Measurement
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: A tank fills to 5/8 of its capacity in one minute. At the same rate, how many minutes will it take to fill
+    the rest of the tank?
+  choice_a: 0.375 min
+  choice_b: 0.6 min
+  choice_c: 1.6 min
+  choice_d: 1.667 min
+  choice_e: null
+  correct_answer: B
+  explanation: 'The rate is 5/8 per minute, and 3/8 of the tank remains, so the time is (3/8) ÷ (5/8) = 3/5 = 0.6 minute.
+    Verified: (3/8)/(5/8) = 0.6.'
+  distractor_types:
+    A: partial_answer
+    C: wrong_setup
+    D: proportion_inversion
+- section: mathematics
+  stage: routing
+  question_number: 53
+  question_type: multiple_choice
+  skill: Number & Operations (Decimals, Percents, Fractions)
+  difficulty: medium
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: Which expression is equivalent to 4(√64 + 12x) / √4 ?
+  choice_a: 2(4 + 6x)
+  choice_b: (√1024 + 48x) / √4
+  choice_c: 4√(76x) / √4
+  choice_d: 2(8 + 12x)
+  choice_e: null
+  correct_answer: D
+  explanation: '√64 = 8 and √4 = 2, so 4(8 + 12x)/2 = 2(8 + 12x). Checking at x = 1: the original is 4(8 + 12)/2 = 40, and
+    2(8 + 12) = 40. Verified symbolically.'
+  distractor_types:
+    A: arithmetic_slip
+    B: wrong_setup
+    C: wrong_setup
+- section: mathematics
+  stage: routing
+  question_number: 54
+  question_type: multiple_choice
+  skill: Algebraic Concepts
+  difficulty: easy
+  topic: ''
+  passage_group_id: ''
+  passage_title: ''
+  passage_text: ''
+  question_text: '[VISUAL: table ''MARIA''S SAVINGS'' (Week | Total Saved): 1 → $3.50, 2 → $5.25, 3 → $7.00, 4 → $8.75.] After
+    week 1, how much did Maria save each week?'
+  choice_a: $1.75
+  choice_b: $3.50
+  choice_c: $5.25
+  choice_d: $8.75
+  choice_e: null
+  correct_answer: A
+  explanation: 'Each week the total rises by the same amount: 5.25 − 3.50 = 1.75, and 7.00 − 5.25 = 1.75. So Maria saved $1.75
+    per week. Verified: constant difference 1.75.'
+  distractor_types:
+    B: fast_pattern_match
+    C: wrong_setup
+    D: partial_answer

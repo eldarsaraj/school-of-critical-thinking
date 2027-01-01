@@ -242,7 +242,7 @@ _SKILL_LABEL_MAP = {
 }
 
 _RC_SECTIONS = {"reading_comprehension", "writing"}
-_MATH_SECTIONS = {"quantitative_reasoning", "math_achievement"}
+_MATH_SECTIONS = {"quantitative_reasoning", "math_achievement", "mathematics"}
 
 
 @_hunter_required
@@ -299,7 +299,7 @@ def hunter_dashboard(request):
             continue
         _tc = q_counts.get(a.test_id, {})
         _rc_tot = _tc.get("reading_comprehension", 0)
-        _math_tot = _tc.get("quantitative_reasoning", 0) + _tc.get("math_achievement", 0)
+        _math_tot = _tc.get("quantitative_reasoning", 0) + _tc.get("math_achievement", 0) + _tc.get("mathematics", 0)
         _comp_tot = _rc_tot + _math_tot
         entry = {
             "date": a.submitted_at.strftime("%b %d, %Y"),
@@ -487,7 +487,7 @@ def hunter_dashboard(request):
             continue
         tc = q_counts.get(a.test_id, {})
         rc_total = tc.get("reading_comprehension", 0)
-        math_total = tc.get("quantitative_reasoning", 0) + tc.get("math_achievement", 0)
+        math_total = tc.get("quantitative_reasoning", 0) + tc.get("math_achievement", 0) + tc.get("mathematics", 0)
         rc_pct = round(a.ela_correct / rc_total * 100) if rc_total and a.ela_correct is not None else None
         math_pct = round(a.math_correct / math_total * 100) if math_total and a.math_correct is not None else None
         attempts_chart_data.append({
@@ -524,7 +524,7 @@ def hunter_dashboard(request):
     for a in attempts_desc:
         tc = q_counts.get(a.test_id, {})
         rc_total = tc.get("reading_comprehension", 0)
-        math_total = tc.get("quantitative_reasoning", 0) + tc.get("math_achievement", 0)
+        math_total = tc.get("quantitative_reasoning", 0) + tc.get("math_achievement", 0) + tc.get("mathematics", 0)
         comp_total = rc_total + math_total
         rc_pct = round(a.ela_correct / rc_total * 100) if rc_total and a.ela_correct is not None else None
         math_pct = round(a.math_correct / math_total * 100) if math_total and a.math_correct is not None else None

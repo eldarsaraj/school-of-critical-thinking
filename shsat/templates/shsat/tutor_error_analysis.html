@@ -192,7 +192,7 @@ const P = {
   if (!el) return;
   const data = JSON.parse(document.getElementById("sectionSummaryData").textContent);
   const hasTime = data.some(s => s.has_time);
-  const ABBREV = {"Reading Comprehension":"RC","Quantitative Reasoning":"QR","Math Achievement":"MA","ELA":"ELA","Math":"Math"};
+  const ABBREV = {"Reading Comprehension":"RC","Mathematics":"Math","Quantitative Reasoning":"QR","Math Achievement":"MA","ELA":"ELA","Math":"Math"};
   function abbrev(s) { return ABBREV[s] || s; }
 
   if (!hasTime) {
@@ -270,7 +270,7 @@ const P = {
     });
   }
   const ELA_SECTIONS = new Set(["ELA", "reading_comprehension", "writing"]);
-  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement"]);
+  const MATH_SECTIONS = new Set(["Math", "quantitative_reasoning", "math_achievement", "mathematics"]);
   function agg(data) { const m={}; data.forEach(d=>{m[d.label]=(m[d.label]||0)+d.count}); return Object.entries(m).map(([l,c])=>({label:l,count:c})).sort((a,b)=>b.count-a.count); }
   renderTrapChart("trapChartEla", "trapElaWrap", agg(allData.filter(d=>ELA_SECTIONS.has(d.section))), P.sections[0]);
   renderTrapChart("trapChartMath", "trapMathWrap", agg(allData.filter(d=>MATH_SECTIONS.has(d.section))), P.sections[1]);

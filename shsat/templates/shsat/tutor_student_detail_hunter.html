@@ -69,7 +69,7 @@
 <div style="margin-bottom:36px;">
   <table class="shsat-table">
     <thead>
-      <tr><th>Test</th><th>RC</th><th>QR+MA</th><th>Overall</th><th>Date</th><th></th></tr>
+      <tr><th>Test</th><th>RC</th><th>Math</th><th>Overall</th><th>Date</th><th></th></tr>
     </thead>
     <tbody>
       {% for row in attempts_with_pct %}
@@ -114,7 +114,7 @@
   <div>
     <div style="font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#aba784;margin-bottom:12px;">Math</div>
     {% for s in skill_accuracy_data %}
-    {% if s.section == "quantitative_reasoning" or s.section == "math_achievement" %}
+    {% if s.section == "quantitative_reasoning" or s.section == "math_achievement" or s.section == "mathematics" %}
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
       <span style="flex:0 0 130px;font-family:'Gill Sans','Gill Sans MT',Calibri,sans-serif;font-size:12px;color:rgba(0,0,0,0.65);">{{ s.label }}</span>
       <div style="flex:1;height:6px;background:rgba(0,0,0,0.07);border-radius:3px;overflow:hidden;">
