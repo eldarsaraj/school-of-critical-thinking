@@ -996,7 +996,13 @@ def test_take(request, test_id):
             results_url = "hunter_test_results" if test.exam_type == "hunter" else "shsat_test_results"
             return redirect(results_url, attempt_id=completed_attempt.id)
         if test.exam_type == "hunter":
-            HUNTER_SECTION_ORDER = ["reading_comprehension", "writing", "mathematics", "quantitative_reasoning", "math_achievement"]
+            section_first = request.GET.get("section_first", "reading")
+            if section_first == "writing":
+                HUNTER_SECTION_ORDER = ["writing", "reading_comprehension", "mathematics", "quantitative_reasoning", "math_achievement"]
+            elif section_first == "math":
+                HUNTER_SECTION_ORDER = ["mathematics", "quantitative_reasoning", "math_achievement", "reading_comprehension", "writing"]
+            else:
+                HUNTER_SECTION_ORDER = ["reading_comprehension", "writing", "mathematics", "quantitative_reasoning", "math_achievement"]
             question_ids = []
             for sec in HUNTER_SECTION_ORDER:
                 question_ids += list(test.questions.filter(section=sec).order_by('question_number').values_list('id', flat=True))

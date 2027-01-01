@@ -101,11 +101,21 @@
         </form>
       </div>
       {% endif %}
-    {% elif is_drill or hunter_sections %}
+    {% elif is_drill %}
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="{% url url_test_take test.id %}" class="shsat-btn">Start →</a>
         <a href="{% url url_test_list %}" class="shsat-btn shsat-btn--outline">Back to tests</a>
       </div>
+    {% elif hunter_sections %}
+      <p style="font-size:14px;font-weight:600;margin-bottom:12px;color:rgba(0,0,0,0.65);">Which section do you want to start with?</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="{% url url_test_take test.id %}?section_first=reading" class="shsat-btn">Reading</a>
+        <a href="{% url url_test_take test.id %}?section_first=writing" class="shsat-btn shsat-btn--outline">Writing</a>
+        <a href="{% url url_test_take test.id %}?section_first=math" class="shsat-btn shsat-btn--outline">Math</a>
+      </div>
+      <p style="font-size:12px;color:rgba(0,0,0,0.38);margin-top:10px;">
+        On the real Hunter exam you can work on sections in any order. Pick the one you want to start with.
+      </p>
     {% else %}
       <p style="font-size:14px;font-weight:600;margin-bottom:12px;color:rgba(0,0,0,0.65);">Which section do you want to start with?</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
