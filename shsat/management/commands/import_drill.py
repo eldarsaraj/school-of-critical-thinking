@@ -74,7 +74,7 @@ class Command(BaseCommand):
                 question_number=int(row["question_number"]),
                 question_type="multiple_choice",
                 topic=_str(row.get("topic")),
-                skill=_str(row.get("skill")),
+                skill=_str(row.get("skill"))[:50],
                 difficulty=_str(row.get("difficulty", "medium")),
                 distractor_types=row.get("distractor_types") or {},
                 passage_group_id="",
