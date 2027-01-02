@@ -27,7 +27,7 @@
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      {% if test.under_revision and not user.is_staff %}
+      {% if test.under_revision %}
         <span style="font-size:13px;color:rgba(0,0,0,0.35);">Under revision</span>
       {% elif test.id in completed_ids %}
         <span class="shsat-btn shsat-btn--sm shsat-btn--done">Completed</span>

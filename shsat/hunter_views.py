@@ -641,9 +641,9 @@ def hunter_test_list(request):
         return redirect("hunter_upgrade")
 
     if request.user.is_staff:
-        tests = Test.objects.filter(exam_type="hunter").order_by("order", "id")
-    else:
         tests = Test.objects.filter(exam_type="hunter", is_published=True).order_by("order", "id")
+    else:
+        tests = Test.objects.filter(exam_type="hunter", is_published=True).exclude(under_revision=True).order_by("order", "id")
 
     completed_ids = set(
         TestAttempt.objects.filter(parent=parent, is_completed=True).values_list("test_id", flat=True)
