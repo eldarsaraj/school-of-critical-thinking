@@ -890,6 +890,10 @@ def test_list(request):
         tests = Test.objects.filter(is_published=True, is_drill=False, exam_type="shsat").order_by("order", "id")
         drills = Test.objects.filter(is_drill=True, exam_type="shsat").order_by("order", "id")
 
+    if not request.user.is_staff:
+        tests = tests.exclude(under_revision=True)
+        drills = drills.exclude(under_revision=True)
+
     completed_ids = set(
         TestAttempt.objects.filter(parent=parent, is_completed=True).values_list("test_id", flat=True)
     )
